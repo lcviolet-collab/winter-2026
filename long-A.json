@@ -1,0 +1,1189 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "contentVersion": "0.1.0",
+  "releaseStatus": "review",
+  "routeId": "long",
+  "routeLabel": "港與貨物｜阿隆線",
+  "reportingRoute": "隆",
+  "variant": "A",
+  "variantLabel": "單一版本",
+  "npc": {
+    "name": "阿隆",
+    "portraits": {
+      "平常": {
+        "path": "assets/long/npc/long-normal.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      },
+      "困惑": {
+        "path": "assets/long/npc/long-confused.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      },
+      "想起來": {
+        "path": "assets/long/npc/long-remember.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      },
+      "感動": {
+        "path": "assets/long/npc/long-moved.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      }
+    },
+    "fallbackExpression": "平常"
+  },
+  "answerValidation": {
+    "algorithm": "SHA-256",
+    "salt": "41ed76c00129d39c5448b277b0132d1c",
+    "encoding": "UTF-8",
+    "messageFormat": "salt:contextId:canonicalValue",
+    "normalization": {
+      "fullwidthAsciiToHalfwidth": true,
+      "ideographicSpaceToAscii": true,
+      "removeAllWhitespace": true,
+      "lowercaseAsciiLetters": true,
+      "removePunctuation": false
+    },
+    "canonicalizations": {
+      "normalizedText": "normalize(input)",
+      "optionId": "id",
+      "unorderedIds": "sort ASCII IDs then join with |",
+      "orderedIds": "join given IDs with |"
+    }
+  },
+  "policy": {
+    "hintCsv": {
+      "url": null,
+      "keyFields": [
+        "routeId",
+        "variant",
+        "chapterId",
+        "questionId",
+        "hintNo"
+      ],
+      "override": "textOnly",
+      "fallback": "embedded"
+    },
+    "hints": {
+      "incorrectAnswer": "retryOnly",
+      "manualRequest": "revealNext",
+      "count": "newlyRevealed",
+      "maxPerQuestion": 3
+    },
+    "lineHelp": {
+      "label": "到活動 LINE 群求救",
+      "url": null,
+      "skipInputLabel": "輸入跳關碼"
+    },
+    "photoUploadEnabled": false,
+    "progressReportingRequired": true,
+    "truthPageEnabled": false,
+    "perfectCondition": "allBonusQuestionsCorrect"
+  },
+  "assets": {
+    "basePath": "./",
+    "allowPlaceholderInReview": true,
+    "ui": {
+      "rotaryLock": "assets/zhen/puzzles/rotary-lock.webp",
+      "backpackIcon": "assets/zhen/ui/backpack-icon.webp",
+      "dialogueBox": "assets/zhen/ui/dialogue-box.webp",
+      "paperTexture": "assets/zhen/ui/paper-texture.webp",
+      "dragSlot": "assets/zhen/ui/drag-slot.webp",
+      "evidenceFrame": "assets/zhen/cards/evidence-frame.webp"
+    }
+  },
+  "cards": [],
+  "collections": [],
+  "evidence": {
+    "id": "long-evidence",
+    "title": "封印的證據卡",
+    "image": {
+      "path": "assets/long/cards/evidence-workbook-bag.webp",
+      "placeholder": {
+        "kind": "sealedCard"
+      },
+      "display": "document",
+      "alt": "靠裝訂線撕剩的一小條美勞簿，和一張紅白藍茄芷袋的舊照片，提把上畫著一顆星星"
+    },
+    "quote": "「我三年級畫了一張火車要送我爸，他以前在港邊車站上班。」「那個讀完國小就搬走的鄰居小妹妹，以前我常帶她上學。」",
+    "schoolTrace": "美勞簿那一小條上，班級欄還看得到「三年」。",
+    "sealText": "回到出發點，這張卡會派上用場。",
+    "showTeam": true,
+    "showCompletionTime": true,
+    "unlockOn": "perfect",
+    "detailImage": null
+  },
+  "chapterOrder": [
+    "long-00",
+    "long-01",
+    "long-02",
+    "long-03",
+    "long-04",
+    "long-end",
+    "long-bonus"
+  ],
+  "chapters": [
+    {
+      "id": "long-00",
+      "title": "序章",
+      "kind": "prologue",
+      "location": "出發點",
+      "background": {
+        "path": "assets/long/backgrounds/long-00.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#DCE4EA"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "嘿，各位！我是阿隆。在港邊跑了大半輩子的貨。",
+          "stepId": "long-00-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "跟你說，一個城市怎麼長大，看貨就知道。船進來，貨進倉，上了街，整條街就熱鬧起來。",
+          "stepId": "long-00-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "困惑",
+          "position": "中",
+          "text": "前幾天整理櫃子，翻出我十六歲用的袋子。裡面有一本筆記，還有一個封起來的信封。",
+          "stepId": "long-00-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "想起來",
+          "position": "中",
+          "text": "筆記第一頁寫著「帶她去的地方」。四個地方，後面的字都糊了。",
+          "stepId": "long-00-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "信封先不要拆，我自己都還沒準備好，哈。我們一站一站去，把筆記補回來。換你們試試看！",
+          "stepId": "long-00-s05"
+        },
+        {
+          "type": "system",
+          "text": "請拿出任務袋裡的「港邊筆記」「舊照片」和「信封」。信封先不要拆。",
+          "stepId": "long-00-s06"
+        },
+        {
+          "type": "observation",
+          "optional": true,
+          "text": "看看舊照片上的袋子，跟你們手上的任務袋比一比，哪裡不一樣？",
+          "dialogue": {
+            "speaker": "阿隆",
+            "expression": "平常",
+            "position": "中",
+            "text": "被發現了。那是我自己用麥克筆畫的，帥吧？"
+          },
+          "points": 0,
+          "stepId": "long-00-s07"
+        },
+        {
+          "type": "navigation",
+          "text": "從出發點往大義街走，過大港橋到對岸的大港倉。過橋時注意腳踏車，慢慢走。",
+          "stepId": "long-00-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "右",
+          "text": "以前這裡沒有橋，要繞好大一圈。現在走過去就到，方便多了。",
+          "stepId": "long-00-s09"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "long-01",
+      "title": "第一章｜大港倉",
+      "kind": "main",
+      "location": "大港倉",
+      "background": {
+        "path": "assets/long/backgrounds/long-01.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#DCE4EA"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "想起來",
+          "position": "中",
+          "text": "就是這裡！港邊。以前船一靠岸，整條路都是搬貨的人。",
+          "stepId": "long-01-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "十六歲那年暑假，我天天往港邊跑。哪裡有熱鬧，我第一個到。",
+          "stepId": "long-01-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "困惑",
+          "position": "中",
+          "text": "筆記第一頁寫：「從船上換來的＿＿＿」。換來什麼？我只記得，我一毛錢都沒花。",
+          "stepId": "long-01-s03"
+        },
+        {
+          "type": "fieldAction",
+          "text": "先站到看得到港的地方，大家一起找找看：現在港裡有幾艘船？",
+          "stepId": "long-01-s04"
+        },
+        {
+          "type": "system",
+          "text": "拿出六張「港邊人物卡」。",
+          "stepId": "long-01-s05"
+        },
+        {
+          "type": "question",
+          "questionId": "long-01-q01",
+          "questionType": "dial",
+          "prompt": "阿隆身上只有「一個下午的力氣」。每張人物卡寫著那個人有什麼、想要什麼。從力氣開始一路跟人交換，最後換到外國船員的東西。依交換的順序，把人物卡角落的號碼排起來，用密碼鎖轉出來。",
+          "hints": [
+            {
+              "speaker": "阿隆",
+              "expression": "平常",
+              "text": "從我有的開始：力氣。誰需要力氣？"
+            },
+            {
+              "speaker": "阿隆",
+              "expression": "困惑",
+              "text": "有的卡換到東西以後，就沒人要了。那是死路，退回去換一條。"
+            },
+            {
+              "speaker": "阿隆",
+              "expression": "平常",
+              "text": "冰棒會融化，帶不上船。船員要的，是放很久也不會壞的。"
+            }
+          ],
+          "digits": 4,
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "ae69968324e0c77f5f08fc4b8be290de6b949b37d494dded14d76524a80f4485"
+            ]
+          },
+          "stepId": "long-01-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "想起來",
+          "position": "中",
+          "text": "四、二、五、一。對！最後換到一張外國船的明信片。",
+          "stepId": "long-01-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "一個下午的力氣，換到海另一邊的風景。划算吧？",
+          "stepId": "long-01-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "這就是港口。東西從船上下來，換來換去，就換到大家手上。",
+          "stepId": "long-01-s09"
+        },
+        {
+          "type": "system",
+          "text": "把「明信片」寫進筆記第一頁的空格。",
+          "stepId": "long-01-s10"
+        },
+        {
+          "type": "observation",
+          "optional": true,
+          "text": "大港倉一帶，有時候會遇到史努比。",
+          "dialogue": {
+            "speaker": "阿隆",
+            "expression": "平常",
+            "position": "中",
+            "text": "有人很喜歡這隻小狗。我看到，就想拍給她看。遇到了，幫我拍一張！"
+          },
+          "points": 0,
+          "stepId": "long-01-s11"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "隆-章1",
+          "text": "隊伍和港邊合照，背景要看得到海或船。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "uploadUrl": null,
+          "requiresUploadToContinue": false,
+          "stepId": "long-01-s12"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "右",
+          "text": "下一站，是我小時候的祕密基地。",
+          "stepId": "long-01-s13"
+        },
+        {
+          "type": "navigation",
+          "text": "拍完照再出發。沿港邊走到高港水花園，找到防空洞的外觀。防空洞不開放，不要進入。",
+          "stepId": "long-01-s14"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "ece58863df279458580baedf9b1770da718120f51333e4b022ee53ac9a93d411"
+          ]
+        },
+        "contextId": "long-01-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      }
+    },
+    {
+      "id": "long-02",
+      "title": "第二章｜高港水花園・防空洞外",
+      "kind": "main",
+      "location": "高港水花園",
+      "background": {
+        "path": "assets/long/backgrounds/long-02.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#DCE4EA"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "想起來",
+          "position": "中",
+          "text": "那個！就那個門口。我們小時候說，這是祕密基地。",
+          "stepId": "long-02-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "其實根本進不去，哈。我們就坐在門口看大人搬貨，比誰先猜到船從哪裡來。",
+          "stepId": "long-02-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "困惑",
+          "position": "中",
+          "text": "筆記第二頁寫：「我們的祕密基地，藏過＿＿＿」。藏過什麼……",
+          "stepId": "long-02-s03"
+        },
+        {
+          "type": "system",
+          "text": "拿出任務袋裡的「美勞簿」。",
+          "stepId": "long-02-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "這是我三年級的美勞簿。我媽什麼都留著。",
+          "stepId": "long-02-s05"
+        },
+        {
+          "type": "question",
+          "questionId": "long-02-q01",
+          "questionType": "dial",
+          "prompt": "美勞簿少了一張紙，只剩靠裝訂線的一小條。對照第一頁的目錄，找出被撕掉的那張紙，正面和背面各是第幾頁。把兩個頁碼連起來（例如第 5、6 頁就轉 0506），用密碼鎖轉出來。",
+          "hints": [
+            {
+              "speaker": "阿隆",
+              "expression": "平常",
+              "text": "一頁一頁翻，跟目錄對。哪幾個題目找不到？"
+            },
+            {
+              "speaker": "阿隆",
+              "expression": "困惑",
+              "text": "一張紙有兩面喔。撕一張，就少兩頁。"
+            },
+            {
+              "speaker": "阿隆",
+              "expression": "平常",
+              "text": "找不到的是「交通工具」跟「我的家」。目錄上寫第幾頁？"
+            }
+          ],
+          "digits": 4,
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "a1bad342604c84b86975cae08bd64c3389c57411ff04839f44e0bcc413956dae"
+            ]
+          },
+          "stepId": "long-02-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "想起來",
+          "position": "中",
+          "text": "十一、十二。對，就是這張。",
+          "stepId": "long-02-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "想起來",
+          "position": "中",
+          "text": "我三年級畫了一張火車要送我爸，他以前在港邊車站上班。",
+          "stepId": "long-02-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "困惑",
+          "position": "中",
+          "text": "結果撕的時候撕壞了，背面的「我的家」也一起撕走。不敢回家，就把美勞簿藏在這個門口。",
+          "stepId": "long-02-s09"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "隔天老師問作業呢？我說被海風吹走了。老師當然不信，哈哈。",
+          "stepId": "long-02-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "感動",
+          "position": "中",
+          "text": "那張畫，最後還是送出去了。畫得很爛就是了。",
+          "stepId": "long-02-s11"
+        },
+        {
+          "type": "system",
+          "text": "把「美勞簿」寫進筆記第二頁的空格。",
+          "stepId": "long-02-s12"
+        },
+        {
+          "type": "observation",
+          "optional": true,
+          "text": "看看防空洞四周，有什麼是三十年前沒有的？",
+          "dialogue": {
+            "speaker": "阿隆",
+            "expression": "平常",
+            "position": "中",
+            "text": "以前這裡只有貨跟人。現在多了好多來散步的人。"
+          },
+          "points": 0,
+          "stepId": "long-02-s13"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "右",
+          "text": "接下來是重頭戲，倉庫。要動腦喔。",
+          "stepId": "long-02-s14"
+        },
+        {
+          "type": "navigation",
+          "text": "往棧貳庫走，路上會經過蓬萊倉庫（只經過）。到了先找地方坐下，這一關要把紙攤開。",
+          "stepId": "long-02-s15"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "b1018cfbb725e8cec85fee33b268b54c25d765fef61893cb157a0640afdb6b8a"
+          ]
+        },
+        "contextId": "long-02-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      }
+    },
+    {
+      "id": "long-03",
+      "title": "第三章｜棧貳庫（大魔王）",
+      "kind": "main",
+      "location": "棧貳庫",
+      "background": {
+        "path": "assets/long/backgrounds/long-03.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#DCE4EA"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "棧貳庫。一九一四年蓋的糖倉。現在變得好漂亮，以前可是堆滿貨的。",
+          "stepId": "long-03-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "那年暑假後半，我到倉庫幫忙點貨。老闆說：「少年仔，你眼睛利，幫我對單。」",
+          "stepId": "long-03-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "困惑",
+          "position": "中",
+          "text": "筆記第三頁寫：「倉庫老闆給我的＿＿＿」。那天，有一箱貨不見了……",
+          "stepId": "long-03-s03"
+        },
+        {
+          "type": "system",
+          "text": "拿出「艙單」「進倉單」「地磅單」「碼頭失物紀錄」四張紙。先看前兩張。",
+          "stepId": "long-03-s04"
+        },
+        {
+          "type": "question",
+          "questionId": "long-03-q01",
+          "questionType": "input",
+          "inputMode": "hashed",
+          "prompt": "艙單是船公司寫的，進倉單是阿隆一箱一箱點的，兩張單的順序不一樣。有哪兩種貨，件數對不上？輸入這兩種貨的名稱。",
+          "hints": [
+            {
+              "speaker": "阿隆",
+              "expression": "平常",
+              "text": "先用嘜頭（KH-A 那種）把兩張單上同一種貨對起來。"
+            },
+            {
+              "speaker": "阿隆",
+              "expression": "困惑",
+              "text": "罐頭我只寫「罐頭」，懶得寫全名，那不算。看數字。"
+            },
+            {
+              "speaker": "阿隆",
+              "expression": "平常",
+              "text": "數字不一樣的，不只一個喔。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "e57aade50e2ab12cde42f9ed4af0421fc75a385c0425719a52521e10e7867aa4",
+              "de41a7896302c8f3f4b2873162c38efe3646e4abf6cdae8a1ef94335babfa26d",
+              "b37d1ab40d7c2ccd20b651d0188706a52ce68326746f682863094b6de6832896",
+              "baf421958ceecdfaa967c8829c60c48f0c71813cee1e6bf2e683e21837320a46",
+              "2bde4ace4769b51bc2a2942f2ce5da031e6b6bab9d5c6d0218f306ae373d6ac6",
+              "e50b48ff355324e9e4acfba38cd1c4b0c992b80d49502bb80e3c0472bae13427",
+              "59c2eabdf7b0be4ad453d782d9e1c8fda99f5d89c406e3a14f2fb57829c015c1",
+              "99cb30bb9442067d89479cf557fddb5e06d20eb76c6ccb34bf4c2de7f3604948",
+              "304c69f507a0a9dce93184c3fc3695ffa1e7ecef8219cff593fd2d41116de259",
+              "69a6f61175639b79e7458c3392f14c168d40890b96d76b777b91adb7a515ecc2",
+              "145a91b11bc6dda138ffc20502592c199ea5869fd6503dcac0cb2ff9a1e4f580",
+              "b65c2d505100fe5d89e895ed48b0940bf21907bdaa87b3dd6cf191df6cfe58d4",
+              "94918f69581e72062f367a48662c540f50388b7f62fd7a145a840980e9db2405",
+              "5623d83a11db94c99e49c98f1bb25ecd302a830806ebc41082ef8fbdadd1e2fe",
+              "1e970c170e859f0b1f08806846d09732bea11c63b931d2a89301d4987e0e19e2",
+              "f9a5a4f4eb49ddbe2e024bd618a0f73e7947aa92531e64d3c6d2ae974fb590a1",
+              "c8af15f92194a57d73919afdf0be29df9fc787906350799c788cbc55a32176c6",
+              "8a06bc2175ca6936ae31cf41a7c8a40ff59528ab6be600b452d1938ddd4ce0ec",
+              "bb4a81c3cf84c89417625f33e0f32e2ec8ad010dcb722c7519f16c8c6d7afc58",
+              "9f8b4d0befcaeb6c4dc91ab2907c4b6f58ee515c0b3fdfd6c3f1b045c1ab3005",
+              "36c998a2eb75771259c8de0dd043e04bcda34339f516fea315a28e88fd9787c0",
+              "dd6f692423dc4217e6701f5675565365448ca01b0efabd742e50839bd375461b",
+              "58908ab990d1a98ddc15e54236207c5895728829e5d34f7f5641155812732620",
+              "da9e6b7cb2528d8322f692b3d006af8040477552c34092917e979dba576578b9",
+              "301ccf5d64a1cb2ca590de71b00ac00b84a32a096ff2cb6c2e622bfc6a4a0399",
+              "efdfd9facab430e32260d61ae4d564d3a6a229a92943f11b0c4da896f4cf705f",
+              "1c272662cb61015fc652c0d31b5f84549518858c63ea80637a24f50b30873422",
+              "038a9c8b464d2c0140ecc125371908cd644aa48cbd9b75efb9f7f175d32837e4",
+              "5bb6bd0a59159ba53192cdad7cf39dba2a0dd8a87e2d4d467ebfad1f74a3c3b8",
+              "1be0bb2d10c4895da4de43b415b551f2fe35511c473aca1c2b8429726a815a68",
+              "0da4f070407787cb6a2542d04038ccab12493175c3c5a2a626f010596d4b6813",
+              "ef3818fe010029264fe6f338c95f0bfa601aa1b3a31bdcd7cbd9870789695cc7",
+              "874616355d7649765473f92a697986afbe235cff184e4556b2e10279f9a08d0a",
+              "2e5bf41521e9854d83354600dc6cf736f5aa46255da82b8e1ad3fe6d305cbe09",
+              "fafc202c8227a25b334d63be40ca6e7c31a8172136adb3e149c1b5616b14456a",
+              "c9326060bc59a63bbe6ae6269a8341e83d0796ce8bf171ecd4657cdca260da75"
+            ]
+          },
+          "stepId": "long-03-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "想起來",
+          "position": "中",
+          "text": "對，薄荷糖少一箱，奶粉多一箱。",
+          "stepId": "long-03-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "困惑",
+          "position": "中",
+          "text": "問題來了：是船公司寫錯，還是我數錯？",
+          "stepId": "long-03-s07"
+        },
+        {
+          "type": "question",
+          "questionId": "long-03-q02",
+          "questionType": "dial",
+          "prompt": "地磅單上，是全部貨物實際秤起來的重量。先算出艙單的總重，跟地磅單比。用差了多少，判斷是哪一種貨真的少了一箱。那種貨一箱幾公斤？用密碼鎖轉出來。",
+          "hints": [
+            {
+              "speaker": "阿隆",
+              "expression": "平常",
+              "text": "把艙單每一種貨的總重加起來，跟地磅單比。"
+            },
+            {
+              "speaker": "阿隆",
+              "expression": "困惑",
+              "text": "如果奶粉真的多一箱，秤起來應該更重才對。"
+            },
+            {
+              "speaker": "阿隆",
+              "expression": "平常",
+              "text": "差了十二公斤。艙單上，哪一種貨一箱十二公斤？"
+            }
+          ],
+          "digits": 2,
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "c8de5c7302110a54134b60ac4f76a7e7cdc0274fc1203028ef21c1f98416edd1"
+            ]
+          },
+          "stepId": "long-03-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "想起來",
+          "position": "中",
+          "text": "十二公斤。薄荷糖，真的少一箱。",
+          "stepId": "long-03-s09"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "奶粉呢？是我數錯，同一箱寫了兩次。哈，被你們抓到了。",
+          "stepId": "long-03-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "最後一步，換你試試看：少的是哪一箱？",
+          "stepId": "long-03-s11"
+        },
+        {
+          "type": "question",
+          "questionId": "long-03-q03",
+          "questionType": "dial",
+          "prompt": "艙單寫著這批薄荷糖的箱號是 3101 到 3110，進倉單記著收到的箱號。找出沒收到的那一箱，再到「碼頭失物紀錄」核對重量，確定是同一箱。把箱號用密碼鎖轉出來。",
+          "hints": [
+            {
+              "speaker": "阿隆",
+              "expression": "平常",
+              "text": "3101 到 3110，一共十箱。進倉單上只有九個號碼。"
+            },
+            {
+              "speaker": "阿隆",
+              "expression": "困惑",
+              "text": "失物紀錄上有兩箱都是十二公斤。號碼也要對得上才算。"
+            },
+            {
+              "speaker": "阿隆",
+              "expression": "平常",
+              "text": "號碼看仔細，1304 跟 3104 不一樣。"
+            }
+          ],
+          "digits": 4,
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "cc0621cbeccd6488bfc659d62d4e97336722938b0234513db3b8b47068cc4f0c"
+            ]
+          },
+          "stepId": "long-03-s12"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "感動",
+          "position": "中",
+          "text": "三一零四。找到了。卡在船跟碼頭中間，撞凹了。",
+          "stepId": "long-03-s13"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "撞凹的罐子賣不出去。老闆說：「少年仔，這罐給你，當工錢。」",
+          "stepId": "long-03-s14"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "想起來",
+          "position": "中",
+          "text": "一罐外國的薄荷糖，鐵罐裝的。我那時候覺得，那是全世界最漂亮的罐子。",
+          "stepId": "long-03-s15"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "貨上岸、進倉，大部分都上了街，被人買走。只有這一罐，跟我回家。",
+          "stepId": "long-03-s16"
+        },
+        {
+          "type": "system",
+          "text": "把「鐵罐」寫進筆記第三頁的空格。",
+          "stepId": "long-03-s17"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "隆-章3",
+          "text": "隊伍和棧貳庫的老倉庫外牆合照。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "uploadUrl": null,
+          "requiresUploadToContinue": false,
+          "stepId": "long-03-s18"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "右",
+          "text": "最後一站，上街！這段有點遠，我們搭捷運。",
+          "stepId": "long-03-s19"
+        },
+        {
+          "type": "navigation",
+          "text": "拍完照再出發。步行約 500 公尺到捷運哈瑪星站，搭一站到鹽埕埔站，再走約 300 公尺到銀座聚場（五福四路 260 巷）。累了一定搭車；體力好的也可以沿七賢路走約 1 公里。",
+          "stepId": "long-03-s20"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "2842f3ef218bd282432996fd5d339e47e9d6267d38823ca3c4fa7a64b26caba3"
+          ]
+        },
+        "contextId": "long-03-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      }
+    },
+    {
+      "id": "long-04",
+      "title": "第四章｜銀座聚場",
+      "kind": "main",
+      "location": "銀座聚場",
+      "background": {
+        "path": "assets/long/backgrounds/long-04.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#DCE4EA"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "想起來",
+          "position": "中",
+          "text": "到了。以前叫國際商場。我小時候，這裡是全高雄最時髦的地方。",
+          "stepId": "long-04-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "船上下來的東西進了倉庫，最後就擺在這種地方的櫥窗裡。外國的糖、外國的布，什麼都有。",
+          "stepId": "long-04-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "大家來這裡逛、來這裡買，鹽埕就熱鬧起來了。",
+          "stepId": "long-04-s03"
+        },
+        {
+          "type": "fieldAction",
+          "text": "在聚場門口找一塊老招牌，大家一起唸出上面的字。（樓上有住戶，請不要進入迴廊和樓梯）",
+          "stepId": "long-04-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "困惑",
+          "position": "中",
+          "text": "筆記第四頁寫：「最後帶她來這裡，然後……」後面沒寫完。",
+          "stepId": "long-04-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "好。現在，可以拆信封了。",
+          "stepId": "long-04-s06"
+        },
+        {
+          "type": "system",
+          "text": "打開「信封」。",
+          "stepId": "long-04-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "想起來",
+          "position": "中",
+          "text": "一罐撞凹的薄荷糖，跟那張明信片。",
+          "stepId": "long-04-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "明信片背面，是我十六歲寫的。寫到一半。",
+          "stepId": "long-04-s09"
+        },
+        {
+          "type": "question",
+          "questionId": "long-04-q01",
+          "questionType": "input",
+          "inputMode": "free",
+          "prompt": "明信片背面寫著：「小妹，這罐糖是坐船從很遠的地方來的。等你哪天回來，我」，寫到這裡就停了。大家討論看看：十六歲的阿隆，後面想寫什麼？把你們的答案打進來。（沒有標準答案）",
+          "hints": [
+            {
+              "speaker": "阿隆",
+              "expression": "平常",
+              "text": "想想看，今天一路上，我最想帶人去看什麼？"
+            },
+            {
+              "speaker": "阿隆",
+              "expression": "困惑",
+              "text": "不用寫得很好。我自己都寫不完了，哈。"
+            },
+            {
+              "speaker": "阿隆",
+              "expression": "平常",
+              "text": "寫兩個字以上就可以。"
+            }
+          ],
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 2
+          },
+          "stepId": "long-04-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "嗯……寫得比我好。哈。",
+          "stepId": "long-04-s11"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "感動",
+          "position": "中",
+          "text": "那是要給那個讀完國小就搬走的鄰居小妹妹的。以前我常帶她上學。",
+          "stepId": "long-04-s12"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "想起來",
+          "position": "中",
+          "text": "罐蓋上那隻狗，是我畫的。她那時候很喜歡一隻卡通小狗，我畫不像。",
+          "stepId": "long-04-s13"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "困惑",
+          "position": "中",
+          "text": "她搬走以後我才發現，我根本不知道她搬去哪裡。信封上沒有地址，寄不出去。",
+          "stepId": "long-04-s14"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "所以我就一直留著。看到港邊什麼好東西，就想：以後帶她來看。",
+          "stepId": "long-04-s15"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "感動",
+          "position": "中",
+          "text": "我想寫的是：「等你哪天回來，我帶你走一遍。看船、祕密基地、糖倉，最後來這裡。」",
+          "stepId": "long-04-s16"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "感動",
+          "position": "中",
+          "text": "……就是你們今天走的這條路。謝謝你們，替我走完了。",
+          "stepId": "long-04-s17"
+        },
+        {
+          "type": "system",
+          "text": "把「帶你走一遍」寫進筆記第四頁的空格。",
+          "stepId": "long-04-s18"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "隆-章4",
+          "text": "一位隊員拿著明信片和鐵罐，背景是銀座聚場的門口或老招牌（不要拍到住戶）。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "uploadUrl": null,
+          "requiresUploadToContinue": false,
+          "stepId": "long-04-s19"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "左",
+          "text": "好啦，走那麼多路，肚子餓了吧？這附近好吃的很多。記得帶一樣有故事的東西回去。",
+          "stepId": "long-04-s20"
+        },
+        {
+          "type": "navigation",
+          "text": "拍完照，午餐在銀座、堀江一帶。13:50 前回到出發點。",
+          "stepId": "long-04-s21"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "long-end",
+      "title": "正常過關",
+      "kind": "normalEnding",
+      "location": "",
+      "background": {
+        "path": "assets/long/backgrounds/long-end.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#DCE4EA"
+        }
+      },
+      "steps": [
+        {
+          "type": "ending",
+          "status": "normal",
+          "title": "謝謝你們，陪阿隆走完那趟沒走成的路",
+          "paragraphs": [
+            "阿隆在港邊長大。小時候坐在防空洞門口看船，十六歲那年暑假在碼頭和倉庫打工，後來跑了大半輩子的貨。",
+            "他常說：「一個城市怎麼長大，看貨就知道。」船進來，貨進倉，上了街，鹽埕就熱鬧起來。",
+            "他講話快、愛開玩笑，遇到難題就說「換你試試看」。可是有一罐撞凹的薄荷糖，他留了三十幾年，一直沒打開。",
+            "今天你們替他把筆記補完，也替他把那趟沒走成的路，走了一遍。",
+            "他說：「東西會被賣掉、會被吃掉。只有想帶人去看的地方，一直都在。」"
+          ],
+          "nextButton": {
+            "label": "還有一件事……",
+            "targetChapterId": "long-bonus"
+          },
+          "stepId": "long-end-s01"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "long-bonus",
+      "title": "彩蛋關",
+      "kind": "bonus",
+      "location": "",
+      "background": {
+        "path": "assets/long/backgrounds/long-bonus.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#DCE4EA"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "眼睛利的，再考你們兩題。",
+          "stepId": "long-bonus-s01"
+        },
+        {
+          "type": "question",
+          "questionId": "long-bonus-q01",
+          "questionType": "input",
+          "inputMode": "hashed",
+          "prompt": "那張舊照片上，袋子的提把畫了什麼？",
+          "hints": [
+            {
+              "speaker": "阿隆",
+              "expression": "平常",
+              "text": "麥克筆畫的，我說過很帥的那個。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "55cb7989f76fe23ac1a4cbb39e0120f33fed5c496fd944e272ae7b8beadcd057",
+              "a125ca91ac3596d58a9776d5434bc1c8f60529070085f5b1a5209414a4f9fe4a",
+              "fef559b8f4874f522338de547edacb8320a5b8c1b64fe738d17f7151cfafa7a4",
+              "27863c04d9a87bf4c310a6fa2bae19cb800f531f9812d1587c4fe78d6da6b173",
+              "df18e85c1deefed96318416315b581c16cc460aa5fc4aa0a7f005fd15eaa5a87",
+              "bdf6cbc76c2a0cc48a6ac8fc5767b3560148fd0f5ff8d8cfbf6252060bbc0321",
+              "edeb552bbdcae3372fb6468f9e514dd5957178c508ac5d1017fd6e5afcfc7fd8",
+              "a122631dc1eaf52dbd216a095e293bb19012dbc58468f7650f43ba4edc6a98a2",
+              "6f9cb11ae2a27cd831be3d08ca5128e0b8e410abc61e3b08677220f268d327ae",
+              "b9902bf9069deead3d27d5b80169b1a848d28c11be68d21704e2036f18c2be02",
+              "5e5a13f2901e51c67e1f0c715b6c8b4e6f11c2d2a22fb6b0b1ecb146deeffee4"
+            ]
+          },
+          "stepId": "long-bonus-s02"
+        },
+        {
+          "type": "question",
+          "questionId": "long-bonus-q02",
+          "questionType": "input",
+          "inputMode": "hashed",
+          "prompt": "美勞簿剩下的那一小條上，班級欄還看得到幾年級？",
+          "hints": [
+            {
+              "speaker": "阿隆",
+              "expression": "平常",
+              "text": "那張畫，是我幾年級畫的？"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "103cbeee8d5be5b1d41789835cf88d46b9e0768f58730afec03eca86c006b88f",
+              "6d3ec69b14e1d34a50e364b33a4b9bba815a523414a9bb19f6f6d80c5e61aaa9",
+              "970a3e977a085d767c6834a990791762d4334de3ec32df6bedb6b6dd924a993c",
+              "e2d23043e9ce7f9d79ce43d9116bb537178651d56410ece03328af033c8f9b8f",
+              "9f6fe68239865f0a4ae374f6641da9d79082d2ccb66d96c6ba5e26399c290999",
+              "d55dcc483272c97f71e809871e26a4d128a075a081aa4d736b89a3f733d8ffb1",
+              "5cf4aeb40b262c485ef23fae77725f29d69eaa4497cd215d12c4b2324c7c8042",
+              "6026a24a63618fde626196822f696479f485face59ec46dc20d7deedf21a3a24"
+            ]
+          },
+          "stepId": "long-bonus-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "感動",
+          "position": "中",
+          "text": "都記得。很好。",
+          "stepId": "long-bonus-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "美勞簿那一小條、這張舊照片，幫我帶回去。說不定那裡，有人認得。",
+          "stepId": "long-bonus-s05"
+        },
+        {
+          "type": "ending",
+          "status": "perfect",
+          "requirements": {
+            "allBonusQuestionsCorrect": true,
+            "hintCountAffectsResult": false
+          },
+          "stepId": "long-bonus-s06"
+        },
+        {
+          "type": "sealedEvidence",
+          "evidenceId": "long-evidence",
+          "stepId": "long-bonus-s07"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      }
+    }
+  ]
+}

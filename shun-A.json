@@ -1,0 +1,1205 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "contentVersion": "0.1.2",
+  "releaseStatus": "review",
+  "routeId": "shun",
+  "routeLabel": "鐵與濱線｜順伯線",
+  "reportingRoute": "順",
+  "variant": "A",
+  "variantLabel": "單一版本",
+  "npc": {
+    "name": "順伯",
+    "portraits": {
+      "平常": {
+        "path": "assets/shun/npc/shun-normal.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      },
+      "困惑": {
+        "path": "assets/shun/npc/shun-confused.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      },
+      "想起來": {
+        "path": "assets/shun/npc/shun-remember.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      },
+      "感動": {
+        "path": "assets/shun/npc/shun-moved.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      }
+    },
+    "fallbackExpression": "平常"
+  },
+  "answerValidation": {
+    "algorithm": "SHA-256",
+    "salt": "fd9cf7e79fce71bc647844a672c78ab0",
+    "encoding": "UTF-8",
+    "messageFormat": "salt:contextId:canonicalValue",
+    "normalization": {
+      "fullwidthAsciiToHalfwidth": true,
+      "ideographicSpaceToAscii": true,
+      "removeAllWhitespace": true,
+      "lowercaseAsciiLetters": true,
+      "removePunctuation": false
+    },
+    "canonicalizations": {
+      "normalizedText": "normalize(input)",
+      "optionId": "id",
+      "unorderedIds": "sort ASCII IDs then join with |",
+      "orderedIds": "join given IDs with |"
+    }
+  },
+  "policy": {
+    "hintCsv": {
+      "url": null,
+      "keyFields": [
+        "routeId",
+        "variant",
+        "chapterId",
+        "questionId",
+        "hintNo"
+      ],
+      "override": "textOnly",
+      "fallback": "embedded"
+    },
+    "hints": {
+      "incorrectAnswer": "retryOnly",
+      "manualRequest": "revealNext",
+      "count": "newlyRevealed",
+      "maxPerQuestion": 3
+    },
+    "lineHelp": {
+      "label": "到活動 LINE 群求救",
+      "url": null,
+      "skipInputLabel": "輸入跳關碼"
+    },
+    "photoUploadEnabled": false,
+    "progressReportingRequired": true,
+    "truthPageEnabled": false,
+    "perfectCondition": "allBonusQuestionsCorrect"
+  },
+  "assets": {
+    "basePath": "./",
+    "allowPlaceholderInReview": true,
+    "ui": {
+      "rotaryLock": "assets/zhen/puzzles/rotary-lock.webp",
+      "backpackIcon": "assets/zhen/ui/backpack-icon.webp",
+      "dialogueBox": "assets/zhen/ui/dialogue-box.webp",
+      "paperTexture": "assets/zhen/ui/paper-texture.webp",
+      "dragSlot": "assets/zhen/ui/drag-slot.webp",
+      "evidenceFrame": "assets/zhen/cards/evidence-frame.webp"
+    }
+  },
+  "cards": [],
+  "collections": [],
+  "evidence": {
+    "id": "shun-evidence",
+    "title": "封印的證據卡",
+    "image": {
+      "path": "assets/shun/cards/evidence-train-packet.webp",
+      "placeholder": {
+        "kind": "sealedCard"
+      },
+      "display": "document",
+      "alt": "撕邊不整齊、車窗畫成星星的火車畫，和畫著兩個圈的紙包"
+    },
+    "quote": "",
+    "schoolTrace": "我們那時候學校的名字，比現在長兩個字。",
+    "sealText": "回到出發點，這張卡會派上用場。",
+    "showTeam": true,
+    "showCompletionTime": true,
+    "unlockOn": "perfect",
+    "detailImage": null
+  },
+  "chapterOrder": [
+    "shun-00",
+    "shun-01",
+    "shun-02",
+    "shun-03",
+    "shun-04",
+    "shun-05",
+    "shun-end",
+    "shun-bonus"
+  ],
+  "chapters": [
+    {
+      "id": "shun-00",
+      "title": "序章",
+      "kind": "prologue",
+      "location": "出發點",
+      "background": {
+        "path": "assets/shun/backgrounds/shun-00.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#E6E1D6"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "我是順伯。以前在港站上班。",
+          "stepId": "shun-00-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "有人想聽我講以前的事。我想講對，不想講錯。",
+          "stepId": "shun-00-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "困惑",
+          "position": "中",
+          "text": "袋子裡有一本筆記，是我最後一年值班寫的。字是我的，地方我對不上了。",
+          "stepId": "shun-00-s03"
+        },
+        {
+          "type": "system",
+          "text": "請拿出任務袋裡的「值班筆記」。",
+          "stepId": "shun-00-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "右",
+          "text": "先到哈瑪星。搭捷運，一站。出 2 號出口，就是以前的車站。",
+          "stepId": "shun-00-s05"
+        },
+        {
+          "type": "navigation",
+          "text": "捷運鹽埕埔站搭一站到哈瑪星站，從 2 號出口出來，就是舊打狗驛故事館。",
+          "stepId": "shun-00-s06"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "shun-01",
+      "title": "第一章｜舊打狗驛故事館",
+      "kind": "main",
+      "location": "舊打狗驛故事館",
+      "background": {
+        "path": "assets/shun/backgrounds/shun-01.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#E6E1D6"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "想起來",
+          "position": "中",
+          "text": "……這裡。站房還在。",
+          "stepId": "shun-01-s01"
+        },
+        {
+          "type": "system",
+          "text": "故事館裡有一塊大黑板，右邊寫著一個日期。先去看看。（黑板文字請勿觸碰）",
+          "stepId": "shun-01-s02"
+        },
+        {
+          "type": "fieldAction",
+          "text": "找到黑板右邊的日期，大家一起唸出來。",
+          "stepId": "shun-01-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "感動",
+          "position": "中",
+          "text": "九十七年十二月。黑板上的字，停在那個月。",
+          "stepId": "shun-01-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "那年年底，港站就停了。我也是那年退的。",
+          "stepId": "shun-01-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "筆記第一頁，是我早上看的表。你們幫我對對看。",
+          "stepId": "shun-01-s06"
+        },
+        {
+          "type": "question",
+          "questionId": "shun-01-q01",
+          "questionType": "dial",
+          "prompt": "筆記第一頁寫著「從高雄港開，經鼓山，到前鎮車場。十一點四十五分。車次□□□。」在故事館找到「高雄港站北號誌樓列車到開時刻表」，找出這班車的車次。記下車次，回到手機上，用密碼鎖轉出來。",
+          "hints": [
+            {
+              "speaker": "順伯",
+              "expression": "平常",
+              "text": "表上的站名，不是寫國字。是電碼。"
+            },
+            {
+              "speaker": "順伯",
+              "expression": "困惑",
+              "text": "表下面那塊牌子，寫了每個電碼是哪一站。高雄港是「ㄍㄍ」。"
+            },
+            {
+              "speaker": "順伯",
+              "expression": "平常",
+              "text": "同一條路線有兩班。看時間，十一點四十五分那班。"
+            }
+          ],
+          "digits": 3,
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "7ed832c0151a23e25ed6647c9b298614b532f5c99cddfd2031224fb41e61727e"
+            ]
+          },
+          "stepId": "shun-01-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "想起來",
+          "position": "中",
+          "text": "八二一。對。",
+          "stepId": "shun-01-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "表上寫什麼，車就怎麼走。一班都不能看錯。",
+          "stepId": "shun-01-s09"
+        },
+        {
+          "type": "system",
+          "text": "把「821」寫進筆記第一頁的空格。",
+          "stepId": "shun-01-s10"
+        },
+        {
+          "type": "observation",
+          "optional": true,
+          "text": "館內有一塊「國音電碼藏在哪？」的小牌。",
+          "dialogue": {
+            "speaker": "順伯",
+            "expression": "平常",
+            "position": "中",
+            "text": "以前站跟站之間傳消息，站名都縮成這種短碼。"
+          },
+          "points": 0,
+          "stepId": "shun-01-s11"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "順-章1",
+          "text": "隊伍和大黑板或時刻表合照（不碰黑板、避開玻璃反光）。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "uploadUrl": null,
+          "requiresUploadToContinue": false,
+          "stepId": "shun-01-s12"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "右",
+          "text": "看完表，要去點車了。外面那排車，第 4 根柱子旁邊。",
+          "stepId": "shun-01-s13"
+        },
+        {
+          "type": "navigation",
+          "text": "拍完照再出發。走出故事館到月台，找掛著「4」號牌的柱子。",
+          "stepId": "shun-01-s14"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "6dddb33d8c6ff8d27563ccbc26392cb4bb2e6d9ca1b1ee94d2e648c2851e812c"
+          ]
+        },
+        "contextId": "shun-01-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      }
+    },
+    {
+      "id": "shun-02",
+      "title": "第二章｜4 號柱旁的敞車",
+      "kind": "main",
+      "location": "哈瑪星鐵道文化園區・月台",
+      "background": {
+        "path": "assets/shun/backgrounds/shun-02.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#E6E1D6"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "這月台很低吧。明治四十一年，縱貫線通車，車站搬到這裡，就蓋了這個月台。",
+          "stepId": "shun-02-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "二十幾公分高。月台矮，車廂高。",
+          "stepId": "shun-02-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "想起來",
+          "position": "中",
+          "text": "後來別的大站，月台一層一層加高。現在上車，跟車廂一樣平。",
+          "stepId": "shun-02-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "想起來",
+          "position": "中",
+          "text": "這裡沒加高。新的高雄車站蓋好以後，這裡多半跑貨車，很少有客人上下車。",
+          "stepId": "shun-02-s20"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "感動",
+          "position": "中",
+          "text": "我來上班的時候，它就是這個高度。到我退休，還是這個高度。",
+          "stepId": "shun-02-s21"
+        },
+        {
+          "type": "observation",
+          "optional": true,
+          "text": "大家用手掌量量看月台有多高，再看看火車的車門比月台高多少。",
+          "dialogue": {
+            "speaker": "順伯",
+            "expression": "平常",
+            "position": "中",
+            "text": "月台只有兩個手掌高，車廂卻高得多。以前上車，要踩車門邊的梯子一階一階爬上去。"
+          },
+          "points": 0,
+          "stepId": "shun-02-s04"
+        },
+        {
+          "type": "observation",
+          "optional": true,
+          "text": "看看月台邊緣那一排長條石頭。站在月台上看就好，不要下到軌道。",
+          "dialogue": {
+            "speaker": "順伯",
+            "expression": "平常",
+            "position": "中",
+            "text": "那是花崗岩。貨一車一車從這裡搬上搬下，石頭都磨亮了。"
+          },
+          "points": 0,
+          "stepId": "shun-02-s22"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "上工第一件事，點車。",
+          "stepId": "shun-02-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "筆記第二頁寫「載重比那輛少五噸」。那輛，就是 4 號柱子旁邊這輛黑色敞車。",
+          "stepId": "shun-02-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "困惑",
+          "position": "中",
+          "text": "車身上的字，一個一個對。重是多少，空是多少，前面那個數字又是什麼。",
+          "stepId": "shun-02-s07"
+        },
+        {
+          "type": "system",
+          "text": "「哈瑪星號」會在軌道上行駛。看車時站在軌道外；車開走了，就在月台安全處等它回來（約 15 分鐘）。",
+          "stepId": "shun-02-s08"
+        },
+        {
+          "type": "question",
+          "questionId": "shun-02-q01",
+          "questionType": "dial",
+          "prompt": "找到 4 號柱旁的敞車（車身寫著 35G ㄨㄍㄇ 20060、重 53、空 18）。從這輛真車的數字，找出「重」「空」和前面的「35」之間的關係，再算出筆記第二頁那輛車的「重」。算出來後，回到手機上，用密碼鎖轉出來。",
+          "hints": [
+            {
+              "speaker": "順伯",
+              "expression": "平常",
+              "text": "重 53，空 18。差多少？"
+            },
+            {
+              "speaker": "順伯",
+              "expression": "困惑",
+              "text": "那個差，跟前面「35G」的 35 一樣嗎？前面的數字，是它能載多少。"
+            },
+            {
+              "speaker": "順伯",
+              "expression": "平常",
+              "text": "我的車少五噸，空車十六。能載多少，加上空車，就是重。"
+            }
+          ],
+          "digits": 2,
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "8ac94bc1958bd96687db6da22e5f34bc27c2950f07233e09eb7c1ee5f04fed5b"
+            ]
+          },
+          "stepId": "shun-02-s09"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "想起來",
+          "position": "中",
+          "text": "對，四十六。",
+          "stepId": "shun-02-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "點車就是這樣，一輛一輛對過去。點錯一輛，後面全部錯。",
+          "stepId": "shun-02-s11"
+        },
+        {
+          "type": "system",
+          "text": "把「46」寫進筆記第二頁的空格。等一下會用到這兩個數字。",
+          "stepId": "shun-02-s12"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "右",
+          "text": "車點完了，要進場。找個能坐下來的地方，把題卡攤開。",
+          "stepId": "shun-02-s13"
+        },
+        {
+          "type": "navigation",
+          "text": "在月台雨棚下找地方坐下，遠離「哈瑪星號」行駛的軌道。",
+          "stepId": "shun-02-s14"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "1155d5e162c461b6048d1b241597b8c160c575412fe46d56391b1cb19300e82f"
+          ]
+        },
+        "contextId": "shun-02-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      }
+    },
+    {
+      "id": "shun-03",
+      "title": "第三章｜月台雨棚下",
+      "kind": "main",
+      "location": "哈瑪星鐵道文化園區・月台雨棚",
+      "background": {
+        "path": "assets/shun/backgrounds/shun-03.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#E6E1D6"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "三條線，只有一條走得通。走錯，整列車卡在場裡。",
+          "stepId": "shun-03-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "題卡攤開。剛剛那個數字，用得到。",
+          "stepId": "shun-03-s02"
+        },
+        {
+          "type": "system",
+          "text": "拿出任務袋裡的「鋪軌 A3 題卡」和軌道小卡。",
+          "stepId": "shun-03-s03"
+        },
+        {
+          "type": "question",
+          "questionId": "shun-03-q01",
+          "questionType": "input",
+          "inputMode": "hashed",
+          "prompt": "6×6 格子，外側數字表示那一行或那一列有幾格要鋪軌道。軌道從左側「起點」進入、從下方「終點」離開，連成一條，不分岔、不交叉。外側兩個空白，填入第二章的「46」：上方第五行填 4、右側第二列填 6。軌道只經過六個圓圈站名中的四個，依火車行駛順序讀出，就是筆記第三頁的口訣。請輸入這四個字。",
+          "hints": [
+            {
+              "speaker": "順伯",
+              "expression": "平常",
+              "text": "先填那兩個空白。上面第五行是 4，右邊第二列是 6。"
+            },
+            {
+              "speaker": "順伯",
+              "expression": "困惑",
+              "text": "數字最大的那幾行，幾乎整行都要鋪。先把確定的格子填上。"
+            },
+            {
+              "speaker": "順伯",
+              "expression": "平常",
+              "text": "從起點走一遍，經過的圓圈依序唸出來。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "79b2fd9a7cfcc341025522af9dd060393420229d10ebe2ec73b59d2894a788e8",
+              "30be88deb3e22533ac1a00f04db4e03b60ecabcb36cd490c0261a543e258e1b6"
+            ]
+          },
+          "stepId": "shun-03-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "想起來",
+          "position": "中",
+          "text": "對。出港優先。",
+          "stepId": "shun-03-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "要出去的先走，進來的等一下。這句話，我說了四十幾年。",
+          "stepId": "shun-03-s06"
+        },
+        {
+          "type": "system",
+          "text": "把「出港優先」寫進筆記第三頁的空格。",
+          "stepId": "shun-03-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "筆記裡夾著一個信封。現在可以打開了。",
+          "stepId": "shun-03-s08"
+        },
+        {
+          "type": "system",
+          "text": "打開「火車畫」信封。",
+          "stepId": "shun-03-s09"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "困惑",
+          "position": "中",
+          "text": "這張我也記得。畫得不太像。",
+          "stepId": "shun-03-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "窗戶畫成星星。火車哪有星星窗戶。",
+          "stepId": "shun-03-s11"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "感動",
+          "position": "中",
+          "text": "……我一直帶著。",
+          "stepId": "shun-03-s12"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "右",
+          "text": "進場了。接下來，要跟號誌樓的人對話。",
+          "stepId": "shun-03-s13"
+        },
+        {
+          "type": "navigation",
+          "text": "沿月台往北走，約 300 公尺到北號誌樓。二樓週末開放，時間夠可以上去看一排閘柄（加分，不上樓也能解題）。",
+          "stepId": "shun-03-s14"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "142d81f840393f266e5409bf715388cc6363dc997a9ffba968dfc4b83cc27814"
+          ]
+        },
+        "contextId": "shun-03-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      }
+    },
+    {
+      "id": "shun-04",
+      "title": "第四章｜北號誌樓",
+      "kind": "main",
+      "location": "北號誌樓",
+      "background": {
+        "path": "assets/shun/backgrounds/shun-04.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#E6E1D6"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "站在軌道旁邊的人，看不到整座車站。",
+          "stepId": "shun-04-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "號誌樓裡的人看得到，可是碰不到軌道。",
+          "stepId": "shun-04-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "困惑",
+          "position": "中",
+          "text": "兩邊要怎麼知道，對方懂了？",
+          "stepId": "shun-04-s03"
+        },
+        {
+          "type": "system",
+          "text": "先找到北號誌樓旁那支高高的「臂木式號誌機」，看旁邊的說明：臂木平舉＝險阻，不能通行；往下斜 45 度＝平安，可以前進。",
+          "stepId": "shun-04-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "那支是號誌機。手臂平平的，車就停；手臂放下來，車才能走。",
+          "stepId": "shun-04-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "我們今天的手勢，「停」就照它，兩手平舉。",
+          "stepId": "shun-04-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "分成兩組。一組站在號誌樓前，一組走遠一點。",
+          "stepId": "shun-04-s07"
+        },
+        {
+          "type": "system",
+          "text": "拿出「全局卡」、三張「轉轍卡」和兩張「手勢對照表」。指揮組 2 人站在北號誌樓前；現場組 3 人走到 30–50 公尺外看得到指揮組的地方。不要站上或穿越軌道。",
+          "stepId": "shun-04-s08"
+        },
+        {
+          "type": "question",
+          "questionId": "shun-04-q01",
+          "questionType": "input",
+          "inputMode": "hashed",
+          "prompt": "不能說話、不能打電話，只能用手勢：舉左手＝左、舉右手＝右、雙手往兩側平舉＝停、拍兩下＝下一個、比 OK＝確認。指揮組比一個手勢，現場組比回同一個手勢；指揮組看到對的回覆再比 OK，現場組才能翻卡。照全局卡的方向翻好三張轉轍卡，依 A、B、C 排好，輸入讀出的三個字。",
+          "hints": [
+            {
+              "speaker": "順伯",
+              "expression": "平常",
+              "text": "先等等。你們每一次，都有回覆嗎？"
+            },
+            {
+              "speaker": "順伯",
+              "expression": "困惑",
+              "text": "指揮的人看到對的回覆，才比 OK。沒看到 OK，不能翻。"
+            },
+            {
+              "speaker": "順伯",
+              "expression": "平常",
+              "text": "A 左、B 右、C 左。讀不通，就是有一張翻錯了。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "d95fae65a819c4201cd3bbafe3012708985691809c353d177a9a365918ba8896",
+              "123803dbd5a9a9fffec75ee5b37b9a08dcefbc87d14731a8d69c0da3bf18ed76"
+            ]
+          },
+          "stepId": "shun-04-s09"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "想起來",
+          "position": "中",
+          "text": "再確認。對。",
+          "stepId": "shun-04-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "號誌樓裡的人說好，我們才動。我們回覆了，他才放心。",
+          "stepId": "shun-04-s11"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "感動",
+          "position": "中",
+          "text": "那時候每天這樣互相問。問了四十幾年，沒人嫌煩。",
+          "stepId": "shun-04-s12"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "樓上那排閘柄也是這樣。條件不對，它就拉不動。機器也在幫人再確認。",
+          "stepId": "shun-04-s13"
+        },
+        {
+          "type": "system",
+          "text": "把「再確認」寫進筆記第四頁的空格。",
+          "stepId": "shun-04-s14"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "順-章4",
+          "text": "拍到現場組正在比手勢的照片，背景是北號誌樓。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "uploadUrl": null,
+          "requiresUploadToContinue": false,
+          "stepId": "shun-04-s15"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "右",
+          "text": "工作都做完了。剩最後一頁。往鹽埕那邊走。",
+          "stepId": "shun-04-s16"
+        },
+        {
+          "type": "navigation",
+          "text": "拍完照再出發。往園區北端、五福四路的方向走，在「1900」地標附近找地方停下來。",
+          "stepId": "shun-04-s17"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "42dbdaa799189fca5ff077cc3db58341cc40c9a0cce8ab7c8d8265a81173bfe2"
+          ]
+        },
+        "contextId": "shun-04-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      }
+    },
+    {
+      "id": "shun-05",
+      "title": "第五章｜園區北端",
+      "kind": "main",
+      "location": "哈瑪星鐵道文化園區・北端",
+      "background": {
+        "path": "assets/shun/backgrounds/shun-05.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#E6E1D6"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "港站最後一班車，是 S200 型的火車頭拉出去的。",
+          "stepId": "shun-05-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "那天我把每一件事都做完了。路牌也帶回號誌樓了。",
+          "stepId": "shun-05-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "困惑",
+          "position": "中",
+          "text": "最後一頁那一串數字，是我自己的寫法。前面幾頁，你們都幫我補好了。用它們，就讀得出來。",
+          "stepId": "shun-05-s03"
+        },
+        {
+          "type": "question",
+          "questionId": "shun-05-q01",
+          "questionType": "input",
+          "inputMode": "hashed",
+          "prompt": "筆記最後一頁寫著「2-5、2-2、3-17、5-5、2-3、3-11、4-9、5-6、5-19」，旁邊一行小字「頁－字，標點不算」。用補好的筆記找出每一個字，連成一句話輸入。",
+          "hints": [
+            {
+              "speaker": "順伯",
+              "expression": "平常",
+              "text": "第一個數字是第幾頁，第二個數字是那一頁的第幾個字。"
+            },
+            {
+              "speaker": "順伯",
+              "expression": "困惑",
+              "text": "標點不算。框框裡你們補上的字，要算。"
+            },
+            {
+              "speaker": "順伯",
+              "expression": "平常",
+              "text": "第一個字在第二頁，第五個字。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "03ddb35e2e8c871e49c62023539b567a1c84d4834a340d83afafc70730151ee0",
+              "a370a8ff85761edd356ad594b682a3f2a5d87939f595bd36f42989f1b3913ae7",
+              "dc7ee80fc908e27a397ba3d0943ad1185e102c17ed588a99b98bae7c4f81fd1f"
+            ]
+          },
+          "stepId": "shun-05-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "感動",
+          "position": "中",
+          "text": "……對。",
+          "stepId": "shun-05-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "那天是港站最後一年。每一件事都做完了。",
+          "stepId": "shun-05-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "感動",
+          "position": "中",
+          "text": "只有這一行，我忘了。",
+          "stepId": "shun-05-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "筆記裡還有一個信封。你們打開。",
+          "stepId": "shun-05-s08"
+        },
+        {
+          "type": "system",
+          "text": "打開「紙包」信封。",
+          "stepId": "shun-05-s09"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "想起來",
+          "position": "中",
+          "text": "這個記號，是家裡畫的。兩個圈，是給晚下班的人的。",
+          "stepId": "shun-05-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "感動",
+          "position": "中",
+          "text": "這麼多年，我一直以為工作做好就好。",
+          "stepId": "shun-05-s11"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "今天，幫我帶一點甜的回去。",
+          "stepId": "shun-05-s12"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "左",
+          "text": "往那邊走，是我以前上學的路。",
+          "stepId": "shun-05-s13"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "左",
+          "text": "我們那時候學校的名字，比現在長兩個字。",
+          "stepId": "shun-05-s14"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "順-章5",
+          "text": "一位隊員拿著攤開的紙包，背景是往鹽埕的街口。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "uploadUrl": null,
+          "requiresUploadToContinue": false,
+          "stepId": "shun-05-s15"
+        },
+        {
+          "type": "navigation",
+          "text": "拍完照再出發。午餐在五福四路西段（福利咖啡社、送噹、厚里火車麵包、小李山西刀削麵等推薦店家），順便替順伯買一份「甜的」。13:50 前回到出發點。",
+          "stepId": "shun-05-s16"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "fb00e5475f9ce675c373b1449df72a8ec7a17542c1d3919f71769e4f3450f7ea"
+          ]
+        },
+        "contextId": "shun-05-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      }
+    },
+    {
+      "id": "shun-end",
+      "title": "正常過關",
+      "kind": "normalEnding",
+      "location": "",
+      "background": {
+        "path": "assets/shun/backgrounds/shun-end.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#E6E1D6"
+        }
+      },
+      "steps": [
+        {
+          "type": "ending",
+          "status": "normal",
+          "title": "謝謝你們，陪順伯下了最後一班",
+          "paragraphs": [
+            "順伯十八歲進鐵路，在港站看表、點車、排車，一做就是四十幾年。他話不多，口頭禪是「先等等，再確認一次」。",
+            "2008 年，高雄港站停用。那一年，他把每一件交代的事都做完，最後一面路牌帶回號誌樓，也跟著退休了。",
+            "後來港站變成了園區，舊車廂排在草地上，觀光列車在週末慢慢開過。順伯偶爾會回來看看，看那些車還在不在。",
+            "他說：「車停了沒關係。只要有人還記得它們怎麼走，就好。」",
+            "謝謝你們陪他把那本筆記一頁一頁補好。"
+          ],
+          "nextButton": {
+            "label": "還有一件事……",
+            "targetChapterId": "shun-bonus"
+          },
+          "stepId": "shun-end-s01"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "shun-bonus",
+      "title": "彩蛋關",
+      "kind": "bonus",
+      "location": "",
+      "background": {
+        "path": "assets/shun/backgrounds/shun-bonus.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#E6E1D6"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "你們看得很仔細。我再問兩件事。",
+          "stepId": "shun-bonus-s01"
+        },
+        {
+          "type": "question",
+          "questionId": "shun-bonus-q01",
+          "questionType": "input",
+          "inputMode": "hashed",
+          "prompt": "信封裡那張火車畫，車窗畫成了什麼形狀？",
+          "hints": [
+            {
+              "speaker": "順伯",
+              "expression": "平常",
+              "text": "火車哪有那種窗戶。我說過的。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "1f61c7f6784f310c4b0d87f515325532f8e05dec0343b6bd2ea1238e005b36cd",
+              "4e9ffd63e1309410cee6df5073ff5a5481621aead81468cef4a99b96a10720ac",
+              "f9269c57eb244485d70ee22592d6dc7f09f6e7d13cb76b62b020f501bffdfb81",
+              "0b4c923fdd34f45f3a36b51624293a2af88c64e987f8ada2dc7c56b602e6a617",
+              "28e62e7aeda442212cf78e174f658e6d6a4c01e19d2d6fe029d2c52bb0443e64",
+              "340685532b6628ad12c0f639caac7b12bf6c64f6d652260819045c4aefadddd6"
+            ]
+          },
+          "stepId": "shun-bonus-s02"
+        },
+        {
+          "type": "question",
+          "questionId": "shun-bonus-q02",
+          "questionType": "input",
+          "inputMode": "hashed",
+          "prompt": "紙包上，畫了幾個圈？",
+          "hints": [
+            {
+              "speaker": "順伯",
+              "expression": "平常",
+              "text": "給晚下班的人的，是幾個？"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "dfd16988454683b3f55324b801b433e97c08141d60a70eb5767488ffd7b7c9f9",
+              "b127bb354b2f0b74a2ed6deecde15fa32a812f70d636f5aba1c5567a8f98af18",
+              "92b3e2dca2f60ec60e92963562cc3ff6592021ded63a720caa067e0590657eea",
+              "0f0ff7a3a122e8217155f0c03c71826d389851e39c4a1af907568cb6e7ed1c5e",
+              "f42ff100ac393c75649790b4366c9b13eb4b650ae80a15be27fbaa8ad2e155af",
+              "6216e3e1b80143558ba3057e5614376499301245ebfd023fd8fa9933872d484b",
+              "e52d337486166da32099f98eccbb9540207d1a94dad546ceb01f7d20aa67be80",
+              "8cb425fa4b9624efe8c405b04402196c37d1b1bc1d87ae130db088f8129b8214"
+            ]
+          },
+          "stepId": "shun-bonus-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "感動",
+          "position": "中",
+          "text": "都記得。好。",
+          "stepId": "shun-bonus-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "順伯",
+          "expression": "平常",
+          "position": "中",
+          "text": "這兩樣東西，請幫我帶回去。也許那裡，有人認得。",
+          "stepId": "shun-bonus-s05"
+        },
+        {
+          "type": "ending",
+          "status": "perfect",
+          "requirements": {
+            "allBonusQuestionsCorrect": true,
+            "hintCountAffectsResult": false
+          },
+          "stepId": "shun-bonus-s06"
+        },
+        {
+          "type": "sealedEvidence",
+          "evidenceId": "shun-evidence",
+          "stepId": "shun-bonus-s07"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      }
+    }
+  ]
+}

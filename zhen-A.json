@@ -1,0 +1,1773 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "contentVersion": "0.1.12",
+  "releaseStatus": "review",
+  "routeId": "zhen",
+  "routeLabel": "職人與新生｜阿真線",
+  "reportingRoute": "真",
+  "variant": "A",
+  "variantLabel": "單一版本",
+  "npc": {
+    "name": "阿真",
+    "portraits": {
+      "平常": {
+        "path": "assets/zhen/npc/azhen-normal.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      },
+      "困惑": {
+        "path": "assets/zhen/npc/azhen-confused.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      },
+      "想起來": {
+        "path": "assets/zhen/npc/azhen-remember.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      },
+      "感動": {
+        "path": "assets/zhen/npc/azhen-moved.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      }
+    },
+    "fallbackExpression": "平常"
+  },
+  "answerValidation": {
+    "algorithm": "SHA-256",
+    "salt": "e2da93407ac391f4ccd834f3450d2f39",
+    "encoding": "UTF-8",
+    "messageFormat": "salt:contextId:canonicalValue",
+    "normalization": {
+      "fullwidthAsciiToHalfwidth": true,
+      "ideographicSpaceToAscii": true,
+      "removeAllWhitespace": true,
+      "lowercaseAsciiLetters": true,
+      "removePunctuation": false
+    },
+    "canonicalizations": {
+      "normalizedText": "normalize(input)",
+      "optionId": "id",
+      "unorderedIds": "sort ASCII IDs then join with |",
+      "orderedIds": "join given IDs with |"
+    }
+  },
+  "policy": {
+    "hintCsv": {
+      "url": null,
+      "keyFields": [
+        "routeId",
+        "variant",
+        "chapterId",
+        "questionId",
+        "hintNo"
+      ],
+      "override": "textOnly",
+      "fallback": "embedded"
+    },
+    "hints": {
+      "incorrectAnswer": "retryOnly",
+      "manualRequest": "revealNext",
+      "count": "newlyRevealed",
+      "maxPerQuestion": 3
+    },
+    "lineHelp": {
+      "label": "到活動 LINE 群求救",
+      "url": null,
+      "skipInputLabel": "輸入跳關碼"
+    },
+    "photoUploadEnabled": false,
+    "progressReportingRequired": true,
+    "truthPageEnabled": false,
+    "perfectCondition": "allBonusQuestionsCorrect"
+  },
+  "assets": {
+    "basePath": "./",
+    "allowPlaceholderInReview": true,
+    "ui": {
+      "rotaryLock": "assets/zhen/puzzles/rotary-lock.webp",
+      "backpackIcon": "assets/zhen/ui/backpack-icon.webp",
+      "dialogueBox": "assets/zhen/ui/dialogue-box.webp",
+      "paperTexture": "assets/zhen/ui/paper-texture.webp",
+      "dragSlot": "assets/zhen/ui/drag-slot.webp",
+      "evidenceFrame": "assets/zhen/cards/evidence-frame.webp"
+    }
+  },
+  "cards": [
+    {
+      "id": "c01",
+      "title": "旗袍布料",
+      "image": {
+        "path": "assets/zhen/cards/fabric.webp",
+        "placeholder": {
+          "kind": "swatch"
+        }
+      },
+      "responseKey": "zhen-02-q01"
+    },
+    {
+      "id": "c02",
+      "title": "金邊花扣子",
+      "image": {
+        "path": "assets/zhen/cards/button.webp",
+        "placeholder": {
+          "kind": "button"
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "title": "花扣",
+      "image": {
+        "path": "assets/zhen/puzzles/knot-A.webp",
+        "placeholder": {
+          "kind": "knot"
+        }
+      },
+      "responseKey": "zhen-04-q02"
+    },
+    {
+      "id": "c04",
+      "title": "帽子",
+      "image": {
+        "path": "assets/zhen/cards/hat.webp",
+        "placeholder": {
+          "kind": "hat"
+        }
+      },
+      "responseKey": "zhen-05-q02"
+    },
+    {
+      "id": "c05",
+      "title": "洋傘",
+      "image": {
+        "path": "assets/zhen/cards/umbrella.webp",
+        "placeholder": {
+          "kind": "umbrella"
+        }
+      },
+      "responseKey": "zhen-06-q01"
+    }
+  ],
+  "collections": [
+    {
+      "id": "outfit-1972",
+      "title": "1972 年的新娘行頭",
+      "requiresCardIds": [
+        "c01",
+        "c02",
+        "c03",
+        "c04",
+        "c05"
+      ],
+      "image": {
+        "path": "assets/zhen/cards/outfit-1972.webp",
+        "placeholder": {
+          "kind": "collection"
+        }
+      },
+      "label": "旗袍、金邊花扣子、花扣、寬邊帽、洋傘"
+    }
+  ],
+  "evidence": {
+    "id": "zhen-evidence",
+    "title": "封印的證據卡",
+    "image": {
+      "path": "assets/zhen/cards/evidence-order-form.webp",
+      "placeholder": {
+        "kind": "sealedCard"
+      },
+      "display": "document",
+      "alt": "阿真線的手寫訂製單"
+    },
+    "quote": "我先生那個袋子用了快二十年，我補過好幾次。",
+    "schoolTrace": "補丁用的布，是我國小制服剩下的。",
+    "sealText": "回到出發點，這張卡會派上用場。",
+    "showTeam": true,
+    "showCompletionTime": true,
+    "unlockOn": "perfect",
+    "detailImage": {
+      "path": "assets/zhen/cards/evidence-bag-patch.webp",
+      "display": "document",
+      "alt": "舊棉布補丁與手縫針腳的特寫"
+    }
+  },
+  "chapterOrder": [
+    "zhen-00",
+    "zhen-01",
+    "zhen-02",
+    "zhen-03",
+    "zhen-04",
+    "zhen-05",
+    "zhen-06",
+    "zhen-end",
+    "zhen-bonus"
+  ],
+  "chapters": [
+    {
+      "id": "zhen-00",
+      "title": "序章",
+      "kind": "prologue",
+      "location": "出發點",
+      "background": {
+        "path": "assets/zhen/backgrounds/zhen-00.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "你們好。謝謝你們願意陪我走一段。",
+          "stepId": "zhen-00-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "前幾天整理家裡的舊縫紉盒，在最底下找到一張紙。",
+          "stepId": "zhen-00-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "困惑",
+          "position": "中",
+          "text": "是一張訂製單。日期寫著民國六十一年，也就是 1972 年。訂的人名字糊掉了，我看不出是誰。",
+          "stepId": "zhen-00-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "單子上有布、有扣子、有帽子，還有一把洋傘。像是有人要出嫁，替自己打點的一身行頭。",
+          "stepId": "zhen-00-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "困惑",
+          "position": "中",
+          "text": "可是很奇怪，單子上的字我怎麼讀都讀不通。",
+          "stepId": "zhen-00-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "右",
+          "text": "你們袋子裡有一份影本，先拿出來看看。",
+          "stepId": "zhen-00-s06"
+        },
+        {
+          "type": "system",
+          "text": "請拿出任務袋裡的「訂製單」。",
+          "stepId": "zhen-00-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "右",
+          "text": "我記得這附近有一間很老的筆店。寫字的事，也許該從寫字的地方問起。",
+          "stepId": "zhen-00-s08"
+        },
+        {
+          "type": "navigation",
+          "text": "SKB 文明鋼筆（五福四路，出發點附近）。",
+          "stepId": "zhen-00-s09"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "zhen-01",
+      "title": "第一章｜SKB 文明鋼筆",
+      "kind": "main",
+      "location": "SKB 文明鋼筆",
+      "background": {
+        "path": "assets/zhen/backgrounds/zhen-01.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "這間店從我小時候就在這裡了。",
+          "stepId": "zhen-01-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "店裡有一條綠色的舊布條，上面有兩個地址，一個在台北，一個在高雄。",
+          "stepId": "zhen-01-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "困惑",
+          "position": "中",
+          "text": "布條上的字，好像跟我們的訂製單有點像。你們去找找看。",
+          "stepId": "zhen-01-s03"
+        },
+        {
+          "type": "question",
+          "questionId": "zhen-01-q01",
+          "questionType": "dial",
+          "prompt": "在店裡找到綠色的舊布條，看「高雄」那個地址的門牌號碼。記下數字，回到手機上，用下面的密碼鎖轉出來。",
+          "hints": [
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "舊布條很好認，是綠色的，掛在店裡。"
+            },
+            {
+              "speaker": "阿真",
+              "expression": "困惑",
+              "text": "上面的字，你們從左邊讀，讀得通嗎？試試看反過來。"
+            },
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "高雄那一行，最後是「號」。往回讀，前面三個國字就是門牌。"
+            }
+          ],
+          "digits": 3,
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "34683b8ec35a5ec7cd1216f7cc7baa3438d362f88bfdc0bc3ce81f0677d25136"
+            ]
+          },
+          "stepId": "zhen-01-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "對……以前的字，是從右邊寫過來的。",
+          "stepId": "zhen-01-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "那這張單子，也是一樣吧。",
+          "stepId": "zhen-01-s06"
+        },
+        {
+          "type": "system",
+          "text": "把訂製單上的每一行，都從右邊讀到左邊。",
+          "stepId": "zhen-01-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "「布：旗袍料。」",
+          "stepId": "zhen-01-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "原來是這樣寫的。寫單子的人，一個字一個字慢慢寫。",
+          "stepId": "zhen-01-s09"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "這個藍黑色，是鋼筆的墨水。難怪要從筆店問起。",
+          "stepId": "zhen-01-s13"
+        },
+        {
+          "type": "observation",
+          "optional": true,
+          "text": "店裡有一台筆芯測試機，說明牌上寫一支筆芯可以寫多遠。",
+          "dialogue": {
+            "speaker": "阿真",
+            "expression": "平常",
+            "position": "中",
+            "text": "一支筆芯可以寫那麼遠，那這張單子，只用了一點點。"
+          },
+          "points": 0,
+          "stepId": "zhen-01-s12"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "右",
+          "text": "第一樣是布。我們去找布。對了，賣扣子的店今天只開到中午，我們不要走太慢喔。",
+          "stepId": "zhen-01-s10"
+        },
+        {
+          "type": "navigation",
+          "text": "新樂街 198 巷（第一市場巷）入口，王冠布行。",
+          "stepId": "zhen-01-s11"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "b2b18e8f3090a95bbbfb89e7189d18ce2bade7ae2d9941767fe0db2acc8ded19"
+          ]
+        },
+        "contextId": "zhen-01-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      }
+    },
+    {
+      "id": "zhen-02",
+      "title": "第二章｜王冠布行",
+      "kind": "main",
+      "location": "王冠布行",
+      "background": {
+        "path": "assets/zhen/backgrounds/zhen-02.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "單子上的布那一行，你們剛剛讀懂了：「布：旗袍料。」",
+          "stepId": "zhen-02-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "困惑",
+          "position": "中",
+          "text": "可是旗袍要用什麼布，我也說不上來。我只認得補丁用的棉布。",
+          "stepId": "zhen-02-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "這種事，問布行的人最準。進去的時候，老闆會問你們要什麼。你們就照單子上寫的回答。",
+          "stepId": "zhen-02-s03"
+        },
+        {
+          "type": "question",
+          "questionId": "zhen-02-q01",
+          "questionType": "input",
+          "prompt": "從訂製單讀出要找的布（第一章學到要由右往左讀），進布行說出「我們要做旗袍的布料」，請老闆推薦一匹，再把老闆說的布料名稱輸入。",
+          "hints": [
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "單子上布那一行，記得從右邊讀。"
+            },
+            {
+              "speaker": "阿真",
+              "expression": "困惑",
+              "text": "讀出來是「旗袍料」。進去跟老闆說，我們要做旗袍。"
+            },
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "老闆推薦的布叫什麼名字，就把它記下來。"
+            }
+          ],
+          "inputMode": "free",
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 2
+          },
+          "saveResponse": {
+            "key": "zhen-02-q01",
+            "cardId": "c01"
+          },
+          "stepId": "zhen-02-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "原來旗袍的布，有這麼多講究。",
+          "stepId": "zhen-02-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "一匹布，要等一個人來，把它變成衣服。",
+          "stepId": "zhen-02-s06"
+        },
+        {
+          "type": "awardCard",
+          "cardId": "c01",
+          "stepId": "zhen-02-s07"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "真-章2",
+          "text": "用透卡框住老闆推薦的那匹布。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "uploadUrl": null,
+          "requiresUploadToContinue": false,
+          "stepId": "zhen-02-s09"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "右",
+          "text": "布有了。單子上的下一樣，是扣子。",
+          "stepId": "zhen-02-s08"
+        },
+        {
+          "type": "navigation",
+          "text": "拍完照再出發。沿著第一市場巷往裡面走，右手邊、阿綿麻糬旁邊就是高鈺鈕扣（今天 12:00 關門）。",
+          "stepId": "zhen-02-s10"
+        }
+      ],
+      "cardsOnComplete": [
+        "c01"
+      ],
+      "skip": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "zhen-03",
+      "title": "第三章｜高鈺鈕扣",
+      "kind": "main",
+      "location": "高鈺鈕扣",
+      "background": {
+        "path": "assets/zhen/backgrounds/zhen-03.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "system",
+          "text": "高鈺鈕扣店面很小，一次只進 2 - 3 個人。其他人在門口等，一起看訂製單。高鈺鈕扣今天只開到中午 12 點，請在 11:50 前到店。",
+          "stepId": "zhen-03-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "單子上的扣子，寫了三個條件。",
+          "stepId": "zhen-03-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "「扣：四眼、金邊、有花。」四眼，是說有四個洞。",
+          "stepId": "zhen-03-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "困惑",
+          "position": "中",
+          "text": "這間店的扣子，多到數不清。幫我找找，只要三個條件都對得上，就是最好的那枚鈕扣啦！",
+          "stepId": "zhen-03-s04"
+        },
+        {
+          "type": "question",
+          "questionId": "zhen-03-q01",
+          "questionType": "select",
+          "prompt": "在店裡找到同時「四個洞、金色邊、上面有花」的鈕扣了嗎？從下面九張照片點出它。",
+          "hints": [
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "先找有花的，花的不多。"
+            },
+            {
+              "speaker": "阿真",
+              "expression": "困惑",
+              "text": "有花的裡面，再看邊是不是金色的。"
+            },
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "最後數數看洞。兩個洞的不算。"
+            }
+          ],
+          "options": [
+            {
+              "id": "b01",
+              "image": {
+                "path": "assets/zhen/puzzles/button-01.webp",
+                "placeholder": {
+                  "kind": "button",
+                  "holes": 2,
+                  "rim": "gold",
+                  "motif": "flower",
+                  "shape": "circle",
+                  "baseColor": "#edc8c6"
+                }
+              }
+            },
+            {
+              "id": "b02",
+              "image": {
+                "path": "assets/zhen/puzzles/button-02.webp",
+                "placeholder": {
+                  "kind": "button",
+                  "holes": 4,
+                  "rim": "silver",
+                  "motif": "flower",
+                  "shape": "circle",
+                  "baseColor": "#d4ddd0"
+                }
+              }
+            },
+            {
+              "id": "b03",
+              "image": {
+                "path": "assets/zhen/puzzles/button-03.webp",
+                "placeholder": {
+                  "kind": "button",
+                  "holes": 4,
+                  "rim": "gold",
+                  "motif": "none",
+                  "shape": "circle",
+                  "baseColor": "#e9d3bc"
+                }
+              }
+            },
+            {
+              "id": "b04",
+              "image": {
+                "path": "assets/zhen/puzzles/button-04.webp",
+                "placeholder": {
+                  "kind": "button",
+                  "holes": 2,
+                  "rim": "gold",
+                  "motif": "flower",
+                  "shape": "oval",
+                  "baseColor": "#d4e0ef"
+                }
+              }
+            },
+            {
+              "id": "b05",
+              "image": {
+                "path": "assets/zhen/puzzles/button-05.webp",
+                "placeholder": {
+                  "kind": "button",
+                  "holes": 4,
+                  "rim": "gold",
+                  "motif": "flower",
+                  "shape": "circle",
+                  "baseColor": "#d6b7d8"
+                }
+              }
+            },
+            {
+              "id": "b06",
+              "image": {
+                "path": "assets/zhen/puzzles/button-06.webp",
+                "placeholder": {
+                  "kind": "button",
+                  "holes": 4,
+                  "rim": "bronze",
+                  "motif": "flower",
+                  "shape": "oval",
+                  "baseColor": "#c9d6b6"
+                }
+              }
+            },
+            {
+              "id": "b07",
+              "image": {
+                "path": "assets/zhen/puzzles/button-07.webp",
+                "placeholder": {
+                  "kind": "button",
+                  "holes": 4,
+                  "rim": "gold",
+                  "motif": "stripe",
+                  "shape": "oval",
+                  "baseColor": "#c8dce5"
+                }
+              }
+            },
+            {
+              "id": "b08",
+              "image": {
+                "path": "assets/zhen/puzzles/button-08.webp",
+                "placeholder": {
+                  "kind": "button",
+                  "holes": 2,
+                  "rim": "gold",
+                  "motif": "flower",
+                  "shape": "square",
+                  "baseColor": "#e4c8a9"
+                }
+              }
+            },
+            {
+              "id": "b09",
+              "image": {
+                "path": "assets/zhen/puzzles/button-09.webp",
+                "placeholder": {
+                  "kind": "button",
+                  "holes": 4,
+                  "rim": "gold",
+                  "motif": "heart",
+                  "shape": "square",
+                  "baseColor": "#d9cebd"
+                }
+              }
+            }
+          ],
+          "selectionCount": 1,
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "optionId",
+            "hashes": [
+              "1fae086dfa35f12718dd3574be3b776983bd41c43705185521c2b19eb6d76d99"
+            ]
+          },
+          "stepId": "zhen-03-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "就是它。",
+          "stepId": "zhen-03-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "扣子小小的，可是一件衣服，少了一顆就扣不起來。",
+          "stepId": "zhen-03-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "右",
+          "text": "老師說，這種扣子可以讓我們帶一顆走。小小一顆，帶回去，就是今天的紀念。",
+          "stepId": "zhen-03-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "右",
+          "text": "一件衣服上的每一顆扣子，都有人一顆一顆縫上去。",
+          "stepId": "zhen-03-s11"
+        },
+        {
+          "type": "awardCard",
+          "cardId": "c02",
+          "stepId": "zhen-03-s08"
+        },
+        {
+          "type": "fieldAction",
+          "text": "進店（一次 2–3 人）在店裡找一顆「你覺得最像訂製單上那顆」的鈕扣。不必一模一樣。",
+          "stepId": "zhen-03-s12"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "有沒有什麼想請教薛老師的？難得來，可以趁機多問問。",
+          "stepId": "zhen-03-s14"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "真-章3",
+          "text": "一隻手掌心放著那顆扣子（徵得同意，拍完放回）。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "uploadUrl": null,
+          "requiresUploadToContinue": false,
+          "stepId": "zhen-03-s13"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "右",
+          "text": "等等再回頭走幾步，巷子另一邊，單子上還有一樣「旗袍的花扣」。",
+          "stepId": "zhen-03-s09"
+        },
+        {
+          "type": "navigation",
+          "text": "拍完照再出發。往回走幾步，巷子另一側就是雅琪旗袍。",
+          "stepId": "zhen-03-s15"
+        }
+      ],
+      "cardsOnComplete": [
+        "c02"
+      ],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "a80eb00f905d5f890113e0e28166259fe5458ecf030e842cf9216a4ce1451b36"
+          ]
+        },
+        "contextId": "zhen-03-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      }
+    },
+    {
+      "id": "zhen-04",
+      "title": "第四章｜雅琪旗袍",
+      "kind": "main",
+      "location": "雅琪旗袍",
+      "background": {
+        "path": "assets/zhen/backgrounds/zhen-04.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "system",
+          "text": "師傅常在幫客人量身。店裡有客人時請不要進去，在店門口安靜觀察；沒有客人時，可以輕聲跟陶師傅聊聊。",
+          "stepId": "zhen-04-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "單子上的「花扣」那一行，沒有寫字，只畫了一個形狀。",
+          "stepId": "zhen-04-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "困惑",
+          "position": "中",
+          "text": "而且紙破了一角，形狀只剩一半。",
+          "stepId": "zhen-04-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "花扣是用布條一圈一圈盤出來的。這間店的門口，就看得到好多種。",
+          "stepId": "zhen-04-s04"
+        },
+        {
+          "type": "question",
+          "questionId": "zhen-04-q01",
+          "questionType": "select",
+          "prompt": "這是訂製單上的半個花扣。另一半跟著紙撕掉了。想想看完整的樣子，從四款花扣裡找出它。",
+          "hints": [
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "花扣大多是左右對稱的。另一半長得一樣，只是反過來。"
+            },
+            {
+              "speaker": "阿真",
+              "expression": "困惑",
+              "text": "數數看剪影上有幾片花瓣，最上面有沒有一片。一樣的，才有可能是它。"
+            },
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "再看尾巴。有的捲成一圈，有的是直的。"
+            }
+          ],
+          "options": [
+            {
+              "id": "k01",
+              "image": {
+                "path": "assets/zhen/puzzles/knot-B.webp",
+                "placeholder": {
+                  "kind": "knot",
+                  "loopsPerSide": 3,
+                  "tail": "curved",
+                  "color": "#bb8c88",
+                  "topPetal": true
+                }
+              }
+            },
+            {
+              "id": "k02",
+              "image": {
+                "path": "assets/zhen/puzzles/knot-C.webp",
+                "placeholder": {
+                  "kind": "knot",
+                  "loopsPerSide": 2,
+                  "tail": "straight",
+                  "color": "#9daac6",
+                  "topPetal": true
+                }
+              }
+            },
+            {
+              "id": "k03",
+              "image": {
+                "path": "assets/zhen/puzzles/knot-A.webp",
+                "placeholder": {
+                  "kind": "knot",
+                  "loopsPerSide": 2,
+                  "tail": "curved",
+                  "color": "#aa907d",
+                  "topPetal": true
+                }
+              }
+            },
+            {
+              "id": "k04",
+              "image": {
+                "path": "assets/zhen/puzzles/knot-D.webp",
+                "placeholder": {
+                  "kind": "knot",
+                  "loopsPerSide": 2,
+                  "tail": "curved",
+                  "color": "#9cbdab",
+                  "topPetal": false
+                }
+              }
+            }
+          ],
+          "selectionCount": 1,
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "optionId",
+            "hashes": [
+              "8097ae9bbc9bcc4dde68cc1a45f269d7cb5d2932e65fb547a91fe798dd671fd7"
+            ]
+          },
+          "stepId": "zhen-04-s05",
+          "questionImage": {
+            "path": "assets/zhen/puzzles/knot-A-half.webp",
+            "placeholder": {
+              "kind": "knotHalf",
+              "loopsPerSide": 2,
+              "tail": "curved",
+              "color": "#846e5e",
+              "topPetal": true
+            }
+          }
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "找到了。原來是這個樣子。",
+          "stepId": "zhen-04-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "一條布，盤這麼多圈，一個不小心就要拆掉重來。",
+          "stepId": "zhen-04-s08"
+        },
+        {
+          "type": "question",
+          "questionId": "zhen-04-q02",
+          "questionType": "input",
+          "prompt": "在店門口找一個你最喜歡的花扣，輸入「它看起來像什麼？」（像蝴蝶、像花、像一個字都可以）。",
+          "hints": [],
+          "inputMode": "free",
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 1
+          },
+          "saveResponse": {
+            "key": "zhen-04-q02",
+            "cardId": "c03"
+          },
+          "stepId": "zhen-04-s06"
+        },
+        {
+          "type": "awardCard",
+          "cardId": "c03",
+          "stepId": "zhen-04-s09"
+        },
+        {
+          "type": "observation",
+          "optional": true,
+          "text": "店裡有一張陶師傅的手繪肖像，旁邊畫了眼鏡、尺、剪刀和熨斗。",
+          "dialogue": {
+            "speaker": "阿真",
+            "expression": "平常",
+            "position": "中",
+            "text": "一個師傅，就是這些工具撐起來的。"
+          },
+          "points": 0,
+          "stepId": "zhen-04-s11"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "右",
+          "text": "衣服好了。接下來，要出門的人，還需要一頂帽子。",
+          "stepId": "zhen-04-s10"
+        },
+        {
+          "type": "navigation",
+          "text": "拍完照再出發。走出巷子回到新樂街，往瀨南街方向走，路口轉角就是金樹帽行。",
+          "stepId": "zhen-04-s13"
+        }
+      ],
+      "cardsOnComplete": [
+        "c03"
+      ],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "b305e19518af1a01f2c9193f469e042f009593cfbc910fe2d251c1560fc1dce6"
+          ]
+        },
+        "contextId": "zhen-04-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      }
+    },
+    {
+      "id": "zhen-05",
+      "title": "第五章｜金樹帽行",
+      "kind": "main",
+      "location": "金樹帽行，瀨南街與新樂街路口",
+      "background": {
+        "path": "assets/zhen/backgrounds/zhen-05.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "system",
+          "text": "老闆娘比較害羞，進店打聲招呼就好，不需要跟她聊天。",
+          "stepId": "zhen-05-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "「帽：寬邊、緞帶、別花。」",
+          "stepId": "zhen-05-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "困惑",
+          "position": "中",
+          "text": "我小時候，街上的阿姨們出門都戴帽子。我那時候覺得，戴帽子的人好像都有很重要的事要去做。",
+          "stepId": "zhen-05-s03"
+        },
+        {
+          "type": "question",
+          "questionId": "zhen-05-q01",
+          "questionType": "drag",
+          "prompt": "把訂製單上「帽」那一行寫的三樣，拖到帽子上。",
+          "hints": [
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "先找帽簷寬的，窄的不算。"
+            },
+            {
+              "speaker": "阿真",
+              "expression": "困惑",
+              "text": "寬帽簷的裡面，有綁緞帶的嗎？"
+            },
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "最後看看，有沒有別著一朵花。"
+            }
+          ],
+          "items": [
+            {
+              "id": "a01",
+              "label": "窄帽簷",
+              "image": {
+                "path": "assets/zhen/puzzles/hat-piece-01.webp",
+                "placeholder": {
+                  "kind": "hatAccessory",
+                  "variant": "narrowBrim"
+                }
+              }
+            },
+            {
+              "id": "a02",
+              "label": "寬帽簷",
+              "image": {
+                "path": "assets/zhen/puzzles/hat-piece-02.webp",
+                "placeholder": {
+                  "kind": "hatAccessory",
+                  "variant": "wideBrim"
+                }
+              }
+            },
+            {
+              "id": "a03",
+              "label": "緞帶",
+              "image": {
+                "path": "assets/zhen/puzzles/hat-piece-03.webp",
+                "placeholder": {
+                  "kind": "hatAccessory",
+                  "variant": "ribbon"
+                }
+              }
+            },
+            {
+              "id": "a04",
+              "label": "皮帶",
+              "image": {
+                "path": "assets/zhen/puzzles/hat-piece-04.webp",
+                "placeholder": {
+                  "kind": "hatAccessory",
+                  "variant": "belt"
+                }
+              }
+            },
+            {
+              "id": "a05",
+              "label": "一朵花",
+              "image": {
+                "path": "assets/zhen/puzzles/hat-piece-05.webp",
+                "placeholder": {
+                  "kind": "hatAccessory",
+                  "variant": "flower"
+                },
+                "placedPath": "assets/zhen/puzzles/hat-layer-05.webp"
+              }
+            },
+            {
+              "id": "a06",
+              "label": "一根羽毛",
+              "image": {
+                "path": "assets/zhen/puzzles/hat-piece-06.webp",
+                "placeholder": {
+                  "kind": "hatAccessory",
+                  "variant": "feather"
+                },
+                "placedPath": "assets/zhen/puzzles/hat-layer-06.webp"
+              }
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "unorderedIds",
+            "hashes": [
+              "d3e6e9ffe2f82fc844364cb4b12e270c01778456326bdb6c73f5f9e00fdeea64"
+            ]
+          },
+          "interactionMode": "set",
+          "requiredCount": 3,
+          "target": {
+            "path": "assets/zhen/puzzles/hat-base.webp",
+            "placeholder": {
+              "kind": "hatBase"
+            }
+          },
+          "stepId": "zhen-05-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "就是這種。",
+          "stepId": "zhen-05-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "戴上這種帽子的人，一定是要去很重要的地方吧。",
+          "stepId": "zhen-05-s07"
+        },
+        {
+          "type": "question",
+          "questionId": "zhen-05-q02",
+          "questionType": "input",
+          "prompt": "在店裡上層找一頂和訂製單一樣「寬邊、繫緞帶、別一朵花」的真帽子，拍下來；再回答：你會戴它去哪裡？",
+          "hints": [],
+          "inputMode": "free",
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 1
+          },
+          "saveResponse": {
+            "key": "zhen-05-q02",
+            "cardId": "c04"
+          },
+          "stepId": "zhen-05-s05"
+        },
+        {
+          "type": "awardCard",
+          "cardId": "c04",
+          "stepId": "zhen-05-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "右",
+          "text": "剩最後一樣了。單子上最後一行，是洋傘。",
+          "stepId": "zhen-05-s09"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "右",
+          "text": "而且這一行，跟前面的都不一樣，字被擦掉了好幾個。",
+          "stepId": "zhen-05-s10"
+        },
+        {
+          "type": "navigation",
+          "text": "拍完照再出發。沿瀨南街往北，隔兩間店面就是天揚洋傘。",
+          "stepId": "zhen-05-s11"
+        }
+      ],
+      "cardsOnComplete": [
+        "c04"
+      ],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "978e49bbaf42c059a7abb438feb9dbeae92ac0e8f290903a047ffb53c4538ee8"
+          ]
+        },
+        "contextId": "zhen-05-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      }
+    },
+    {
+      "id": "zhen-06",
+      "title": "第六章｜天揚洋傘",
+      "kind": "main",
+      "location": "天揚洋傘，瀨南街 158 號",
+      "background": {
+        "path": "assets/zhen/backgrounds/zhen-06.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "單子最後一行，是洋傘。可是你們看，這一行被擦過了。",
+          "stepId": "zhen-06-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "困惑",
+          "position": "中",
+          "text": "字只剩一個「傘」，價錢也看不清楚。",
+          "stepId": "zhen-06-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "先別急。老闆娘說，要先給我們看一樣東西。",
+          "stepId": "zhen-06-s03"
+        },
+        {
+          "type": "fieldAction",
+          "text": "老闆娘分享先生修傘的小故事",
+          "stepId": "zhen-06-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "80 多年……比那張訂製單還要老。",
+          "stepId": "zhen-06-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "以前一定比現在厚很多吧。一年磨掉一層，它就這樣一直被用下去。",
+          "stepId": "zhen-06-s26"
+        },
+        {
+          "type": "question",
+          "questionId": "zhen-06-q01",
+          "questionType": "input",
+          "prompt": "聽完老闆娘的故事，回答阿真：「老闆娘說的故事裡，你記得最清楚的是哪一件事？」用一句話寫下來。",
+          "hints": [
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "不用寫得很完整，一句話就好。"
+            }
+          ],
+          "inputMode": "free",
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 2
+          },
+          "saveResponse": {
+            "key": "zhen-06-q01",
+            "cardId": "c05"
+          },
+          "alternatePrompt": {
+            "label": "備用題",
+            "text": "看看這張工作桌，你覺得它修過多少把傘？",
+            "sameValidation": true
+          },
+          "stepId": "zhen-06-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "桌子看過了，回來看單子。",
+          "stepId": "zhen-06-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "傘的價錢擦掉了。可是最下面的合計還在，其他幾樣也都寫著。",
+          "stepId": "zhen-06-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "困惑",
+          "position": "中",
+          "text": "一把傘多少錢？我想知道，訂這一身的人，把傘看得多重。",
+          "stepId": "zhen-06-s27"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "一樣一樣算，算得出來的。",
+          "stepId": "zhen-06-s28"
+        },
+        {
+          "type": "system",
+          "text": "拿出訂製單，算出洋傘的價錢。",
+          "stepId": "zhen-06-s09"
+        },
+        {
+          "type": "question",
+          "questionId": "zhen-06-q02",
+          "questionType": "dial",
+          "prompt": "用訂製單算出洋傘的價錢。布和扣子寫了數量和單價，花扣和帽子寫了價錢，最下面有大寫的合計；傘的價錢被擦掉了。",
+          "hints": [
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "一樣一樣來。布是幾尺、每尺多少？記得，這張單子是從右邊寫過來的。"
+            },
+            {
+              "speaker": "阿真",
+              "expression": "困惑",
+              "text": "最下面那行是合計，寫的是大寫的數字。伍、佰、捌……念念看。"
+            },
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "合計減掉布、扣子、花扣、帽子，剩下的就是傘。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "81cb294ff5e98c2e598d8c480283b7de5b15d836a114cdbffd2143fc68329d8b"
+            ]
+          },
+          "stepId": "zhen-06-s10",
+          "digits": 3
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "一百九十塊。",
+          "stepId": "zhen-06-s29"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "一把傘，比帽子還貴。那時候的傘，是要用很久、修很多次的。",
+          "stepId": "zhen-06-s30"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "訂這一身的人，連傘都算進去了。她一定很看重那一天。",
+          "stepId": "zhen-06-s31"
+        },
+        {
+          "type": "system",
+          "text": "被擦掉的字，慢慢浮現出來。",
+          "stepId": "zhen-06-s32",
+          "revealText": "傘：破了就補"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "「傘：破了就補。」",
+          "stepId": "zhen-06-s11"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "寫單子的人，大概是想跟她說：這把傘，壞了不要丟，拿回來修。",
+          "stepId": "zhen-06-s12"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "五十幾年了，這張單子還在。這張桌子，也還在修傘。",
+          "stepId": "zhen-06-s13"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "左",
+          "text": "……我家也有一個袋子。",
+          "stepId": "zhen-06-s14"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "左",
+          "text": "我先生那個袋子用了快二十年，我補過好幾次。",
+          "stepId": "zhen-06-s15"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "左",
+          "text": "補丁用的布，是我國小制服剩下的。我國小一畢業就搬走了，那件制服一直捨不得丟。",
+          "stepId": "zhen-06-s16"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "我以前覺得，東西破了就是舊了。",
+          "stepId": "zhen-06-s17"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "現在才懂，修補不是讓它變新，是讓它可以繼續被用。",
+          "stepId": "zhen-06-s18"
+        },
+        {
+          "type": "awardCard",
+          "cardId": "c05",
+          "stepId": "zhen-06-s19"
+        },
+        {
+          "type": "collectionReveal",
+          "collectionId": "outfit-1972",
+          "stepId": "zhen-06-s20"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "真-章6",
+          "text": "全組和工作桌合照（請老闆娘同意，老闆娘願意入鏡更好）。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "uploadUrl": null,
+          "requiresUploadToContinue": false,
+          "stepId": "zhen-06-s24"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "這一身行頭，最後穿去了哪裡，我還是不知道。",
+          "stepId": "zhen-06-s21"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "也許，那個人也還留著什麼吧。",
+          "stepId": "zhen-06-s22"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "右",
+          "text": "謝謝你們陪我走完這一趟。去吃點東西吧，品果品果就在附近。",
+          "stepId": "zhen-06-s23"
+        },
+        {
+          "type": "navigation",
+          "text": "先和工作桌合照再離開。午餐可到品果品果等推薦店家；13:50 前回到出發點。",
+          "stepId": "zhen-06-s25"
+        }
+      ],
+      "cardsOnComplete": [
+        "c05"
+      ],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "bc6a534878587566e4ca3b075d2ecd3165ef138af5b44fa5edac805a981f823b"
+          ]
+        },
+        "contextId": "zhen-06-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      }
+    },
+    {
+      "id": "zhen-end",
+      "title": "正常過關",
+      "kind": "normalEnding",
+      "location": "",
+      "background": {
+        "path": "assets/zhen/backgrounds/zhen-end.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "ending",
+          "status": "normal",
+          "title": "謝謝你們，陪阿真走完這一趟",
+          "paragraphs": [
+            "阿真小時候住在鹽埕。每天放學，她最喜歡在新樂街、瀨南街的店門口慢慢走，看師傅們量身、盤花扣、修傘。那時候她覺得，這條街上的大人，都有一雙什麼都會做的手。",
+            "國小畢業那年，家裡搬離了鹽埕。她在外地長大、讀書、工作，很少再想起這些街。",
+            "很多年以後她回到鹽埕，發現那些店很多都還在，只是師傅的頭髮白了。她開始學著自己縫縫補補：補衣服、補袋子、補用舊了的布包。她縫得不快，但很仔細。",
+            "她常說：「東西用久了，就會有人的味道。」",
+            "謝謝你們陪她把這張 1972 年的單子，一站一站走完。這條街上的手藝，還在繼續。"
+          ],
+          "nextButton": {
+            "label": "還有一件事……",
+            "targetChapterId": "zhen-bonus"
+          },
+          "stepId": "zhen-end-s01"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "zhen-bonus",
+      "title": "彩蛋關",
+      "kind": "bonus",
+      "location": "",
+      "background": {
+        "path": "assets/zhen/backgrounds/zhen-bonus.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "你們都聽得很仔細。我想再問你們兩件事。",
+          "stepId": "zhen-bonus-s01"
+        },
+        {
+          "type": "question",
+          "questionId": "zhen-bonus-q01",
+          "questionType": "input",
+          "prompt": "那張訂製單，是哪一年寫的？",
+          "hints": [
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "單子最上面那行，記得要從右邊讀。"
+            }
+          ],
+          "inputMode": "hashed",
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "e5b5f4d2bac4971371a5efd3079afb83cd78faf23b74031443cd8a54f8a955c9",
+              "1cec3fb70a896656697bf53d45fe1e1a98b43d587579669e28b3eb47fd3b3a8a",
+              "7ee36aced2e9fc55fd8b454da58620c18016cef1925825e919bca3b78831baf8",
+              "40f38b71c14bc7435b1aa62147707152b6f4003e423ee1d6dd11a0311912a316",
+              "1d36b936a8b109ea04e1152c5b8130c69ac9839aa4a0d3043f3ee885027a27fa",
+              "ae699af7712c122a927ecc3a90ec3f787847d599856788fbf3d9a76a64e7575e",
+              "f8366e7a62f23b1a0e7c2e977aca724b6e7ca361ccbd2e3800d1a3940ebe170f",
+              "a62f4b969d16bf8584454654fb97910f4bfd3c5e162f743a83a8c992e2f177bc",
+              "4e602e7ec2a15a7601e707131616d8ba44c4c5e07fe3273d24808b0572458da0"
+            ]
+          },
+          "stepId": "zhen-bonus-s02"
+        },
+        {
+          "type": "question",
+          "questionId": "zhen-bonus-q02",
+          "questionType": "input",
+          "prompt": "阿真補袋子用的布，是從哪裡來的？",
+          "hints": [
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "在修傘的桌子前，我說過的。"
+            }
+          ],
+          "inputMode": "hashed",
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "70c3d0480ec779b57534888d745c320b1f5784ab6abb7f7dffa01ff9d8f456da",
+              "479f9fd3c51f50d7959adecc489d983713d125da1e643fb2bec8463ebb5674f5",
+              "a6b77a5bb83300e10d189d1f797ab8cae758640120046cd76da10d0877cd4e0b",
+              "0cd46cd3f8db4a2a4a70f20dcd6c7f4c52a49be8ac513d44ce2d3c692ed3c6b2",
+              "6c0ca7624abb7436a740fa8b891a637e5ef8ba23d4b07571e209bfc16e669322",
+              "a6d61bedc31e3eb31908739ec8a3081621afc88aa8581e4c6c921f5f22939efb"
+            ]
+          },
+          "stepId": "zhen-bonus-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "你們都記得。",
+          "stepId": "zhen-bonus-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "這張卡片，請幫我帶回去。也許在那裡，會有人認得它。",
+          "stepId": "zhen-bonus-s05"
+        },
+        {
+          "type": "ending",
+          "status": "perfect",
+          "requirements": {
+            "allBonusQuestionsCorrect": true,
+            "hintCountAffectsResult": false
+          },
+          "stepId": "zhen-bonus-s06"
+        },
+        {
+          "type": "sealedEvidence",
+          "evidenceId": "zhen-evidence",
+          "stepId": "zhen-bonus-s07"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      }
+    }
+  ]
+}

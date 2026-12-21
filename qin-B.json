@@ -1,0 +1,1617 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "contentVersion": "0.1.3",
+  "releaseStatus": "review",
+  "routeId": "qin",
+  "routeLabel": "味與生活｜琴姨線",
+  "reportingRoute": "琴",
+  "variant": "B",
+  "variantLabel": "B 版",
+  "npc": {
+    "name": "琴姨",
+    "portraits": {
+      "平常": {
+        "path": "assets/qin/npc/qin-normal.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      },
+      "困惑": {
+        "path": "assets/qin/npc/qin-confused.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      },
+      "想起來": {
+        "path": "assets/qin/npc/qin-remember.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      },
+      "感動": {
+        "path": "assets/qin/npc/qin-moved.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      }
+    },
+    "fallbackExpression": "平常"
+  },
+  "answerValidation": {
+    "algorithm": "SHA-256",
+    "salt": "1587932f37b5690be9d894975ccf0876",
+    "encoding": "UTF-8",
+    "messageFormat": "salt:contextId:canonicalValue",
+    "normalization": {
+      "fullwidthAsciiToHalfwidth": true,
+      "ideographicSpaceToAscii": true,
+      "removeAllWhitespace": true,
+      "lowercaseAsciiLetters": true,
+      "removePunctuation": true
+    },
+    "canonicalizations": {
+      "normalizedText": "normalize(input)",
+      "optionId": "id",
+      "unorderedIds": "sort ASCII IDs then join with |",
+      "orderedIds": "join given IDs with |"
+    }
+  },
+  "policy": {
+    "hintCsv": {
+      "url": null,
+      "keyFields": [
+        "routeId",
+        "variant",
+        "chapterId",
+        "questionId",
+        "hintNo"
+      ],
+      "override": "textOnly",
+      "fallback": "embedded"
+    },
+    "hints": {
+      "incorrectAnswer": "specificFeedbackOrRetry",
+      "manualRequest": "revealNext",
+      "count": "newlyRevealed",
+      "maxPerQuestion": 3
+    },
+    "lineHelp": {
+      "label": "到活動 LINE 群求救",
+      "url": null,
+      "skipInputLabel": "輸入跳關碼"
+    },
+    "photoUploadEnabled": false,
+    "progressReportingRequired": true,
+    "truthPageEnabled": false,
+    "perfectCondition": "allBonusQuestionsCorrect",
+    "photoReminder": "拍好後用報到時拿到的照片 QR 碼上傳到隊上的資料夾"
+  },
+  "assets": {
+    "basePath": "./",
+    "allowPlaceholderInReview": true,
+    "ui": {
+      "rotaryLock": "assets/qin/puzzles/rotary-lock.webp",
+      "backpackIcon": "assets/qin/ui/backpack-icon.webp",
+      "dialogueBox": "assets/qin/ui/dialogue-box.webp",
+      "paperTexture": "assets/qin/ui/paper-texture.webp",
+      "dragSlot": "assets/qin/ui/drag-slot.webp",
+      "evidenceFrame": "assets/qin/cards/evidence-frame.webp"
+    }
+  },
+  "cards": [],
+  "collections": [],
+  "evidence": {
+    "id": "qin-evidence",
+    "title": "封印的證據卡",
+    "image": {
+      "path": "assets/qin/cards/evidence-seal-B.webp",
+      "placeholder": {
+        "kind": "sealedCard"
+      }
+    },
+    "quote": "兩個圈的，是給在車站上班、常常晚下班的人；一個圈的，是給放學回來、整天畫火車的孩子。\n我結婚那年，在鹽埕訂做過一身行頭，旗袍、帽子，還有一把洋傘。",
+    "schoolTrace": "我小時候放學，每天都經過這個市場。",
+    "sealText": "回到鹽埕國小，這張卡會派上用場。",
+    "showTeam": true,
+    "showCompletionTime": true,
+    "unlockOn": "perfect"
+  },
+  "chapterOrder": [
+    "qin-00",
+    "qin-01",
+    "qin-02",
+    "qin-03",
+    "qin-04",
+    "qin-end",
+    "qin-bonus"
+  ],
+  "chapters": [
+    {
+      "id": "qin-00",
+      "title": "序章",
+      "kind": "prologue",
+      "location": "鹽埕國小門口",
+      "background": {
+        "path": "assets/qin/backgrounds/qin-00.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "哎呀，你們來啦！我是琴姨。吃過早餐沒？",
+          "stepId": "qin-00-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "跟你們說喔，今天晚上大家要回來，我想煮一鍋甜湯圓。",
+          "stepId": "qin-00-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "困惑",
+          "position": "中",
+          "text": "我翻出一張很久以前寫的紙條，是我自己的食譜。可是上面畫了好多圈圈，一個圈的、兩個圈的，我自己都看不太懂了。",
+          "stepId": "qin-00-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "右",
+          "text": "年紀大了，有些事要邊走邊想，走到那個地方才想得起來。你們陪我走一趟好不好？",
+          "stepId": "qin-00-s04"
+        },
+        {
+          "type": "system",
+          "text": "請拿出任務袋裡的「琴姨的食譜紙條」。正反兩面都有字。",
+          "stepId": "qin-00-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "右",
+          "text": "先去大溝頂。走過去幾分鐘而已，慢慢走，不要跑喔。",
+          "stepId": "qin-00-s06"
+        },
+        {
+          "type": "navigation",
+          "text": "第一市場（大溝頂）入口，瀨南街這一側。",
+          "stepId": "qin-00-s07"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      },
+      "reportingLabel": "琴-序章"
+    },
+    {
+      "id": "qin-01",
+      "title": "第一章｜市場入口：四點前",
+      "kind": "main",
+      "location": "第一市場入口",
+      "background": {
+        "path": "assets/qin/backgrounds/qin-01.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "就是這裡。大家都叫它大溝頂。",
+          "stepId": "qin-01-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "我小時候放學，每天都經過這個市場。口袋裡沒錢，只能聞，炸的、滷的、甜的，聞一路走回家。",
+          "stepId": "qin-01-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "後來啊，換我天天來這裡買菜。買完要趕回家煮，紙條上寫「四點前」，一個圈的那份，四點以前一定要好。晚了會被念喔！",
+          "stepId": "qin-01-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "困惑",
+          "position": "中",
+          "text": "可是我到底幾點要出門，才來得及？紙條背面有寫，你們幫我算算。",
+          "stepId": "qin-01-s04"
+        },
+        {
+          "type": "question",
+          "questionId": "qin-01-q01",
+          "questionType": "dial",
+          "prompt": "照紙條背面的時間，倒推琴姨「最晚幾點要從家裡出門」，才能不晚於四點把一個圈的那碗煮好。用 24 小時制轉出四位數。",
+          "hints": [
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "從四點往回算。最後一件事是湯圓下鍋，下鍋前，紅豆要先煮好，家裡只有一個爐子喔。"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "困惑",
+              "text": "『一刻』是多久？問問你們隊上年紀最大的人。"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "紅豆在鍋子裡煮的時候，我的手可沒閒著，湯圓就是那時候搓的。所以搓湯圓的時間，不用另外加。還有，一刻就是十五分鐘啦。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "fe52a3095d7170933d769f6667743047d5e141a6b9c916f98a4eee14802160cf"
+            ]
+          },
+          "digits": 4,
+          "stepId": "qin-01-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "對對對，兩點整就要出門。",
+          "stepId": "qin-01-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "四點一到，門一開，屋子裡就要是紅豆的香味。這樣才對。",
+          "stepId": "qin-01-s07"
+        },
+        {
+          "type": "question",
+          "questionId": "qin-01-q02",
+          "questionType": "input",
+          "prompt": "琴姨問「你們隊上年紀最大的那位，小時候放學最想吃什麼？」請他說給大家聽，由一位隊員輸入。學校組全是大人時，改由隊上任何一位回答。",
+          "hints": [],
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 2
+          },
+          "inputMode": "free",
+          "saveResponse": {
+            "key": "qin-01-q02"
+          },
+          "stepId": "qin-01-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "感動",
+          "position": "中",
+          "text": "每個人放學的路上，都有一個味道吧。",
+          "stepId": "qin-01-s09"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "琴-章1",
+          "text": "全隊在市場入口合照，比出「4」的手勢。",
+          "requiresUploadToContinue": false,
+          "stepId": "qin-01-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "右",
+          "text": "走，帶你們去一個我年輕時最愛逛的地方。過五福四路就到了，過馬路看車喔！",
+          "stepId": "qin-01-s11"
+        },
+        {
+          "type": "navigation",
+          "text": "拍完照再出發。過五福四路，到對面的堀江商場。",
+          "stepId": "qin-01-s12"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "560f11ead519ec529ab77d4b8227ba8640b0f479a868e0aaa0d4025d76759774"
+          ]
+        },
+        "contextId": "qin-01-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      },
+      "reportingLabel": "琴-章1"
+    },
+    {
+      "id": "qin-02",
+      "title": "第二章｜堀江：那年的第一份薪水",
+      "kind": "main",
+      "location": "堀江商場",
+      "background": {
+        "path": "assets/qin/backgrounds/qin-02.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "system",
+          "text": "堀江的巷子很窄，請排成一列走，不擋店家門口；店家沒開也沒關係，看招牌就好。",
+          "stepId": "qin-02-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "哎唷，這裡還在。我十八歲那年，第一次領薪水，就是來這裡。",
+          "stepId": "qin-02-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "那時候這裡滿滿都是外國來的東西，瓶瓶罐罐，香得不得了。",
+          "stepId": "qin-02-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "我拿著薪水袋，想說，家裡每個人都要有一份。我媽、我爸、我弟，一人一樣。",
+          "stepId": "qin-02-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "困惑",
+          "position": "中",
+          "text": "可是瓶子上的字，我一個也看不懂，都是外國字。我只記得買的時候，心裡想著誰要用。",
+          "stepId": "qin-02-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "右",
+          "text": "你們看得懂外國字嗎？幫我看看，哪一樣是給誰的。",
+          "stepId": "qin-02-s06"
+        },
+        {
+          "type": "question",
+          "stepId": "qin-02-s07",
+          "questionId": "qin-02-q01",
+          "questionType": "drag",
+          "interactionMode": "orderedSlots",
+          "itemPresentation": "illustrated",
+          "slotCount": 4,
+          "slotLabels": [
+            "給媽媽",
+            "給爸爸",
+            "給弟弟",
+            "沒買"
+          ],
+          "prompt": "畫面上有四樣 1960 年代的舶來品插畫，每樣貼著英文標籤；下面有四個格子：「給媽媽」「給爸爸」「給弟弟」「沒買」。依琴姨說的話，把四樣東西拖進對的格子。",
+          "clues": [
+            "「我爸出門前，頭髮一定梳得亮亮的。」",
+            "「我弟那年要考高中，天天寫字寫到很晚。」",
+            "「我媽每天在市場顧攤，風吹日曬，臉都乾得脫皮。」",
+            "「還有一罐，擦手的，我在店門口看了好久……最後沒買。」"
+          ],
+          "items": [
+            {
+              "id": "hand",
+              "label": "HAND CREAM",
+              "image": {
+                "path": "assets/qin/puzzles/hand.webp",
+                "placeholder": {
+                  "kind": "creamJar",
+                  "label": "HAND CREAM"
+                }
+              }
+            },
+            {
+              "id": "face",
+              "label": "FACE CREAM",
+              "image": {
+                "path": "assets/qin/puzzles/face.webp",
+                "placeholder": {
+                  "kind": "creamJar",
+                  "label": "FACE CREAM"
+                }
+              }
+            },
+            {
+              "id": "hair",
+              "label": "HAIR OIL",
+              "image": {
+                "path": "assets/qin/puzzles/hair.webp",
+                "placeholder": {
+                  "kind": "hairOil",
+                  "label": "HAIR OIL"
+                }
+              }
+            },
+            {
+              "id": "pen",
+              "label": "FOUNTAIN PEN",
+              "image": {
+                "path": "assets/qin/puzzles/pen.webp",
+                "placeholder": {
+                  "kind": "penBox",
+                  "label": "FOUNTAIN PEN"
+                }
+              }
+            }
+          ],
+          "hints": [
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "先找出那兩個圓罐子。長得一樣，字不一樣。"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "困惑",
+              "text": "HAND 是手，FACE 是臉，HAIR 是頭髮。這幾個字，你們學校有教吧？"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "誰的臉乾得脫皮？誰的頭髮要亮亮的？剩下沒人用的那一樣，就是我沒買的。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "orderedIds",
+            "hashes": [
+              "d2f840d7f25526662f24db71bc433d9c182881248dde74144d505bceb21bb7e1"
+            ]
+          },
+          "incorrectFeedback": [
+            {
+              "speaker": "琴姨",
+              "text": "哎唷，我媽又不考試！",
+              "placements": [
+                {
+                  "slot": 0,
+                  "itemId": "pen"
+                }
+              ]
+            },
+            {
+              "speaker": "琴姨",
+              "text": "這罐是擦哪裡的？再看一次字。",
+              "placements": [
+                {
+                  "slot": 0,
+                  "itemId": "hand"
+                },
+                {
+                  "slot": 3,
+                  "itemId": "face"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "對，就是這樣。一人一樣，剛剛好把薪水袋花光光。",
+          "stepId": "qin-02-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "那罐擦手的，我看了好久。想想，家裡的人比較需要，就算了。",
+          "stepId": "qin-02-s09"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "左",
+          "text": "再過三年，我就結婚了。",
+          "stepId": "qin-02-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "左",
+          "text": "我結婚那年，在鹽埕訂做過一身行頭，旗袍、帽子，還有一把洋傘。",
+          "stepId": "qin-02-s11"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "感動",
+          "position": "左",
+          "text": "那是我第一次，替自己花那麼多錢。……也差不多是最後一次啦。",
+          "stepId": "qin-02-s12"
+        },
+        {
+          "type": "question",
+          "questionId": "qin-02-q02",
+          "questionType": "input",
+          "prompt": "琴姨問「你們呢？第一份薪水，買了什麼給家人？」請隊上的大人說一說，由一位隊員輸入一句話。",
+          "hints": [],
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 2
+          },
+          "inputMode": "free",
+          "saveResponse": {
+            "key": "qin-02-q02"
+          },
+          "stepId": "qin-02-s13"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "琴-章2",
+          "text": "在堀江找一個有外國字的招牌、門牌或櫥窗裡的包裝，拍下來（不拍店員和客人，不進店也可以）。",
+          "requiresUploadToContinue": false,
+          "stepId": "qin-02-s14"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "右",
+          "text": "好了好了，回大溝頂，正事還沒辦完呢。料還沒買！",
+          "stepId": "qin-02-s15"
+        },
+        {
+          "type": "navigation",
+          "text": "拍完照再出發。走回五福四路對面，進第一市場裡面。",
+          "stepId": "qin-02-s16"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "fe5266f0f0893d732dacd55b91db72e8c832d0a66505c2814119afcdb41be9c8"
+          ]
+        },
+        "contextId": "qin-02-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      },
+      "reportingLabel": "琴-章2"
+    },
+    {
+      "id": "qin-03",
+      "title": "第三章｜大溝頂裡：琴姨心裡的店",
+      "kind": "main",
+      "location": "第一市場與新樂街一帶",
+      "background": {
+        "path": "assets/qin/backgrounds/qin-03.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "system",
+          "text": "市場走道窄、地上可能濕，請慢慢走、不擋攤位；新樂街 198 巷很窄，排成一列走。拍店家只拍招牌和外觀，不拍老闆和客人正臉；有開的店先打招呼。",
+          "stepId": "qin-03-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "回到大溝頂了。跟你們說，這一帶我閉著眼睛都會走。",
+          "stepId": "qin-03-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "以前買完菜，還有幾家我一定要經過。有的買，有的只是看一看、聞一聞。",
+          "stepId": "qin-03-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "困惑",
+          "position": "中",
+          "text": "可是店名我都叫不出來了，只記得它們的樣子跟味道。",
+          "stepId": "qin-03-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "右",
+          "text": "我把記得的寫成一張清單。你們分頭去找，找到一家就拍一張。",
+          "stepId": "qin-03-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "右",
+          "text": "十五分鐘喔！時間到了，不管找到幾家，都到蕗蕗咖啡來找我。找不到也沒關係，我們坐下來慢慢說。",
+          "stepId": "qin-03-s06"
+        },
+        {
+          "type": "system",
+          "text": "網頁顯示「琴姨心裡的店」清單與 15 分鐘倒數。可以分頭找，但每一小隊至少兩人，小孩跟著大人。",
+          "stepId": "qin-03-s07"
+        },
+        {
+          "type": "timedChecklist",
+          "stepId": "qin-03-s08",
+          "title": "琴姨心裡的店",
+          "text": "清單上每一條只寫琴姨的記憶，不寫店名。找到後拍下招牌或外觀，並在網頁輸入你們認為的店名。",
+          "durationSeconds": 900,
+          "startLabel": "開始尋找",
+          "finishLabel": "已集合，查看回憶卡",
+          "expiredText": "到蕗蕗咖啡集合",
+          "inputPlaceholder": "輸入店名或你們找到的地方（可留空）",
+          "items": [
+            {
+              "id": "mochi",
+              "clue": "軟軟 QQ、白白一顆，跟湯圓是親戚。"
+            },
+            {
+              "id": "wall",
+              "clue": "賣麻糬那家的對面有一面牆，你們去看看上面有什麼。"
+            },
+            {
+              "id": "fishsoup",
+              "clue": "天還沒亮就在冒煙，店名跟這個市場的外號一樣。"
+            },
+            {
+              "id": "dumpling",
+              "clue": "三角形，綁著繩子，一串一串掛著。"
+            },
+            {
+              "id": "unmanned",
+              "clue": "有一家店沒有人顧，東西自己挑、錢自己投進去。"
+            },
+            {
+              "id": "roof",
+              "clue": "抬頭看。以前做生意的人，晚上就睡在攤子上面那一層。"
+            },
+            {
+              "id": "bread",
+              "clue": "麵包香得讓我停下腳步。這家我以前沒注意過。",
+              "bonus": true
+            }
+          ],
+          "hints": [
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "先想想，這是賣吃的、賣用的，還是根本不是店？"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "困惑",
+              "text": "招牌上的字常常就是答案，一個姓、一個數字、一個「旗」字。"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "真的找不到，就先找別家。時間到就來蕗蕗，我等你們。"
+            }
+          ],
+          "photoReminder": "拍好後用報到時拿到的照片 QR 碼上傳到隊上的資料夾"
+        },
+        {
+          "type": "memoryReveal",
+          "stepId": "qin-03-s09",
+          "title": "琴姨的回憶卡",
+          "cards": [
+            {
+              "id": "mochi",
+              "title": "阿綿麻糬",
+              "text": "麻糬跟湯圓，都是糯米做的。今天晚上那鍋，也是。",
+              "image": {
+                "path": "assets/qin/memories/memory-05.webp"
+              }
+            },
+            {
+              "id": "wall",
+              "title": "麻糬對面的牆",
+              "text": "有『大溝頂』的站牌，還有開去台中的公車……那個穿紅衣服的女人，在分東西給孩子。我以前也是這樣，一人一份。",
+              "optionalPrompt": "牆上有什麼？說給我聽。",
+              "image": {
+                "path": "assets/qin/memories/memory-06.webp"
+              }
+            },
+            {
+              "id": "fishsoup",
+              "title": "虱目魚米粉湯",
+              "text": "一大早一碗熱湯，整天都有力氣。",
+              "image": {
+                "path": "assets/qin/memories/memory-07.webp"
+              }
+            },
+            {
+              "id": "dumpling",
+              "title": "肉粽",
+              "text": "端午節前，整條街都是粽葉的味道。",
+              "image": {
+                "path": "assets/qin/memories/memory-08.webp"
+              }
+            },
+            {
+              "id": "unmanned",
+              "title": "無人商店",
+              "text": "沒有老闆的店？我們那時候想都不敢想。",
+              "actionText": "夢埕店裡掛滿寫字的小木牌，挑一個你覺得最像琴姨的，拍下來就好，不必買。",
+              "photoReminder": "拍好後用報到時拿到的照片 QR 碼上傳到隊上的資料夾",
+              "image": {
+                "path": "assets/qin/memories/memory-09.webp"
+              }
+            },
+            {
+              "id": "roof",
+              "title": "屋頂",
+              "text": "你們抬頭看到了吧？樓下做生意，樓上過日子，以前的人就是這樣。",
+              "image": {
+                "path": "assets/qin/memories/memory-10.webp"
+              }
+            },
+            {
+              "id": "bread",
+              "title": "小幸甫",
+              "text": "這家我要記起來，下次買給大家吃。",
+              "image": {
+                "path": "assets/qin/memories/memory-12.webp"
+              }
+            }
+          ]
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "以前每一家都對我很好，常常多給一點。我回家就分給大家。",
+          "stepId": "qin-03-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "感動",
+          "position": "中",
+          "text": "自己的那份？哎，夠吃就好。",
+          "stepId": "qin-03-s11"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "右",
+          "text": "好了好了，腳都走痠了，進去坐吧。",
+          "stepId": "qin-03-s12"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "琴-章3",
+          "text": "每找到一家拍一張招牌或外觀；全組至少一張抬頭拍的山形木屋頂。",
+          "requiresUploadToContinue": false,
+          "stepId": "qin-03-s13"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      },
+      "reportingLabel": "琴-章3"
+    },
+    {
+      "id": "qin-04",
+      "title": "第四章｜三碗湯圓、兩層紙包",
+      "kind": "main",
+      "location": "蕗蕗咖啡，新樂街 201 巷 6 號",
+      "background": {
+        "path": "assets/qin/backgrounds/qin-04.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "哎唷，這裡好，可以坐，還有得喝。你們先點，小朋友不要喝咖啡喔。",
+          "stepId": "qin-04-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "你們看，窗邊那台是用腳踩的裁縫機，櫃檯旁邊還有一個老櫃子。",
+          "stepId": "qin-04-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "那種櫃子叫嫁妝櫃。以前誰家嫁女兒，都要有一個。",
+          "stepId": "qin-04-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "感動",
+          "position": "中",
+          "text": "看到它，我就想起我結婚那年訂做的那身行頭。那時候覺得，人生就那麼一次，要漂漂亮亮的。",
+          "stepId": "qin-04-s04"
+        },
+        {
+          "type": "question",
+          "questionId": "qin-04-q00",
+          "questionType": "input",
+          "prompt": "找到店裡的裁縫機和嫁妝櫃，仔細看一看（先不碰），回答琴姨：「你覺得這個櫃子，以前裝過什麼？」",
+          "hints": [],
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 2
+          },
+          "inputMode": "free",
+          "saveResponse": {
+            "key": "qin-04-q00"
+          },
+          "stepId": "qin-04-s05"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "琴-章4-1",
+          "text": "嫁妝櫃或裁縫機，不拍到其他客人。",
+          "requiresUploadToContinue": false,
+          "stepId": "qin-04-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "以前每次煮好，我都盛三碗：一個圈的一碗、兩個圈的一碗，還有一碗沒畫圈的。",
+          "stepId": "qin-04-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "困惑",
+          "position": "中",
+          "text": "料都買齊了，可是哪一碗放什麼，我又亂掉了。紙條上寫了一點，我腦子裡也記得一點。你們幫我排排看。",
+          "stepId": "qin-04-s08"
+        },
+        {
+          "type": "question",
+          "stepId": "qin-04-s09",
+          "questionId": "qin-04-q01",
+          "questionType": "drag",
+          "interactionMode": "orderedSlots",
+          "itemPresentation": "illustrated",
+          "slotCount": 9,
+          "slotLabels": [
+            "湯圓",
+            "湯底",
+            "加料",
+            "湯圓",
+            "湯底",
+            "加料",
+            "湯圓",
+            "湯底",
+            "加料"
+          ],
+          "slotCategories": [
+            "湯圓",
+            "湯底",
+            "加料",
+            "湯圓",
+            "湯底",
+            "加料",
+            "湯圓",
+            "湯底",
+            "加料"
+          ],
+          "slotGroups": [
+            {
+              "label": "○",
+              "slots": [
+                0,
+                1,
+                2
+              ],
+              "image": {
+                "path": "assets/qin/puzzles/bowl-1.webp",
+                "placeholder": {
+                  "kind": "bowl",
+                  "marks": 1
+                }
+              }
+            },
+            {
+              "label": "○○",
+              "slots": [
+                3,
+                4,
+                5
+              ],
+              "image": {
+                "path": "assets/qin/puzzles/bowl-2.webp",
+                "placeholder": {
+                  "kind": "bowl",
+                  "marks": 2
+                }
+              }
+            },
+            {
+              "label": "沒畫圈",
+              "slots": [
+                6,
+                7,
+                8
+              ],
+              "image": {
+                "path": "assets/qin/puzzles/bowl-3.webp",
+                "placeholder": {
+                  "kind": "bowl",
+                  "marks": 0
+                }
+              }
+            }
+          ],
+          "prompt": "畫面上有三個碗（○、○○、沒畫圈）和九張料卡，分成三類：湯圓（紅白小湯圓、芝麻大湯圓、白湯圓）、湯底（紅豆湯、薑汁黑糖湯、白糖水）、加料（桂圓、花生、一匙糖）。每碗每類放一張。依紙條和琴姨的話，把九張卡拖進正確的碗。",
+          "clues": [
+            "「紅白湯圓一定配紅豆湯，紅配紅才喜氣。」",
+            "「白糖水已經是糖了，還加什麼糖！」",
+            "「白湯圓撒花生，白白的看不出來，可惜。」",
+            "「芝麻跟桂圓都太補，放同一碗會上火。」"
+          ],
+          "items": [
+            {
+              "id": "redwhite",
+              "label": "紅白小湯圓",
+              "image": {
+                "path": "assets/qin/puzzles/redwhite.webp",
+                "placeholder": {
+                  "kind": "ingredient",
+                  "variant": "redwhite"
+                }
+              },
+              "category": "湯圓"
+            },
+            {
+              "id": "sesame",
+              "label": "芝麻大湯圓",
+              "image": {
+                "path": "assets/qin/puzzles/sesame.webp",
+                "placeholder": {
+                  "kind": "ingredient",
+                  "variant": "sesame"
+                }
+              },
+              "category": "湯圓"
+            },
+            {
+              "id": "white",
+              "label": "白湯圓",
+              "image": {
+                "path": "assets/qin/puzzles/white.webp",
+                "placeholder": {
+                  "kind": "ingredient",
+                  "variant": "white"
+                }
+              },
+              "category": "湯圓"
+            },
+            {
+              "id": "redbean",
+              "label": "紅豆湯",
+              "image": {
+                "path": "assets/qin/puzzles/redbean.webp",
+                "placeholder": {
+                  "kind": "ingredient",
+                  "variant": "redbean"
+                }
+              },
+              "category": "湯底"
+            },
+            {
+              "id": "ginger",
+              "label": "薑汁黑糖湯",
+              "image": {
+                "path": "assets/qin/puzzles/ginger.webp",
+                "placeholder": {
+                  "kind": "ingredient",
+                  "variant": "ginger"
+                }
+              },
+              "category": "湯底"
+            },
+            {
+              "id": "sugarwater",
+              "label": "白糖水",
+              "image": {
+                "path": "assets/qin/puzzles/sugarwater.webp",
+                "placeholder": {
+                  "kind": "ingredient",
+                  "variant": "sugarwater"
+                }
+              },
+              "category": "湯底"
+            },
+            {
+              "id": "longan",
+              "label": "桂圓",
+              "image": {
+                "path": "assets/qin/puzzles/longan.webp",
+                "placeholder": {
+                  "kind": "ingredient",
+                  "variant": "longan"
+                }
+              },
+              "category": "加料"
+            },
+            {
+              "id": "peanut",
+              "label": "花生",
+              "image": {
+                "path": "assets/qin/puzzles/peanut.webp",
+                "placeholder": {
+                  "kind": "ingredient",
+                  "variant": "peanut"
+                }
+              },
+              "category": "加料"
+            },
+            {
+              "id": "spoonSugar",
+              "label": "一匙糖",
+              "image": {
+                "path": "assets/qin/puzzles/spoonSugar.webp",
+                "placeholder": {
+                  "kind": "ingredient",
+                  "variant": "spoonSugar"
+                }
+              },
+              "category": "加料"
+            }
+          ],
+          "hints": [
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "先看紙條。兩個圈的那碗放薑，薑就是薑汁黑糖湯，這個先放好。"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "困惑",
+              "text": "白糖水不能再加糖。那一匙糖跟白糖水，就不在同一碗，白糖水會在哪？"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "紅白湯圓跟紅豆湯是一對，先找紅豆湯在哪一碗。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "orderedIds",
+            "hashes": [
+              "327db6d1936736ac78ea193b20660f24b738e375ae977016bf3288e4afb38981"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "對，就是這樣分。一個圈的甜一點，兩個圈的暖一點。",
+          "stepId": "qin-04-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "沒畫圈的那碗……先放著，等一下再說。",
+          "stepId": "qin-04-s11"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "三碗都分好了。以前我分完點心，都會寫一句話，摺起來放在碗旁邊。",
+          "stepId": "qin-04-s12"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "袋子裡有幾張紙，你們會摺「東南西北」嗎？摺好以後，我寫的話就藏在裡面。",
+          "stepId": "qin-04-s13"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "右",
+          "text": "我想看看，兩個圈的那碗，我寫了什麼。對了，我寫話都是先寫湯，再寫料喔。",
+          "stepId": "qin-04-s14"
+        },
+        {
+          "type": "system",
+          "text": "拿出任務袋裡的「琴姨的東南西北」（每組 4 張，可以同時摺）。印字的那面朝下開始，照平常東南西北的摺法：四個角摺到中心 → 翻面 → 四個角再摺到中心 → 對摺、手指套進去撐開。",
+          "stepId": "qin-04-s15"
+        },
+        {
+          "type": "question",
+          "questionId": "qin-04-q02",
+          "questionType": "input",
+          "prompt": "外面四格是 ○、○○、沒畫圈、甜；裡面八格是湯和料；每一格掀開，下面藏著琴姨寫的半句話。用 4-1 的答案找出兩個圈那碗的「湯」和「料」，先掀湯、再掀料，把兩個半句接起來輸入網頁。",
+          "hints": [
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "兩個圈的那碗，剛剛配的是什麼湯、什麼料？在裡面找那兩格。"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "困惑",
+              "text": "就跟小時候玩的東南西北一樣：四個角摺到中間，翻過來，四個角再摺一次。"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "先掀湯那格，再掀料那格，兩個半句接起來唸唸看。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "4921253e23cc04efed5bdbd54cb169850eaf06cf9e5df18612a077e8fc9a6213"
+            ],
+            "normalization": {
+              "removePunctuation": true
+            }
+          },
+          "inputMode": "hashed",
+          "stepId": "qin-04-s16",
+          "incorrectFeedback": [
+            {
+              "speaker": "琴姨",
+              "text": "哎唷，這是一個圈那碗的啦。兩個圈的呢？",
+              "validation": {
+                "method": "sha256",
+                "canonicalization": "normalizedText",
+                "hashes": [
+                  "135ba9c3584fe602cd14ed6315125e045ce2a7e4ade24d39ecf25948de5678d0"
+                ],
+                "normalization": {
+                  "removePunctuation": true
+                }
+              }
+            },
+            {
+              "speaker": "琴姨",
+              "text": "哎呀……被你們看到了。這句先當沒看到好不好？兩個圈的是哪兩格？",
+              "expression": "困惑",
+              "validation": {
+                "method": "sha256",
+                "canonicalization": "normalizedText",
+                "hashes": [
+                  "58d8acacdc81d4004e8b4c721837e1aeb2869fb000245cde7cecc1d8d8b98d62"
+                ],
+                "normalization": {
+                  "removePunctuation": true
+                }
+              }
+            },
+            {
+              "speaker": "琴姨",
+              "text": "這句是寫給你們的啦，等一下再說。先找兩個圈的。",
+              "validation": {
+                "method": "sha256",
+                "canonicalization": "normalizedText",
+                "hashes": [
+                  "48903a93a3965f3bec2a7d695ea57a7a8094527c5c490580e40b458f47c9dd81"
+                ],
+                "normalization": {
+                  "removePunctuation": true
+                }
+              }
+            },
+            {
+              "speaker": "琴姨",
+              "text": "意思對了！可是我都是先寫湯、再寫料喔。",
+              "validation": {
+                "method": "sha256",
+                "canonicalization": "normalizedText",
+                "hashes": [
+                  "077afc1eebcb29262c4f775b3bdd14d493e89b01e239f0953cdff8e1090e3f12"
+                ],
+                "normalization": {
+                  "removePunctuation": true
+                }
+              }
+            }
+          ],
+          "defaultIncorrectFeedback": {
+            "speaker": "琴姨",
+            "text": "嗯……不太對喔。兩個圈的那碗，配的是哪個湯、哪個料？"
+          }
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "感動",
+          "position": "中",
+          "text": "「慢慢回來，湯圓還熱。」",
+          "stepId": "qin-04-s17"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "我想起來了。兩個圈的，是給在車站上班、常常晚下班的人；一個圈的，是給放學回來、整天畫火車的孩子。",
+          "stepId": "qin-04-s18"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "四點一個回來，晚上一個回來。我在家裡，一碗一碗等。",
+          "stepId": "qin-04-s19"
+        },
+        {
+          "type": "question",
+          "questionId": "qin-04-q03",
+          "questionType": "input",
+          "prompt": "琴姨問「那……沒畫圈的那碗，你們猜，是誰的？」輸入你們的猜測。",
+          "hints": [],
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 2
+          },
+          "inputMode": "free",
+          "saveResponse": {
+            "key": "qin-04-q03"
+          },
+          "stepId": "qin-04-s20"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "是我的啦。",
+          "stepId": "qin-04-s21"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "白湯圓，其實是煮破的、搓不圓的那幾顆；白糖水，是鍋底剩下的。桂圓是撿剩下的那幾顆。",
+          "stepId": "qin-04-s22"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "紙條最下面糊掉那一行，我想起來了。寫的是：「沒畫圈的：破的、剩的。」",
+          "stepId": "qin-04-s23"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "左",
+          "text": "我都說，破的也是甜的嘛。",
+          "stepId": "qin-04-s24"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "感動",
+          "position": "左",
+          "text": "就像那年在堀江，那罐擦手的，我也是看一看就走了。",
+          "stepId": "qin-04-s25"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "感動",
+          "position": "中",
+          "text": "我這輩子，一直在想大家愛吃什麼。好像……沒有人問過我，我愛吃什麼。",
+          "stepId": "qin-04-s26"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "右",
+          "text": "今天，你們可不可以幫我挑一樣甜的？不是給別人的，是給我的。",
+          "stepId": "qin-04-s27"
+        },
+        {
+          "type": "system",
+          "text": "貢品任務：替琴姨挑一份「給她自己」的甜點帶回鹽埕國小，想好一句「為什麼選這個給她」。",
+          "stepId": "qin-04-s28"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "琴-章4-2",
+          "text": "摺好的東南西北套在手指上，拍下來（在蕗蕗咖啡的桌上拍就好）。",
+          "requiresUploadToContinue": false,
+          "stepId": "qin-04-s29"
+        },
+        {
+          "type": "navigation",
+          "text": "午餐在大溝頂與新樂街一帶，順便替琴姨挑「給她自己」的甜點。13:50 前回到鹽埕國小。",
+          "stepId": "qin-04-s30"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "daaa2de4d269df1e53b840e454cb4191f64a1274eedc8ec03dd363704e2aed01"
+          ]
+        },
+        "contextId": "qin-04-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      },
+      "alternateFlow": {
+        "triggerStepId": "qin-04-s02",
+        "prompt": "蕗蕗咖啡現在可以入座嗎？",
+        "normalLabel": "可以入座，繼續",
+        "alternateLabel": "客滿或沒開，改到市場內公共座位區",
+        "location": "市場內公共座位區",
+        "background": {
+          "path": "assets/qin/backgrounds/market-seating.webp",
+          "placeholder": {
+            "kind": "backgroundUnavailable"
+          }
+        },
+        "replacements": {
+          "qin-04-s02": {
+            "expression": "平常",
+            "position": "中",
+            "text": "哎唷，那邊人太多了。沒關係，市場裡也有地方坐。"
+          },
+          "qin-04-s03": {
+            "expression": "想起來",
+            "position": "中",
+            "text": "你們抬頭看，木頭的屋頂。以前的人，就是在這種屋頂底下過日子的。"
+          },
+          "qin-04-s04": {
+            "expression": "感動",
+            "position": "中",
+            "text": "我結婚那年訂做的那身行頭……那時候覺得，人生就那麼一次，要漂漂亮亮的。"
+          },
+          "qin-04-s05": {
+            "prompt": "你們家裡，有沒有一樣用了很久、捨不得丟的老東西？說給我聽。"
+          },
+          "qin-04-s06": {
+            "text": "抬頭拍市場的木頭屋頂或半樓仔。"
+          }
+        }
+      },
+      "reportingLabel": "琴-章4"
+    },
+    {
+      "id": "qin-end",
+      "title": "正常過關",
+      "kind": "normalEnding",
+      "location": "",
+      "background": {
+        "path": "assets/qin/backgrounds/qin-end.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "ending",
+          "status": "normal",
+          "title": "謝謝你們，陪琴姨把料買齊",
+          "paragraphs": [
+            "琴姨在鹽埕長大。小時候放學，口袋裡沒有錢，就一路聞著大溝頂的香味走回家。",
+            "十八歲那年，她拿著第一份薪水到堀江，替家裡每個人都挑了一樣東西，自己想要的那罐，看了好久，還是放回架上。",
+            "後來的幾十年，她每天下午到大溝頂買菜，算好時間回家煮，誰愛甜、誰怕冷、誰晚回來，她都記在一張小紙條上，用圈圈做記號。",
+            "她常說：「吃飽了沒？」很少有人回頭問她同一句話。",
+            "謝謝你們今天陪她走一趟，也謝謝你們，替她挑了一樣甜的。"
+          ],
+          "nextButton": {
+            "label": "還有一件事……",
+            "targetChapterId": "qin-bonus"
+          },
+          "stepId": "qin-end-s01"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      },
+      "reportingLabel": "正常過關"
+    },
+    {
+      "id": "qin-bonus",
+      "title": "彩蛋關",
+      "kind": "bonus",
+      "location": "",
+      "background": {
+        "path": "assets/qin/backgrounds/qin-bonus.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "你們都好細心喔。我再考你們兩題，答對了有獎。",
+          "stepId": "qin-bonus-s01"
+        },
+        {
+          "type": "question",
+          "questionId": "qin-bonus-q01",
+          "questionType": "input",
+          "prompt": "紙條上，晚上回來的那一份，畫了幾個圈？",
+          "hints": [
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "晚上回來的那一份，是幾個圈？"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "1ef91d8ec99ebddc0a723b7e9468718cd91224a307207cb67f17a56217f5bc20",
+              "7145b8b9e9d35cbf3f71df09e334823e28e9bb2101e3289e358f6f81984bf49b",
+              "38d1968df10097fb96128eae151c9b918d6067413c9a6d0bf0b6486f4ffe234c",
+              "23831baf1c8dd781aac2704247fff4ee637260a2b45324d4b4289362fe4a7f4a",
+              "3fe66bb6003b5887b43689dd4bc8d1a31bc60bb5cf529b98218519b0eb2db1dc"
+            ],
+            "normalization": {
+              "removePunctuation": true
+            }
+          },
+          "inputMode": "hashed",
+          "stepId": "qin-bonus-s02"
+        },
+        {
+          "type": "question",
+          "questionId": "qin-bonus-q02",
+          "questionType": "input",
+          "prompt": "琴姨結婚那年，在鹽埕訂做的行頭，除了旗袍和帽子，還有什麼？",
+          "hints": [
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "在堀江，我說過的呀。可以撐的那一樣。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "cb4d95f91bc6aad792fdfb315819a18cd516f577a379c22e4c6c7f40b7c3fd91",
+              "73c4920f69f025f5dedfc7e0757fd6f24e3cdf2820bcfde6b00371806b8ab139",
+              "8ea9bae50288ae076c30d1f0dd97e3851d4549877dbe640da804dbbac6bc51e3",
+              "e1a18ad48483b8a39dee29ec0d18aa26ca7f7ab684b31594c093cc2ef1be58cd"
+            ],
+            "normalization": {
+              "removePunctuation": true
+            }
+          },
+          "inputMode": "hashed",
+          "stepId": "qin-bonus-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "感動",
+          "position": "中",
+          "text": "哎唷，都記得！比我記性還好。",
+          "stepId": "qin-bonus-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "這張卡，幫我帶回鹽埕國小。說不定那裡，有人認得我的字。",
+          "stepId": "qin-bonus-s05"
+        },
+        {
+          "type": "ending",
+          "status": "perfect",
+          "requirements": {
+            "allBonusQuestionsCorrect": true,
+            "hintCountAffectsResult": false
+          },
+          "stepId": "qin-bonus-s06"
+        },
+        {
+          "type": "sealedEvidence",
+          "evidenceId": "qin-evidence",
+          "stepId": "qin-bonus-s07"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      },
+      "reportingLabel": "彩蛋關"
+    }
+  ]
+}

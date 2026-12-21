@@ -1,0 +1,943 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "contentVersion": "0.1.0",
+  "releaseStatus": "review",
+  "routeId": "cheng",
+  "routeLabel": "港灣新生｜小澄線",
+  "reportingRoute": "澄",
+  "variant": "B",
+  "variantLabel": "B 組",
+  "npc": {
+    "name": "小澄",
+    "portraits": {
+      "平常": {
+        "path": "assets/cheng/npc/cheng-normal.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      },
+      "困惑": {
+        "path": "assets/cheng/npc/cheng-confused.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      },
+      "想起來": {
+        "path": "assets/cheng/npc/cheng-remember.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      },
+      "感動": {
+        "path": "assets/cheng/npc/cheng-moved.webp",
+        "placeholder": {
+          "kind": "portraitUnavailable"
+        }
+      }
+    },
+    "fallbackExpression": "平常"
+  },
+  "answerValidation": {
+    "algorithm": "SHA-256",
+    "salt": "9ac45e5efa9834f5f14a963ed3d954fa",
+    "encoding": "UTF-8",
+    "messageFormat": "salt:contextId:canonicalValue",
+    "normalization": {
+      "fullwidthAsciiToHalfwidth": true,
+      "ideographicSpaceToAscii": true,
+      "removeAllWhitespace": true,
+      "lowercaseAsciiLetters": true,
+      "removePunctuation": false
+    },
+    "canonicalizations": {
+      "normalizedText": "normalize(input)",
+      "optionId": "id",
+      "unorderedIds": "sort ASCII IDs then join with |",
+      "orderedIds": "join given IDs with |"
+    }
+  },
+  "policy": {
+    "hintCsv": {
+      "url": null,
+      "keyFields": [
+        "routeId",
+        "variant",
+        "chapterId",
+        "questionId",
+        "hintNo"
+      ],
+      "override": "textOnly",
+      "fallback": "embedded"
+    },
+    "hints": {
+      "incorrectAnswer": "retryOnly",
+      "manualRequest": "revealNext",
+      "count": "newlyRevealed",
+      "maxPerQuestion": 3
+    },
+    "lineHelp": {
+      "label": "到活動 LINE 群求救",
+      "url": null,
+      "skipInputLabel": "輸入跳關碼"
+    },
+    "photoUploadEnabled": false,
+    "progressReportingRequired": true,
+    "truthPageEnabled": false,
+    "perfectCondition": "allBonusQuestionsCorrect"
+  },
+  "assets": {
+    "basePath": "./",
+    "allowPlaceholderInReview": true,
+    "ui": {
+      "rotaryLock": "assets/zhen/puzzles/rotary-lock.webp",
+      "backpackIcon": "assets/zhen/ui/backpack-icon.webp",
+      "dialogueBox": "assets/zhen/ui/dialogue-box.webp",
+      "paperTexture": "assets/zhen/ui/paper-texture.webp",
+      "dragSlot": "assets/zhen/ui/drag-slot.webp",
+      "evidenceFrame": "assets/zhen/cards/evidence-frame.webp"
+    }
+  },
+  "cards": [],
+  "collections": [],
+  "evidence": {
+    "id": "cheng-evidence",
+    "title": "封印的證據卡",
+    "image": {
+      "path": "assets/cheng/cards/evidence-bag-now.webp",
+      "placeholder": {
+        "kind": "sealedCard"
+      },
+      "display": "document",
+      "alt": "紅白藍茄芷袋的現況：提把白色條紋上有一顆麥克筆星星，袋口與提把有看得見針腳的補丁"
+    },
+    "quote": "這是我爸年輕時的袋子。破了，我媽就幫我補。國小的時候，我拿它裝美勞用品。",
+    "schoolTrace": "國小美勞課，我都揹著這個袋子去。",
+    "sealText": "回到出發點，這張卡會派上用場。",
+    "showTeam": true,
+    "showCompletionTime": true,
+    "unlockOn": "perfect",
+    "detailImage": null
+  },
+  "chapterOrder": [
+    "cheng-00",
+    "cheng-01",
+    "cheng-02",
+    "cheng-03",
+    "cheng-04",
+    "cheng-end",
+    "cheng-bonus"
+  ],
+  "chapters": [
+    {
+      "id": "cheng-00",
+      "title": "序章",
+      "kind": "prologue",
+      "location": "出發點",
+      "background": {
+        "path": "assets/cheng/backgrounds/cheng-00.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#DCE8EC"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "哈囉哈囉～我是小澄！今天可以借我一下下嗎？拜託拜託。",
+          "stepId": "cheng-00-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "想起來",
+          "position": "中",
+          "text": "我昨天整理房間，從舊袋子裡挖出一張畫……是我國小二年級畫的，整個大考古。",
+          "stepId": "cheng-00-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "題目叫「二十年後的港邊」。八歲的我腦洞超大，畫了一堆大人說不可能的東西。",
+          "stepId": "cheng-00-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "困惑",
+          "position": "中",
+          "text": "現在過了十四年欸。畫裡的東西，到底有哪些真的長出來了？我超好奇。",
+          "stepId": "cheng-00-s04"
+        },
+        {
+          "type": "system",
+          "text": "請拿出任務袋裡的「小澄的畫」和「轉橋卡」。",
+          "stepId": "cheng-00-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "右",
+          "text": "第一樣是一座橋。走，去看本尊！",
+          "stepId": "cheng-00-s06"
+        },
+        {
+          "type": "navigation",
+          "text": "從出發點往港邊走，約 15 分鐘到大港橋（地圖編號 15）。沿路注意車輛，小朋友走內側。",
+          "stepId": "cheng-00-s07"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "cheng-01",
+      "title": "第一章｜大港橋",
+      "kind": "main",
+      "location": "大港橋",
+      "background": {
+        "path": "assets/cheng/backgrounds/cheng-01.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#DCE8EC"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "想起來",
+          "position": "中",
+          "text": "哇，本尊耶！先走到橋中間，感受一下。",
+          "stepId": "cheng-01-s01"
+        },
+        {
+          "type": "fieldAction",
+          "text": "走到橋中間，一邊看海，一邊看倉庫。請靠邊走，讓單車和行人通過。",
+          "stepId": "cheng-01-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "我八歲的時候，這裡根本沒有橋。可是我在畫裡寫：「橋會轉，船來了就讓路。」",
+          "stepId": "cheng-01-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "困惑",
+          "position": "中",
+          "text": "等一下，我那時候怎麼會想到橋可以轉？小時候的我是預言家嗎，好扯。",
+          "stepId": "cheng-01-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "我還做了一張會轉的小卡！幫我轉開，看看那艘船是幾號。",
+          "stepId": "cheng-01-s05"
+        },
+        {
+          "type": "question",
+          "questionId": "cheng-01-q01",
+          "questionType": "dial",
+          "prompt": "拿出「轉橋卡」。卡上的橋用釘子固定在一端，可以轉動。照卡上那句話，把橋轉開讓船通過，橋上的三個小窗會露出三個數字，就是船的號碼。用密碼鎖轉出來。",
+          "hints": [
+            {
+              "speaker": "小澄",
+              "expression": "平常",
+              "text": "先看看，船是從哪一邊開過來的？"
+            },
+            {
+              "speaker": "小澄",
+              "expression": "困惑",
+              "text": "橋轉開以後，不能擋到船。數字怪怪的話，八成是轉錯邊了啦。"
+            },
+            {
+              "speaker": "小澄",
+              "expression": "平常",
+              "text": "船從左邊開進來，所以橋要往右邊轉開。轉到跟岸邊一樣直就停。"
+            }
+          ],
+          "digits": 3,
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "7026041e32a8153ef469229e48732d6983af7398b35fca2bd82b3f03c17cc2a3"
+            ]
+          },
+          "stepId": "cheng-01-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "想起來",
+          "position": "中",
+          "text": "七三九號！對對對，我畫了一艘超大的船，船身就寫七三九。",
+          "stepId": "cheng-01-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "而且這座橋現在真的會轉開讓船過喔！只是這個時間它在休息，沒有要轉。",
+          "stepId": "cheng-01-s08"
+        },
+        {
+          "type": "observation",
+          "optional": true,
+          "text": "請長輩說說看：以前沒有這座橋，要到對面得怎麼走？",
+          "dialogue": {
+            "speaker": "小澄",
+            "expression": "平常",
+            "position": "中",
+            "text": "原來以前要繞那麼遠喔……一座橋就把兩邊接起來，也太讚。"
+          },
+          "points": 0,
+          "stepId": "cheng-01-s09"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "澄-章1",
+          "text": "全隊站在橋上，把「小澄的畫」舉起來，跟真的港邊拍在一起。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "uploadUrl": null,
+          "requiresUploadToContinue": false,
+          "stepId": "cheng-01-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "右",
+          "text": "畫裡第二樣是倉庫。重點來了：我畫的倉庫裡沒有貨，只有人。",
+          "stepId": "cheng-01-s11"
+        },
+        {
+          "type": "navigation",
+          "text": "拍完照再出發。下橋往大義倉庫（地圖編號 17），約 3 分鐘。",
+          "stepId": "cheng-01-s12"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "00f39e8fc5fd10878bb6eaf2851e88797026437eef7f9770794c43b0d4ee12ac"
+          ]
+        },
+        "contextId": "cheng-01-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      }
+    },
+    {
+      "id": "cheng-02",
+      "title": "第二章｜大義倉庫",
+      "kind": "main",
+      "location": "大義倉庫",
+      "background": {
+        "path": "assets/cheng/backgrounds/cheng-02.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#DCE8EC"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "我畫的倉庫裡，有人在看書、有人在吃東西、有小孩在跑來跑去。",
+          "stepId": "cheng-02-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "困惑",
+          "position": "中",
+          "text": "那時候大人說：「倉庫是放貨的，哪是給人玩的。」我就被笑了。",
+          "stepId": "cheng-02-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "想起來",
+          "position": "中",
+          "text": "結果你們看看現在？是不是有點爽。",
+          "stepId": "cheng-02-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "所以我做了一張賓果卡！以前放貨的倉庫，現在多了好多會讓人停下來的東西。每一格，都是倉庫「長大」的證據。",
+          "stepId": "cheng-02-s04"
+        },
+        {
+          "type": "system",
+          "text": "拿出「港邊賓果卡」和筆。在大義倉庫一帶找到一格，做完格子上的小動作，就用筆圈起來。目標連成 3 條線；25 分鐘到了，不管連了幾條，都回來找小澄。只在戶外公共空間找，不進店家；作品只照格子上寫的方式互動。",
+          "stepId": "cheng-02-s05"
+        },
+        {
+          "type": "system",
+          "text": "有幾格要請小朋友找，有兩格要請長輩說「以前」。有 ★ 的那一格要拍照，其他格拍不拍都可以。噴水的作品會突然噴水，小心衣服。",
+          "stepId": "cheng-02-s06"
+        },
+        {
+          "type": "fieldAction",
+          "text": "開始找！先決定誰負責計時。",
+          "stepId": "cheng-02-s07"
+        },
+        {
+          "type": "question",
+          "questionId": "cheng-02-q01",
+          "questionType": "input",
+          "inputMode": "free",
+          "prompt": "你們連成的線裡，哪一格最讓你們意外？它以前可能是拿來做什麼的？寫下來給小澄。",
+          "hints": [
+            {
+              "speaker": "小澄",
+              "expression": "平常",
+              "text": "哪一格找最久？就從那一格想。"
+            },
+            {
+              "speaker": "小澄",
+              "expression": "困惑",
+              "text": "想想看，它以前可能放過什麼、載過什麼、誰在旁邊工作？"
+            },
+            {
+              "speaker": "小澄",
+              "expression": "平常",
+              "text": "猜的也 OK，沒有標準答案，我純粹好奇。"
+            }
+          ],
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 2
+          },
+          "stepId": "cheng-02-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "想起來",
+          "position": "中",
+          "text": "欸這個真的沒想到，八歲的我看到會尖叫。",
+          "stepId": "cheng-02-s09"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "我覺得城市很像一個一直在長大的人。小時候忙著工作，長大以後，終於有空陪人坐下來耍廢。",
+          "stepId": "cheng-02-s10"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "澄-章2",
+          "text": "賓果卡 ★ 那一格：把你們的任務袋，和一樣二十年前還沒有的東西拍在一起。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "uploadUrl": null,
+          "requiresUploadToContinue": false,
+          "stepId": "cheng-02-s11"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "右",
+          "text": "走，找個地方坐一下。我在畫新的一張，結果卡關卡超久，救我。",
+          "stepId": "cheng-02-s12"
+        },
+        {
+          "type": "navigation",
+          "text": "往港邊走，找一張看得到倉庫和海的長椅坐下。也可以到路人咖啡 5 號店（地圖編號 18，11:00 開，飲料自費）。",
+          "stepId": "cheng-02-s13"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "cheng-03",
+      "title": "第三章｜港邊的長椅",
+      "kind": "main",
+      "location": "大義倉庫・港邊",
+      "background": {
+        "path": "assets/cheng/backgrounds/cheng-03.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#DCE8EC"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "我最近在畫新的一張，題目一樣：「二十年後的港邊」，算是續集。",
+          "stepId": "cheng-03-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "困惑",
+          "position": "中",
+          "text": "我想把四間倉庫，變成四個大家都能用的地方。結果問了四個朋友，四個人四種意見，我直接當機。",
+          "stepId": "cheng-03-s02"
+        },
+        {
+          "type": "system",
+          "text": "拿出「小澄的草圖」和四張「朋友的便利貼」。草圖上有四間倉庫，從靠橋那邊數過去，是倉 1、倉 2、倉 3、倉 4。",
+          "stepId": "cheng-03-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "書屋、食堂、練團室、遊戲間，一間放一個。四張便利貼都要照顧到，不能有人不開心。",
+          "stepId": "cheng-03-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "想起來",
+          "position": "中",
+          "text": "啊對了，八歲的我也畫過這四個地方，還很認真排了順序。",
+          "stepId": "cheng-03-s05"
+        },
+        {
+          "type": "question",
+          "questionId": "cheng-03-q01",
+          "questionType": "dial",
+          "prompt": "照四張便利貼，把書屋、食堂、練團室、遊戲間各放進一間倉庫。再到「小澄的畫」裡，找出八歲的小澄替這四個地方排的順序。從倉 1 到倉 4，依序讀出四個數字，用密碼鎖轉出來。",
+          "hints": [
+            {
+              "speaker": "小澄",
+              "expression": "平常",
+              "text": "先放最確定的：練團室一定在最邊邊。"
+            },
+            {
+              "speaker": "小澄",
+              "expression": "困惑",
+              "text": "練團室在最邊邊，又要比書屋靠橋，所以練團室只能在倉 1。"
+            },
+            {
+              "speaker": "小澄",
+              "expression": "平常",
+              "text": "翻回八歲的那張畫。音符、書、球、碗旁邊，各有一個圓圈數字。"
+            }
+          ],
+          "digits": 4,
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "bdf3cbbff6ae9e2baec37a9069754d1b7256b9629a79303385570b45835c3bca"
+            ]
+          },
+          "stepId": "cheng-03-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "想起來",
+          "position": "中",
+          "text": "一、四、三、二！八歲的我跟現在的我，隔空合作耶。",
+          "stepId": "cheng-03-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "困惑",
+          "position": "中",
+          "text": "等等，四個數字……我是不是在哪裡看過四排的東西？",
+          "stepId": "cheng-03-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "想起來",
+          "position": "中",
+          "text": "賓果卡啦！我做的時候，偷偷在每一格角落藏了一個小字。彩蛋懂嗎，彩蛋。",
+          "stepId": "cheng-03-s09"
+        },
+        {
+          "type": "question",
+          "questionId": "cheng-03-q02",
+          "questionType": "input",
+          "inputMode": "hashed",
+          "prompt": "用剛剛的四個數字，在賓果卡上找出四個小字，連成一句話。這是小澄想寫在新畫上的話。",
+          "hints": [
+            {
+              "speaker": "小澄",
+              "expression": "平常",
+              "text": "四個數字，賓果卡剛好四排。"
+            },
+            {
+              "speaker": "小澄",
+              "expression": "困惑",
+              "text": "第一個數字給第一排，從左邊數到第幾格。第二個數字給第二排，以此類推。"
+            },
+            {
+              "speaker": "小澄",
+              "expression": "平常",
+              "text": "第一排數到第一格，是「輪」。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "ac645002d304aade73203ca28e6f7f6ed0ee3d3ec48dba21eb1e2185c680b530"
+            ]
+          },
+          "stepId": "cheng-03-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "感動",
+          "position": "中",
+          "text": "……對。我就是想說這個。",
+          "stepId": "cheng-03-s11"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "小時候，是大人把城市畫給我看。現在，輪到我畫給下一個小朋友。",
+          "stepId": "cheng-03-s12"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "右",
+          "text": "最後一件事，我想在看得到海的地方說。",
+          "stepId": "cheng-03-s13"
+        },
+        {
+          "type": "navigation",
+          "text": "走到港岸步道（地圖編號 19），找一個看得到海的地方停下來。",
+          "stepId": "cheng-03-s14"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "29632909655e4a8acd8fd284bf3c330e5cf01fdb96141c3121c89eb0bd7be197"
+          ]
+        },
+        "contextId": "cheng-03-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      }
+    },
+    {
+      "id": "cheng-04",
+      "title": "第四章｜港岸步道",
+      "kind": "main",
+      "location": "港岸步道",
+      "background": {
+        "path": "assets/cheng/backgrounds/cheng-04.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#DCE8EC"
+        }
+      },
+      "steps": [
+        {
+          "type": "fieldAction",
+          "text": "大家面向海，安靜看十秒鐘。",
+          "stepId": "cheng-04-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "想起來",
+          "position": "中",
+          "text": "我八歲那天，是揹著一個舊袋子去上美勞課的。畫完，就把畫折起來，塞進袋子裡。",
+          "stepId": "cheng-04-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "那個袋子……我到現在還在用，很誇張吧。",
+          "stepId": "cheng-04-s03"
+        },
+        {
+          "type": "system",
+          "text": "打開任務袋裡的「袋子的照片」信封。",
+          "stepId": "cheng-04-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "這是我爸年輕時的袋子。破了，我媽就幫我補。國小的時候，我拿它裝美勞用品。",
+          "stepId": "cheng-04-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "想起來",
+          "position": "中",
+          "text": "提把上那顆星星不是我畫的。我拿到的時候，它就在了。",
+          "stepId": "cheng-04-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "感動",
+          "position": "中",
+          "text": "我後來才發現，這個港邊跟這個袋子好像。有人用，有人補，然後交給下一個人。",
+          "stepId": "cheng-04-s07"
+        },
+        {
+          "type": "question",
+          "questionId": "cheng-04-q01",
+          "questionType": "input",
+          "inputMode": "free",
+          "prompt": "如果你們也要畫「二十年後的港邊」，會畫什麼？寫一樣東西給小澄。",
+          "hints": [
+            {
+              "speaker": "小澄",
+              "expression": "平常",
+              "text": "想想看，你們希望二十年後，這裡多了什麼？"
+            },
+            {
+              "speaker": "小澄",
+              "expression": "困惑",
+              "text": "或者，有什麼東西，你們希望二十年後還在？"
+            },
+            {
+              "speaker": "小澄",
+              "expression": "平常",
+              "text": "一樣就好，小朋友說的也算。"
+            }
+          ],
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 2
+          },
+          "stepId": "cheng-04-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "感動",
+          "position": "中",
+          "text": "我會把它畫進去。真的。",
+          "stepId": "cheng-04-s09"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "澄-章4",
+          "text": "拿出你的小澄透卡，把小澄「放進」一樣你希望二十年後還在的東西旁邊，拍下來。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "uploadUrl": null,
+          "requiresUploadToContinue": false,
+          "stepId": "cheng-04-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "最後拜託一件事：回去的時候，幫我帶一樣你覺得二十年後，還會有人想吃的東西。",
+          "stepId": "cheng-04-s11"
+        },
+        {
+          "type": "navigation",
+          "text": "拍完照再出發。午餐在大義倉庫一帶自由用餐，順便替小澄買一份「二十年後還會有人想吃的東西」。13:50 前回到出發點。",
+          "stepId": "cheng-04-s12"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "cheng-end",
+      "title": "正常過關",
+      "kind": "normalEnding",
+      "location": "",
+      "background": {
+        "path": "assets/cheng/backgrounds/cheng-end.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#DCE8EC"
+        }
+      },
+      "steps": [
+        {
+          "type": "ending",
+          "status": "normal",
+          "title": "謝謝你們，陪小澄看完那張畫",
+          "paragraphs": [
+            "小澄今年二十二歲，最喜歡問「如果……會怎樣？」，常常把兩件不相干的事接在一起。",
+            "八歲那年，他在美勞課畫了「二十年後的港邊」：會轉的橋、有人的倉庫、可以跑來跑去的地方。大人笑他想太多。",
+            "十四年後，橋真的會轉，倉庫裡真的有人。也有一些，還沒長出來。",
+            "他說：「城市不是畫好的，是一直在畫的。」",
+            "謝謝你們今天陪他，替新的那張畫下了第一筆。"
+          ],
+          "nextButton": {
+            "label": "還有一件事……",
+            "targetChapterId": "cheng-bonus"
+          },
+          "stepId": "cheng-end-s01"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "cheng-bonus",
+      "title": "彩蛋關",
+      "kind": "bonus",
+      "location": "",
+      "background": {
+        "path": "assets/cheng/backgrounds/cheng-bonus.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#DCE8EC"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "欸欸，突襲小考！袋子的照片，你們有仔細看嗎？",
+          "stepId": "cheng-bonus-s01"
+        },
+        {
+          "type": "question",
+          "questionId": "cheng-bonus-q01",
+          "questionType": "input",
+          "inputMode": "hashed",
+          "prompt": "袋子的提把上，畫著什麼記號？",
+          "hints": [
+            {
+              "speaker": "小澄",
+              "expression": "平常",
+              "text": "我說過，那不是我畫的。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "495bb9682909d5bad89c4d8546a939f913c5b92d5707efe41ff8c627592e327d",
+              "fbc218b580c5a448391ddd08d81877ae8cb3844b572bf7bbd2451594a8e443a1",
+              "6a554deb4087b7f4a2aef4a061361736395951a502c4e33eae7599d1e5710ea2",
+              "0e47530e0d44aecb85c33cfd2144ceff813e0fce78519daa12465a9a7a1183e0",
+              "091f5c19ae176447b0d6176e432ca39bfb4b28b4ac558ffc57af8e8d0db4cf54",
+              "439ebd4260427fc6f76e904f535f887ca4d985a781ef7597e1dd14f97d6a14c4",
+              "c8ab17fba077d833e553e7bb13163b6dbd441e72134980ab81210b789e5b9e93"
+            ]
+          },
+          "stepId": "cheng-bonus-s02"
+        },
+        {
+          "type": "question",
+          "questionId": "cheng-bonus-q02",
+          "questionType": "input",
+          "inputMode": "hashed",
+          "prompt": "袋子破掉的地方，是誰幫小澄補的？",
+          "hints": [
+            {
+              "speaker": "小澄",
+              "expression": "平常",
+              "text": "我在港邊說過的。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "263a8e4782d9e95b558e4a6d560a53acfa85303fdfdb07cce4080520dc291c5a",
+              "393a8ccd198155e9c733739b61c576b799c0e36feeee4b1dfee1e090ba1cae1f",
+              "89a0728dfdff430f08dc7fdb0a8f0a4fb611cef42746a1dbaf42a22bd3a888c4",
+              "f8ab0e274a56e51d7db5e6dd0c566d57e37e46800a438adeaf6c5dfd21710099",
+              "bc886d9ba4cd249ab190d28af7c147be3f7a4ed7dc7ac94fdf097a21380740ee",
+              "9e9fcfeded818a09322b5ad599e77d94f1df15b7bcdfaf4ce4c3a6d97907545c",
+              "c8420bda7c43cdd206b52d8174480c94956bd1a0a46c4d45b3c742d016ce4362",
+              "6617419871e06e894d46911b347a30101a24eb19edba798a07a02f9f2621db91"
+            ]
+          },
+          "stepId": "cheng-bonus-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "感動",
+          "position": "中",
+          "text": "也太強，全對！",
+          "stepId": "cheng-bonus-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "這張照片，幫我帶回出發點。說不定，那裡有人認得這個袋子。",
+          "stepId": "cheng-bonus-s05"
+        },
+        {
+          "type": "ending",
+          "status": "perfect",
+          "requirements": {
+            "allBonusQuestionsCorrect": true,
+            "hintCountAffectsResult": false
+          },
+          "stepId": "cheng-bonus-s06"
+        },
+        {
+          "type": "sealedEvidence",
+          "evidenceId": "cheng-evidence",
+          "stepId": "cheng-bonus-s07"
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": false
+      }
+    }
+  ]
+}
