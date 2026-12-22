@@ -260,3 +260,122 @@ html:has(.sealed-panel),html:has(.ending){scrollbar-gutter:stable;overflow-ancho
  display:block;white-space:pre-line;text-wrap:pretty;text-wrap:balance;
 }
 .sealed-evidence .evidence-tail{display:inline-block;white-space:nowrap}
+
+/* v0.3.3 — viewport-scoped controls. Evidence-card dimensions stay untouched. */
+button:active:not(:disabled),button.pressed-next{transform:translateY(2px);filter:brightness(.88);box-shadow:inset 0 2px 6px #172f2759}
+button.pressed-next:disabled{opacity:1;cursor:wait}
+.undo-resume{margin:4px 10px 6px;min-height:44px;color:#234b3e;border:2px solid #8eac91;background:#e6eee0;padding:7px 12px}
+.help-label{display:block;font-size:15px;font-weight:700;color:var(--green2);margin:12px 0}
+.help-select{display:block;width:100%;padding:12px 10px;border:1.5px solid #c2b293;border-radius:10px;background:#fffefa;margin-top:5px;min-height:48px}
+.help-label input{margin-top:5px}
+#modalContent>.help-label+button,#modalContent>button+button{margin-top:8px}
+.secret-lock-notice{color:var(--green2);font-weight:700;text-align:center;background:#e9ebdb;border-radius:10px;padding:14px}
+.hint-entry{scroll-margin:12px 0 88px}
+.hint-entry+.hint-entry{border-top:1px solid #dcc69e;padding-top:10px;margin-top:10px}
+.skip-notice{font-size:15px!important;font-weight:700;color:#705133;background:#f4e7d4;padding:9px;border-radius:8px;margin:0!important}
+.resume-modal[open]{display:flex;flex-direction:column;width:min(94vw,500px);overflow:hidden;max-height:min(90dvh,var(--modal-visible-height,90dvh));padding:14px 12px 10px;margin:auto;position:fixed;inset:var(--modal-visible-top,0px) 0 auto;height:auto;max-height:min(calc(var(--modal-visible-height,100dvh) - 12px),90dvh);top:calc(var(--modal-visible-top,0px) + 6px);bottom:auto}
+.resume-modal #modalContent{display:flex;flex-direction:column;min-height:0;max-height:inherit;overflow:hidden;padding:0}
+.resume-modal #modalContent h2{font-size:20px;line-height:1.3;padding-right:42px}
+.resume-modal #closeModal{position:absolute;top:6px;right:6px;width:42px;height:42px;min-height:42px;font-size:0;padding:0;border:1px solid #c9bca4;margin:0;z-index:3}
+.resume-modal #closeModal::before{content:'×';font-size:27px;line-height:1;font-weight:600}
+.resume-scroll{overflow-y:auto;min-height:0;overscroll-behavior:contain;padding:0 2px 5px}
+.resume-scroll input{margin:5px 0;scroll-margin:5px;font-size:16px;min-height:48px;padding:10px}
+.resume-scroll p{font-size:14px;line-height:1.5;margin:5px 0}
+.resume-scroll .resume-code{font-size:29px;line-height:1.3;margin:4px 0}
+.resume-actions{flex:0 0 auto;background:var(--paper);border-top:1px solid #d5c4a8;padding:7px 0 0;margin-top:4px;display:grid;gap:6px}
+.resume-actions button{min-height:48px;padding:9px 5px}
+.confirm-actions{grid-template-columns:1fr 1fr}
+.progress-comparison{background:#fffdf7;border:1px solid #d5c4a8;border-radius:10px;padding:9px;margin:5px 0}
+.progress-comparison p{font-weight:700;overflow-wrap:anywhere;margin:5px 0}
+.progress-current{color:var(--green2)}.progress-old{color:#873c31}
+@media(max-width:600px),(orientation:landscape) and (max-height:600px){
+ #game:has(.dial-question){height:100dvh;min-height:0;overflow:hidden}
+ #game:has(.dial-question) main{min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:calc(92px + env(safe-area-inset-bottom));scroll-padding-bottom:88px}
+ #game:has(.dial-question) footer{display:none}
+ .dial-question .question-actions{position:fixed;z-index:8;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,540px);display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fffaf0;border-top:1px solid #d5c4a8;box-shadow:0 -5px 15px #5c44231a}
+ .dial-question .question-actions button{min-height:48px;padding:9px 4px;font-size:15px}
+ .dial-question .dial-frame{width:min(100%,280px);height:auto;min-height:188px;aspect-ratio:auto;padding:7px 0;background-size:100% 100%}
+ .dial-question .dial-frame .dial{width:90%;max-width:260px;padding:5px;gap:4px}
+ .dial-question .dial-frame.dial-wide .dial{width:98%;max-width:290px}
+ .dial-question .dial-frame .wheel button{min-height:48px;height:48px;flex:none}
+ .dial-question .dial-frame .wheel input{min-height:48px;height:48px;font-size:28px}
+ .dial-question .dial-frame .wheel{min-width:0;padding:2px}
+ .dial-question h1{font-size:17px;line-height:1.45;margin-bottom:10px}
+ #game:has(.story){height:100dvh;min-height:0;overflow:hidden}
+ #game:has(.story) main{flex:1 1 0;min-height:0;overflow:hidden;gap:0;padding-bottom:6px}
+ #game:has(.story) .stage{flex:0 1 clamp(86px,27svh,280px);height:clamp(86px,27svh,280px);min-height:65px}
+ #game:has(.story) .story{flex:1 1 auto;min-height:0;padding:20px 18px 10px;overflow:visible}
+ #game:has(.story) .dialogue-text{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin:8px 0 6px;font-size:clamp(16px,4.8vw,20px);line-height:1.55}
+ #game:has(.story) .next-row{flex:0 0 auto}
+ #game:has(.story) .next-row button{min-height:48px;padding:10px 12px;min-width:110px}
+ #game:has(.story) .dialogue-illustration{flex:0 1 auto;min-height:48px;max-height:100px;overflow:hidden;margin:0 0 20px}
+ #game:has(.story) .dialogue-illustration img,#game:has(.story) .dialogue-illustration canvas{max-height:76px}
+ #game:has(.story) footer{flex:0 0 auto;padding:4px 6px;font-size:10px}
+ #game:has(.story) .progress,#game:has(.dial-question) .progress{padding:5px 10px}
+ #game:has(.story) #progressTitle,#game:has(.dial-question) #progressTitle{margin-bottom:4px;font-size:14px}
+}
+@media(max-width:390px){
+ header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px;padding:5px 6px}
+ .brand{gap:4px;min-width:0}.brand strong{font-size:14px;line-height:1.2}
+ .brand small{font-size:11px}
+ header #helpButton,header #secretButton{font-size:11px;min-height:44px;padding:5px 6px;white-space:normal;max-width:83px}
+ .game-tools{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .game-tools button{padding:4px 3px;font-size:13px;min-height:44px;white-space:nowrap}
+ #bagButton::before{display:none}
+ #game:has(.story) .stage{border-radius:12px 12px 0 0}
+ .resume-modal .resume-scroll p{font-size:13px}
+}
+@media(max-width:340px){.brand .seal{display:none}.brand strong{font-size:14px}.game-tools button{font-size:12px}.compact{font-size:11px}}
+@media(orientation:landscape) and (max-height:600px){
+ #game{max-width:960px}
+ header{flex-wrap:nowrap;gap:6px;padding:4px 8px}
+ header .brand{flex:1 1 155px}
+ header .game-tools{flex:0 1 auto;display:flex;flex-wrap:nowrap;gap:4px}
+ header .game-tools button,header .compact{min-height:44px;padding:4px 7px;font-size:12px}
+ header .brand strong{font-size:15px}
+ .brand small{font-size:11px}
+ #game:has(.story) main{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);grid-template-rows:minmax(0,1fr);gap:8px;padding:3px 8px 4px}
+ #game:has(.story) .stage{grid-column:1;grid-row:1;height:100%;min-height:0;border-radius:12px;max-height:none}
+ #game:has(.story) .story{grid-column:2;grid-row:1;border-radius:12px;padding:12px 16px 8px;min-height:0;min-width:0}
+ #game:has(.story) .nameplate{position:static;align-self:start;padding:4px 12px;font-size:14px}
+ #game:has(.story) .dialogue-text{font-size:17px;line-height:1.5;margin:5px 0}
+ #game:has(.story) main:has(.dialogue-illustration){grid-template-rows:minmax(0,38%) minmax(0,62%)}
+ #game:has(.story) main:has(.dialogue-illustration) .stage{grid-row:1/3}
+ #game:has(.story) .dialogue-illustration{grid-column:2;grid-row:1;max-height:none;margin:0;padding:3px}
+ #game:has(.story) main:has(.dialogue-illustration) .story{grid-row:2}
+ #game:has(.dial-question) .question-actions{width:min(100%,960px)}
+ .dial-question .dial-frame{min-height:184px;width:270px}
+ #game:has(.story) .undo-resume,#game:has(.dial-question) .undo-resume{min-height:32px;font-size:13px;margin:2px 8px;padding:3px}
+ #game:has(.story) .sync-status,#game:has(.dial-question) .sync-status{min-height:30px;font-size:11px;padding:2px}
+}
+
+/* v0.3.3 R3 — fixed-width nine-slice frame keeps margins independent of panel height.
+   The background artwork is never scaled vertically into the text or controls. */
+.story {
+ background-image:none;
+ border-image-source:var(--art-dialogue-box,none);
+ border-image-slice:45 60 45 60 fill;
+ border-image-width:24px;
+ border-image-repeat:stretch;
+ padding:28px 28px 26px;
+}
+#game:has(.story) .story {padding:28px 28px 26px}
+.story .next-row {min-width:0}
+.story .tap-help {white-space:nowrap;line-height:1.35}
+header #secretButton {white-space:nowrap;max-width:none}
+#secretButton .secret-label-long,#secretButton .secret-label-short {
+ min-width:0;padding:0;border-radius:0;background:none;white-space:nowrap;
+}
+#secretButton .secret-label-short {display:none}
+@media(max-width:359.98px) {
+ #secretButton .secret-label-long {display:none}
+ #secretButton .secret-label-short {display:inline-block}
+}
+@media(max-width:600px),(orientation:landscape) and (max-height:600px) {
+ /* Fixed flex basis: typing additional characters must not resize the scene. */
+ #game:has(.story) .story {flex:1 1 0}
+ #game:has(.story) .dialogue-text {flex:1 1 0;min-height:0}
+}
+@media(orientation:landscape) and (max-height:600px) {
+ #game:has(.story) .story {padding:24px 28px 26px}
+}

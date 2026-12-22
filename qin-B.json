@@ -129,6 +129,7 @@
   "chapters": [
     {
       "id": "qin-00",
+      "mapNo": 20,
       "title": "序章",
       "kind": "prologue",
       "location": "出發點",
@@ -199,6 +200,7 @@
     },
     {
       "id": "qin-01",
+      "mapNo": 25,
       "title": "第一章｜市場入口：放學前",
       "kind": "main",
       "location": "第一市場・瀨南街入口",
@@ -354,6 +356,7 @@
     },
     {
       "id": "qin-02",
+      "mapNo": 23,
       "title": "第二章｜堀江：那年的第一份薪水",
       "kind": "main",
       "location": "堀江商場",
@@ -633,6 +636,8 @@
     },
     {
       "id": "qin-03",
+      "mapNo": 25,
+      "mapMeetingNo": 26,
       "title": "第三章｜大溝頂裡：琴姨心裡的店",
       "kind": "main",
       "location": "大溝頂一帶（集合：蕗蕗青旅一樓）",
@@ -882,6 +887,7 @@
     },
     {
       "id": "qin-04",
+      "mapNo": 26,
       "title": "第四章｜三碗湯圓、兩層紙包",
       "kind": "main",
       "location": "蕗蕗青旅一樓咖啡館（新樂街 201 巷 6 號）",
@@ -1507,6 +1513,7 @@
         "normalLabel": "可以入座，繼續",
         "alternateLabel": "客滿或沒開，改到市場內公共座位區",
         "location": "市場內公共座位區",
+        "mapNo": 25,
         "background": {
           "path": "assets/qin/backgrounds/market-seating.webp",
           "placeholder": {
@@ -1541,6 +1548,7 @@
     },
     {
       "id": "qin-end",
+      "mapNo": null,
       "title": "正常過關",
       "kind": "normalEnding",
       "location": "",
@@ -1579,6 +1587,7 @@
     },
     {
       "id": "qin-bonus",
+      "mapNo": null,
       "title": "彩蛋關",
       "kind": "bonus",
       "location": "",

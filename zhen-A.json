@@ -210,6 +210,7 @@
   "chapters": [
     {
       "id": "zhen-00",
+      "mapNo": 20,
       "title": "序章",
       "kind": "prologue",
       "location": "出發點",
@@ -295,6 +296,7 @@
     },
     {
       "id": "zhen-01",
+      "mapNo": 22,
       "title": "第一章｜SKB 文明鋼筆",
       "kind": "main",
       "location": "SKB 文明鋼筆",
@@ -468,6 +470,7 @@
     },
     {
       "id": "zhen-02",
+      "mapNo": 28,
       "title": "第二章｜王冠布行",
       "kind": "main",
       "location": "王冠布行",
@@ -600,6 +603,7 @@
     },
     {
       "id": "zhen-03",
+      "mapNo": 34,
       "title": "第三章｜高鈺鈕扣",
       "kind": "main",
       "location": "高鈺鈕扣",
@@ -909,6 +913,7 @@
     },
     {
       "id": "zhen-04",
+      "mapNo": 31,
       "title": "第四章｜雅琪旗袍",
       "kind": "main",
       "location": "雅琪旗袍",
@@ -1154,6 +1159,7 @@
     },
     {
       "id": "zhen-05",
+      "mapNo": 30,
       "title": "第五章｜金樹帽行",
       "kind": "main",
       "location": "金樹帽行，瀨南街與新樂街路口",
@@ -1375,6 +1381,7 @@
     },
     {
       "id": "zhen-06",
+      "mapNo": 29,
       "title": "第六章｜天揚洋傘",
       "kind": "main",
       "location": "天揚洋傘，瀨南街 158 號",
@@ -1770,6 +1777,7 @@
     },
     {
       "id": "zhen-end",
+      "mapNo": null,
       "title": "正常過關",
       "kind": "normalEnding",
       "location": "",
@@ -1807,6 +1815,7 @@
     },
     {
       "id": "zhen-bonus",
+      "mapNo": null,
       "title": "彩蛋關",
       "kind": "bonus",
       "location": "",

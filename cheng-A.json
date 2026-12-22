@@ -131,6 +131,7 @@
   "chapters": [
     {
       "id": "cheng-00",
+      "mapNo": 20,
       "title": "序章",
       "kind": "prologue",
       "location": "出發點",
@@ -200,6 +201,7 @@
     },
     {
       "id": "cheng-01",
+      "mapNo": 15,
       "title": "第一章｜大港橋",
       "kind": "main",
       "location": "大港橋",
@@ -361,6 +363,7 @@
     },
     {
       "id": "cheng-02",
+      "mapNo": 17,
       "title": "第二章｜大義倉庫",
       "kind": "main",
       "location": "大義倉庫",
@@ -522,6 +525,7 @@
     },
     {
       "id": "cheng-03",
+      "mapNo": 17,
       "title": "第三章｜港邊的長椅",
       "kind": "main",
       "location": "大義倉庫・港邊",
@@ -718,6 +722,7 @@
     },
     {
       "id": "cheng-04",
+      "mapNo": 19,
       "title": "第四章｜港岸步道",
       "kind": "main",
       "location": "港岸步道",
@@ -861,6 +866,7 @@
     },
     {
       "id": "cheng-end",
+      "mapNo": null,
       "title": "正常過關",
       "kind": "normalEnding",
       "location": "",
@@ -898,6 +904,7 @@
     },
     {
       "id": "cheng-bonus",
+      "mapNo": null,
       "title": "彩蛋關",
       "kind": "bonus",
       "location": "",

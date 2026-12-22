@@ -131,6 +131,7 @@
   "chapters": [
     {
       "id": "long-00",
+      "mapNo": 20,
       "title": "序章",
       "kind": "prologue",
       "location": "出發點",
@@ -221,6 +222,7 @@
     },
     {
       "id": "long-01",
+      "mapNo": 14,
       "title": "第一章｜大港倉",
       "kind": "main",
       "location": "大港倉",
@@ -392,6 +394,7 @@
     },
     {
       "id": "long-02",
+      "mapNo": 12,
       "title": "第二章｜高港水花園・防空洞外",
       "kind": "main",
       "location": "高港水花園",
@@ -574,6 +577,7 @@
     },
     {
       "id": "long-03",
+      "mapNo": 11,
       "title": "第三章｜棧貳庫（大魔王）",
       "kind": "main",
       "location": "棧貳庫",
@@ -898,6 +902,7 @@
     },
     {
       "id": "long-04",
+      "mapNo": 24,
       "title": "第四章｜銀座聚場",
       "kind": "main",
       "location": "銀座聚場",
@@ -1146,6 +1151,7 @@
     },
     {
       "id": "long-end",
+      "mapNo": null,
       "title": "正常過關",
       "kind": "normalEnding",
       "location": "",
@@ -1183,6 +1189,7 @@
     },
     {
       "id": "long-bonus",
+      "mapNo": null,
       "title": "彩蛋關",
       "kind": "bonus",
       "location": "",

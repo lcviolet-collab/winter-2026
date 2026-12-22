@@ -133,6 +133,7 @@
   "chapters": [
     {
       "id": "shun-00",
+      "mapNo": 20,
       "title": "序章",
       "kind": "prologue",
       "location": "出發點",
@@ -194,6 +195,7 @@
     },
     {
       "id": "shun-01",
+      "mapNo": 4,
       "title": "第一章｜舊打狗驛故事館",
       "kind": "main",
       "location": "舊打狗驛故事館",
@@ -365,6 +367,7 @@
     },
     {
       "id": "shun-02",
+      "mapNo": 5,
       "title": "第二章｜4 號柱旁的敞車",
       "kind": "main",
       "location": "哈瑪星鐵道文化園區・月台",
@@ -574,6 +577,7 @@
     },
     {
       "id": "shun-03",
+      "mapNo": 5,
       "title": "第三章｜月台雨棚下",
       "kind": "main",
       "location": "哈瑪星鐵道文化園區・月台雨棚",
@@ -743,6 +747,7 @@
     },
     {
       "id": "shun-04",
+      "mapNo": 6,
       "title": "第四章｜北號誌樓",
       "kind": "main",
       "location": "北號誌樓",
@@ -976,6 +981,7 @@
     },
     {
       "id": "shun-05",
+      "mapNo": 7,
       "title": "第五章｜園區北端",
       "kind": "main",
       "location": "哈瑪星鐵道文化園區・北端",
@@ -1202,6 +1208,7 @@
     },
     {
       "id": "shun-end",
+      "mapNo": null,
       "title": "正常過關",
       "kind": "normalEnding",
       "location": "",
@@ -1241,6 +1248,7 @@
     },
     {
       "id": "shun-bonus",
+      "mapNo": null,
       "title": "彩蛋關",
       "kind": "bonus",
       "location": "",

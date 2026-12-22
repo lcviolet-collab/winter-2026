@@ -1,16 +1,22 @@
-import {normalize,validate,buildChapters,createChapterHistory,createTapGuard,turnDigit,hatLayers,getSlotLabels,wrongFeedback,alternateStep} from './engine.js?v=0.3.2';
-import {illustratedSlots,timedChecklist,memoryReveal,bowlTable,bowlReview,deriveBowlSolution} from './extra.js?v=0.3.2';
-import {draw,visual,buttonLabel} from './art.js?v=0.3.2';
-import {encodeResume,decodeResume,chapterNumber,skipEligible,createRevealPoller} from './session.js?v=0.3.2';
-console.info('冬藏 2026｜v0.3.2');
+import {normalize,validate,buildChapters,createChapterHistory,createTapGuard,turnDigit,hatLayers,getSlotLabels,wrongFeedback,alternateStep} from './engine.js?v=0.3.3';
+import {illustratedSlots,timedChecklist,memoryReveal,bowlTable,bowlReview,deriveBowlSolution} from './extra.js?v=0.3.3';
+import {draw,visual,buttonLabel} from './art.js?v=0.3.3';
+import {encodeResume,decodeResume,chapterNumber,skipEligible,createRevealPoller,secretLocked} from './session.js?v=0.3.3';
+console.info('冬藏 2026｜v0.3.3 R3');
 const $=id=>document.getElementById(id), main=$('main'), modal=$('modal'), mc=$('modalContent');
 let script,chapters,ci=0,si=0,items=new Set(),responses={},hintLog={},correct=new Set(),state={},timer=null,typing=false,previewJump=false,completedAt=null,lastPose='中';
 let config={},reporter=null,team='',group=0,captainKey='',runMode='member',selection={},checklists={},countdownTimer=null,reportedEnd=new Set(),skips=0,hintOffset=0,revealPoller=null,truth=null; 
 const history=createChapterHistory(), tapGuard=createTapGuard();
-let checkpointKey='',storageWarn=false;
-function saveCheckpoint(){if(!checkpointKey||!chapters||previewJump)return;try{const {pending,...safeState}=state;localStorage.setItem(checkpointKey,JSON.stringify({ci,si,items:[...items],responses,hintLog,correct:[...correct],state:safeState,selection,checklists,completedAt:completedAt?.toISOString(),lastPose,skips,hintOffset,reportedEnd:[...reportedEnd],history:history.snapshot()}))}catch(_){storageWarn=true}}
-function restoreCheckpoint(){if(!checkpointKey)return false;try{const d=JSON.parse(localStorage.getItem(checkpointKey));if(!d||!Number.isInteger(d.ci)||!Number.isInteger(d.si)||!chapters[d.ci]?.steps[d.si])return false;
-ci=d.ci;si=d.si;items=new Set(d.items||[]);responses=d.responses||{};hintLog=d.hintLog||{};correct=new Set(d.correct||[]);state=d.state||{};selection=d.selection||{};checklists=d.checklists||{};completedAt=d.completedAt?new Date(d.completedAt):null;lastPose=d.lastPose||'中';skips=d.skips||0;hintOffset=d.hintOffset||0;reportedEnd=new Set(d.reportedEnd||[]);history.restore(d.history);return true}catch(_){return false}}
+let checkpointKey='',storageWarn=false,undoProgress=null,secretTimer=null,secretDialog=false;
+function makeCheckpoint(){const {pending,...safeState}=state;return JSON.parse(JSON.stringify({ci,si,items:[...items],responses,hintLog,correct:[...correct],state:safeState,selection,checklists,completedAt:completedAt?.toISOString(),lastPose,skips,hintOffset,reportedEnd:[...reportedEnd],history:history.snapshot()}))}
+function saveCheckpoint(){if(!checkpointKey||!chapters||previewJump)return;try{localStorage.setItem(checkpointKey,JSON.stringify(makeCheckpoint()))}catch(_){storageWarn=true}}
+function applyCheckpoint(d){if(!d||!Number.isInteger(d.ci)||!Number.isInteger(d.si)||!chapters[d.ci]?.steps[d.si])return false;
+ ci=d.ci;si=d.si;items=new Set(d.items||[]);responses=d.responses||{};hintLog=d.hintLog||{};correct=new Set(d.correct||[]);state=d.state||{};selection=d.selection||{};checklists=d.checklists||{};completedAt=d.completedAt?new Date(d.completedAt):null;lastPose=d.lastPose||'中';skips=d.skips||0;hintOffset=d.hintOffset||0;reportedEnd=new Set(d.reportedEnd||[]);history.restore(d.history);return true}
+function restoreCheckpoint(){if(!checkpointKey)return false;try{return applyCheckpoint(JSON.parse(localStorage.getItem(checkpointKey)))}catch(_){return false}}
+function syncUndo(){const u=$('undoResume');if(u)u.hidden=!undoProgress}
+function saveUndo(){undoProgress=makeCheckpoint();try{localStorage.setItem(checkpointKey+':undo',JSON.stringify(undoProgress))}catch(_){storageWarn=true}syncUndo()}
+function loadUndo(){try{const d=JSON.parse(localStorage.getItem(checkpointKey+':undo'));if(d&&chapters[d.ci]?.steps[d.si])undoProgress=d}catch(_){}syncUndo()}
+function restoreUndo(){if(!undoProgress)return;const d=undoProgress;clearTyping();tapGuard.reset();if(!applyCheckpoint(d))return;undoProgress=null;try{localStorage.removeItem(checkpointKey+':undo')}catch(_){}syncUndo();if(modal.open)modal.close();render();saveCheckpoint()}
 function syncStatus(info){const status=$('syncStatus');if(!status)return;status.hidden=runMode!=='captain';if(status.hidden)return;status.textContent=!config.endpoint?'回報網址待設定・進度留存本機':info.pending?'待補送 '+info.pending+' 筆'+(info.online?'（點此重送）':'・目前離線'):info.confirmed?'隊長機・已同步 '+new Date(info.confirmed).toLocaleTimeString('zh-TW',{hour12:false,timeZone:'Asia/Taipei'}):'隊長機・等待伺服器確認';if(storageWarn)status.textContent+='｜本機儲存受限';}
 
 const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x};
@@ -44,12 +50,12 @@ function clearTyping(){if(timer)clearInterval(timer);timer=null;typing=false}
 function advance(){clearTyping();if(si+1<chapter().steps.length)si++;else if(ci+1<chapters.length){const done=chapter();for(let id of done.cardsOnComplete||[])items.add(id);ci++;si=0;history.reset();}else return;state={};render();}
 
 function scrollTop(){window.scrollTo(0,0);}
-function updateHeader(){const c=chapter();$('progressTitle').textContent=c.title;$('progressBar').setAttribute('aria-valuemin','0');$('progressBar').setAttribute('aria-valuemax',String(chapters.length));$('progressBar').setAttribute('aria-valuenow',String(ci+1));$('progressBar').firstElementChild.style.width=((ci+1)/chapters.length*100)+'%';$('bagCount').textContent=items.size;$('version').textContent='引擎 v0.3.2｜劇本 v'+script.contentVersion;updateHistoryControls();}
+function updateHeader(){const c=chapter();$('progressTitle').textContent=c.title;$('progressBar').setAttribute('aria-valuemin','0');$('progressBar').setAttribute('aria-valuemax',String(chapters.length));$('progressBar').setAttribute('aria-valuenow',String(ci+1));$('progressBar').firstElementChild.style.width=((ci+1)/chapters.length*100)+'%';$('bagCount').textContent=items.size;$('version').textContent='引擎 v0.3.3 R3｜劇本 v'+script.contentVersion;updateHistoryControls();}
 function panel(title,eyebrow){const p=el('section','panel');if(eyebrow)p.append(el('div','eyebrow',eyebrow));if(title)p.append(el('h1','',title));main.append(p);return p;}
-function next(p,label='下一步'){p.append(b(label,()=>{if(!modal.open&&tapGuard.allow())advance()},'block'))}
+function next(p,label='下一步'){const shownAt=performance.now();const n=b(label,()=>{if(modal.open||n.disabled||!tapGuard.allow())return;n.disabled=true;n.classList.add('pressed-next');n.setAttribute('aria-busy','true');if(matchMedia('(prefers-reduced-motion: reduce)').matches)advance();else setTimeout(()=>{if(n.isConnected&&!modal.open)advance();else if(n.isConnected){n.disabled=false;n.classList.remove('pressed-next');n.setAttribute('aria-busy','false')}},Math.max(180,p.querySelectorAll('.reveal-glyph').length?500+(p.querySelectorAll('.reveal-glyph').length-1)*85-(performance.now()-shownAt):0))},'block');p.append(n)}
 function stage(s,{portrait=true}={}){const st=el('div','stage');const activeBackground=(selection[chapter().id]==='alternate'?chapter().alternateFlow?.background:undefined)||chapter().background;const placeholder=activeBackground?.placeholder;const color=placeholder?.kind==='plainColor'&&typeof placeholder.color==='string'&&/^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(placeholder.color)?placeholder.color:null;if(color){st.classList.add('stage-plain-placeholder');st.style.setProperty('--stage-placeholder-color',color)}const bgPath=activeBackground?.path||(!color?chapter().background?.path||'assets/zhen/backgrounds/preview-street.webp':null);if(bgPath){const bg=new Image();bg.className='stage-bg';bg.alt='';bg.onerror=()=>bg.remove();st.append(bg);bg.src=bgPath;}let loc=selection[chapter().id]==='alternate'?(chapter().alternateFlow.location||chapter().location):chapter().location;if(loc)st.append(el('div','stage-location',loc));if(!portrait){st.classList.add('ending-stage');main.append(st);return st}let pos=s.position||lastPose;lastPose=pos;const wrap=el('div','portrait-wrap '+({左:'left',右:'right'}[pos]||''));const im=new Image();im.className='portrait';im.alt=script.npc.name;const expr=s.expression||'平常',fallback={'感動':['想起來','平常'],'困惑':['平常'],'想起來':['平常'],'平常':[]};const exprs=[...new Set([expr,...(fallback[expr]||['平常']),'平常'])];const available=exprs.map(x=>script.npc.portraits[x]?.path).filter(Boolean);let pi=0;im.onerror=()=>{pi++;if(pi<available.length)im.src=available[pi];else im.remove()};if(available.length)im.src=available[0];wrap.append(im);st.append(wrap);main.append(st);return st}
 function dialogue(s){const st=stage(s);let p=el('section','story');if(s.illustration){st.classList.add('stage-with-illustration');const art=illustration(s.illustration);art.classList.add('dialogue-illustration');main.append(art);p.classList.add('illustrated-story')}p.append(el('div','nameplate',s.speaker));const t=el('div','dialogue-text');p.append(t);const row=el('div','next-row');const help=el('span','tap-help','點畫面可快轉');const n=b('下一句',handle);row.append(help,n);p.append(row);main.append(p);let chars=Array.from(s.text),idx=0;function complete(){clearTyping();t.textContent=s.text;help.textContent='點畫面繼續';n.textContent='下一句'}
-function handle(){if(modal.open||!tapGuard.allow())return;if(typing)complete();else advance()};p.addEventListener('click',e=>{if(!e.target.closest('button'))handle()});st.onclick=handle;if(matchMedia('(prefers-reduced-motion: reduce)').matches){complete()}else{typing=true;n.textContent='顯示整句';timer=setInterval(()=>{idx=Math.min(chars.length,idx+1);t.textContent=chars.slice(0,idx).join('');if(idx>=chars.length)complete();},24)}}
+function handle(){if(modal.open||!tapGuard.allow())return;if(typing)complete();else advance()};p.addEventListener('click',e=>{if(!e.target.closest('button'))handle()});st.onclick=handle;if(matchMedia('(prefers-reduced-motion: reduce)').matches){complete()}else{typing=true;n.textContent='下一句';help.textContent='點擊顯示整句';timer=setInterval(()=>{idx=Math.min(chars.length,idx+1);t.textContent=chars.slice(0,idx).join('');if(idx>=chars.length)complete();},24)}}
 function cardNode(card,allowFlip=true){
  const n=el('article','item-card'),face=el('div','card-face');n.append(face);
  const val=card.responseKey&&responses[card.responseKey];let flipped=false;
@@ -99,7 +105,9 @@ function showReview(){
  $('closeModal').textContent='回到目前進度';if(!modal.open)modal.showModal();modal.scrollTop=0;
 }
 $('previousButton').onclick=showPrevious;$('reviewButton').onclick=showReview;
-modal.addEventListener('close',()=>{$('closeModal').textContent='關閉'});
+function syncResumeViewport(){if(!modal.open||!modal.classList.contains('resume-modal'))return;const v=window.visualViewport;if(v){modal.style.setProperty('--modal-visible-height',v.height+'px');modal.style.setProperty('--modal-visible-top',v.offsetTop+'px')}const input=mc.querySelector('input');if(input&&document.activeElement===input)input.scrollIntoView?.({block:'nearest',behavior:'auto'})}
+window.visualViewport?.addEventListener('resize',syncResumeViewport);window.visualViewport?.addEventListener('scroll',syncResumeViewport);
+modal.addEventListener('close',()=>{$('closeModal').textContent='關閉';modal.classList.remove('resume-modal');mc.querySelector('.help-copy-retry')?.remove();secretDialog=false;clearTimeout(secretTimer)});
 function render(){clearTyping();if(countdownTimer)clearInterval(countdownTimer);countdownTimer=null;main.replaceChildren();scrollTop();const s=step();if(!s)return;reportEntry();saveCheckpoint();
  const flow=chapter().alternateFlow;
  if(flow&&s.stepId===flow.triggerStepId&&!selection[chapter().id]){updateHeader();const p=panel(flow.prompt);for(const [key,label] of [['normal',flow.normalLabel],['alternate',flow.alternateLabel]])p.append(b(label,()=>{selection[chapter().id]=key;render()},'block'));return}
@@ -139,7 +147,7 @@ function appendSections(parent,sections){
  if(section.text)block.append(el('p','',section.text));if(section.warning)block.append(el('p','copy-warning',section.warning));box.append(block)
  }parent.append(box);
 }
-function question(q){const p=panel('',chapter().kind==='bonus'?'彩蛋題':'解謎');p.classList.add('question');const isBowl=q.presentation==='bowlTable';if(isBowl)p.classList.add('bowl-question');const layout=state.alternate?null:q.promptLayout;const heading=el('h1','',state.alternate?q.alternatePrompt.text:layout?.title||q.prompt);p.append(heading);if(layout)appendSections(p,layout.sections);if(q.illustration)p.append(illustration(q.illustration));if(q.reviewQuestionId)appendBowlReview(q,p);if(q.clues?.length){const cs=el(isBowl?'details':'div','question-clues'+(isBowl?' bowl-clues':''));if(isBowl)cs.append(el('summary','','琴姨說過的話（點開看）'));for(const clue of q.clues)cs.append(el('p','',clue));p.append(cs)}let answerArea=el('div','answer');p.append(answerArea);let feedback=el('div','feedback');feedback.setAttribute('role','status');let hints=el('div','');let skipArea=el('div','controls');let controls=el('div','controls');p.append(feedback,controls,hints,skipArea);
+function question(q){const p=panel('',chapter().kind==='bonus'?'彩蛋題':'解謎');p.classList.add('question');if(q.questionType==='dial')p.classList.add('dial-question');const isBowl=q.presentation==='bowlTable';if(isBowl)p.classList.add('bowl-question');const layout=state.alternate?null:q.promptLayout;const heading=el('h1','',state.alternate?q.alternatePrompt.text:layout?.title||q.prompt);p.append(heading);if(layout)appendSections(p,layout.sections);if(q.illustration)p.append(illustration(q.illustration));if(q.reviewQuestionId)appendBowlReview(q,p);if(q.clues?.length){const cs=el(isBowl?'details':'div','question-clues'+(isBowl?' bowl-clues':''));if(isBowl)cs.append(el('summary','','琴姨說過的話（點開看）'));for(const clue of q.clues)cs.append(el('p','',clue));p.append(cs)}let answerArea=el('div','answer');p.append(answerArea);let feedback=el('div','feedback');feedback.setAttribute('role','status');let hints=el('div','');let skipArea=el('div','controls');let controls=el('div','controls question-actions');if(q.questionType==='dial')p.append(feedback,hints,skipArea,controls);else p.append(feedback,controls,hints,skipArea);
  if(state.value===undefined){state.value=q.questionType==='dial'?Array(q.digits).fill('0'):q.questionType==='drag'?(q.interactionMode==='orderedSlots'?Array(q.slotCount).fill(null):[]):''}if(!state.revealed)state.revealed=0;
  function say(t){feedback.textContent=t;feedback.classList.remove('success')}
  const questionState=state;
@@ -157,8 +165,8 @@ function question(q){const p=panel('',chapter().kind==='bonus'?'彩蛋題':'解�
   }catch(e){if(state===questionState)say('答案比對暫時無法使用，請重新試一次。')}
   finally{questionState.pending=false;submit.disabled=q.presentation==='bowlTable'&&questionState.value.some(x=>!x)}
  },'block');
- function updateHints(){hints.replaceChildren();if(state.revealed){const box=el('div','hintbox');for(let hint of q.hints.slice(0,state.revealed)){box.append(el('b','',hint.speaker),el('div','',hint.text))}hints.append(box)}hintBtn.disabled=state.revealed>=q.hints.length;hintBtn.textContent=q.hints.length===0?'本題沒有提示':state.revealed>=q.hints.length?'提示已全部顯示':`我需要提示（${state.revealed}/${q.hints.length}）`;skipArea.replaceChildren();if(skipEligible(chapter(),q,state.revealed)){skipArea.append(b('活動協助',showHelp,'block secondary'));const skip=el('input');skip.type='text';skip.inputMode='numeric';skip.placeholder='輸入跳關碼';skip.autocomplete='off';skip.setAttribute('aria-label','跳關碼');skipArea.append(skip,b('確認跳關碼',async()=>{if(state!==questionState||questionState.pending)return;questionState.pending=true;const skipConfig=chapter().skip;try{const pass=await validate(skipConfig.validation,skip.value,script.answerValidation.salt,skipConfig.contextId);if(state!==questionState)return;if(pass){skips++;history.sealQuestion();correct.add(q.questionId);if(modal.open)modal.close();advance()}else say('跳關碼不正確。')}catch(e){if(state===questionState)say('跳關碼比對暫時無法使用，請重新試一次。')}finally{questionState.pending=false}},'block secondary'))}}
- function reveal(){if(state.revealed<q.hints.length){state.revealed++;hintLog[q.questionId]=state.revealed;const h=q.hints[state.revealed-1];history.record({id:q.questionId+':hint:'+state.revealed,stepId:q.stepId,kind:'hint',label:h.speaker+'・提示 '+state.revealed,text:h.text});updateHistoryControls();saveCheckpoint()}updateHints()}
+ function updateHints(){hints.replaceChildren();if(state.revealed){const box=el('div','hintbox');for(let [i,hint] of q.hints.slice(0,state.revealed).entries()){const item=el('section','hint-entry');item.setAttribute('aria-label','第 '+(i+1)+' 段提示');item.append(el('b','',hint.speaker),el('div','',hint.text));if(i===state.revealed-1&&skipEligible(chapter(),q,state.revealed))item.append(el('p','skip-notice','下方可以輸入跳關碼'));box.append(item)}hints.append(box)}hintBtn.disabled=state.revealed>=q.hints.length;hintBtn.textContent=q.hints.length===0?'本題沒有提示':state.revealed>=q.hints.length?'提示已全部顯示':`我需要提示（${state.revealed}/${q.hints.length}）`;skipArea.replaceChildren();if(skipEligible(chapter(),q,state.revealed)){skipArea.append(b('複製求助資訊',showHelp,'block secondary'));const skip=el('input');skip.type='text';skip.inputMode='numeric';skip.placeholder='輸入跳關碼';skip.autocomplete='off';skip.setAttribute('aria-label','跳關碼');skipArea.append(skip,b('確認跳關碼',async()=>{if(state!==questionState||questionState.pending)return;questionState.pending=true;const skipConfig=chapter().skip;try{const pass=await validate(skipConfig.validation,skip.value,script.answerValidation.salt,skipConfig.contextId);if(state!==questionState)return;if(pass){skips++;history.sealQuestion();correct.add(q.questionId);if(modal.open)modal.close();advance()}else say('跳關碼不正確。')}catch(e){if(state===questionState)say('跳關碼比對暫時無法使用，請重新試一次。')}finally{questionState.pending=false}},'block secondary'))}}
+ function reveal(){const before=state.revealed;if(state.revealed<q.hints.length){state.revealed++;hintLog[q.questionId]=state.revealed;const h=q.hints[state.revealed-1];history.record({id:q.questionId+':hint:'+state.revealed,stepId:q.stepId,kind:'hint',label:h.speaker+'・提示 '+state.revealed,text:h.text});updateHistoryControls();saveCheckpoint()}updateHints();if(state.revealed>before){const newest=hints.querySelectorAll('.hint-entry');newest[newest.length-1]?.scrollIntoView?.({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}
  const hintBtn=b('我需要提示',reveal,'secondary block');controls.append(submit,hintBtn);updateHints();
  if(q.questionType==='input'){let inp=el(q.inputMode==='free'?'textarea':'input');if(inp.tagName==='INPUT')inp.type='text';inp.placeholder=q.inputMode==='free'?'請輸入你的回答':'請輸入答案';inp.value=state.value;inp.autocomplete='off';inp.setAttribute('aria-label','答案');inp.addEventListener('input',()=>state.value=inp.value);inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&inp.tagName==='INPUT'&&!e.isComposing){e.preventDefault();submit.click()}});answerArea.append(inp);if(q.alternatePrompt){let alt=b(state.alternate?'返回原題':q.alternatePrompt.label,()=>{state.alternate=!state.alternate;heading.textContent=state.alternate?q.alternatePrompt.text:q.prompt;alt.textContent=state.alternate?'返回原題':q.alternatePrompt.label},'secondary');answerArea.append(alt)}}
  else if(q.questionType==='dial'){
@@ -220,30 +228,99 @@ function reportEvent(event){
  reporter.record({group,chapter:n,chapterTitle:c.title,hints:totalHints(),skips,perfect:event==='perfect',id:group+'-'+c.id+'-'+event});
 }
 function reportEnding(event){if(!reportedEnd.has(event)){reportedEnd.add(event);if(event==='perfect')reportEvent('perfect');else reportEvent('enter');saveCheckpoint()}}
-async function copyText(value,status){
- try{await navigator.clipboard.writeText(value);status.textContent='已複製'}catch(_){const field=el('textarea');field.value=value;field.readOnly=true;mc.append(field);field.focus();field.select();try{if(document.execCommand('copy'))status.textContent='已複製';else status.textContent='請長按欄位選取並複製'}catch(_){status.textContent='請長按欄位選取並複製'}}
+async function copyText(value,status,{temporary=false}={}){
+ try{await navigator.clipboard.writeText(value);status.textContent='已複製';return true}catch(_){
+  const field=el('textarea');field.value=value;field.readOnly=true;if(temporary){field.style.position='fixed';field.style.left='-9999px'}
+  (mc.querySelector('.resume-scroll')||mc).append(field);field.focus();field.select();
+  try{const ok=document.execCommand('copy');status.textContent=ok?'已複製':temporary?'瀏覽器未允許複製，請再試一次。':'請長按欄位選取並複製';return !!ok}catch(_){status.textContent=temporary?'瀏覽器未允許複製，請再試一次。':'請長按欄位選取並複製';return false}finally{if(temporary)field.remove()}
+ }
+}
+function getHelpLocation(){
+ const unavailable='位置：未提供（請看「所在地標」）';
+ return new Promise(resolve=>{
+  let finished=false,timer;
+  const finish=value=>{if(finished)return;finished=true;clearTimeout(timer);resolve(value)};
+  timer=setTimeout(()=>finish(unavailable),8000);
+  try{
+   if(!navigator.geolocation){finish(unavailable);return}
+   navigator.geolocation.getCurrentPosition(pos=>{
+    const {latitude,longitude,accuracy}=pos.coords;
+    if(!Number.isFinite(latitude)||!Number.isFinite(longitude)){finish(unavailable);return}
+    const precision=Number.isFinite(accuracy)?'（誤差約 '+Math.round(accuracy)+' 公尺）':'';
+    finish('位置：https://maps.google.com/?q='+latitude.toFixed(6)+','+longitude.toFixed(6)+precision)
+   },()=>finish(unavailable),{enableHighAccuracy:true,timeout:8000,maximumAge:0})
+  }catch(_){finish(unavailable)}
+ })
+}
+async function copyHelpInfo(text,status,openLine=false){
+ mc.querySelector('.help-copy-retry')?.remove();status.textContent='正在取得位置（最多 8 秒）…';
+ const value=getHelpLocation().then(location=>{const lines=text.split('\n');const where=lines.findIndex(x=>x.startsWith('目前章節：'));lines.splice(where<0?lines.length:where,0,location);return lines.join('\n')});
+ let copied=false;
+ // Initiate clipboard permission inside the original user gesture on browsers (including Safari)
+ // supporting promised ClipboardItems. A temporary textarea fallback never persists coordinates.
+ let early=null;
+ try{if(navigator.clipboard?.write&&typeof ClipboardItem==='function')early=navigator.clipboard.write([new ClipboardItem({'text/plain':value.then(v=>new Blob([v],{type:'text/plain'}))})]).then(()=>true,()=>false)}catch(_){}
+ const prepared=await value;
+ if(early)copied=await Promise.race([early,new Promise(resolve=>setTimeout(()=>resolve(false),1500))]);
+ if(!copied)copied=await copyText(prepared,status,{temporary:true});
+ async function finishCopy(){status.textContent=openLine?'已複製，進群組後長按貼上':'已複製';if(openLine){saveCheckpoint();await new Promise(resolve=>setTimeout(resolve,150));window.location.assign('https://line.me/R/nv/chat')}}
+ if(!copied){
+  status.textContent='未能自動複製，請點「重試複製」（不會重新定位）。';
+  const retry=b('重試複製',async()=>{retry.disabled=true;try{if(await copyText(prepared,status,{temporary:true})){retry.remove();await finishCopy()}}finally{retry.disabled=false}},'block secondary help-copy-retry');mc.append(retry);return false
+ }
+ await finishCopy();return true
+}
+function shortenHelp(value){const chars=Array.from(String(value||'').trim());return chars.length>20?chars.slice(0,20).join('')+'…':chars.join('')}
+function firstSentence(value){const s=String(value||'').trim();return (s.match(/^[^。！？\n]+[。！？]?/)?.[0]||s).trim()}
+function helpText(reason='',landmark=''){
+ const c=chapters&&chapter(),s=c&&step();
+ if(!c)return ['尚未載入有效組別｜請掃描任務袋裡的 QR 碼',reason&&'原因：'+reason,landmark.trim()&&'所在地標：'+landmark.trim()].filter(Boolean).join('\n');
+ const nextChapter=s.type==='navigation'?chapters.slice(ci+1).find(x=>x.kind==='main'):null;
+ const going=s.type==='navigation';
+ const alternate=!going&&selection[c.id]==='alternate';
+ const dest=going?(nextChapter?.location||'出發點'):(alternate?c.alternateFlow?.location||c.location:c.location);
+ const mapNo=going?(nextChapter?.mapNo??chapters[0]?.mapNo):(alternate?c.alternateFlow?.mapNo:c.mapNo);
+ const meetingNo=going?nextChapter?.mapMeetingNo:(alternate?c.alternateFlow?.mapMeetingNo:c.mapMeetingNo);
+ const last=history.review().slice().reverse().find(x=>['system','hint','navigation','fieldAction'].includes(x.kind));
+ const heading=s.type==='question'?(state.alternate?s.alternatePrompt?.text:s.promptLayout?.title||s.prompt):'';
+ const at=s.type==='question'?shortenHelp(!state.alternate&&s.promptLayout?.title?heading:firstSentence(heading)):shortenHelp(last?.text||s.text||'');
+ const meeting=meetingNo&&dest?.match(/^(.*?)（集合：(.+?)）$/);
+ const placeLabel=meeting?meeting[1]+'（大地圖 '+mapNo+' 號；集合：'+meeting[2]+'，'+meetingNo+' 號）':dest+(mapNo?'（大地圖 '+mapNo+' 號）':'')+(meetingNo?'（集合 '+meetingNo+' 號）':'');
+ const time=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+ return ['第 '+group+' 組｜'+team,reason&&'原因：'+reason,landmark.trim()&&'所在地標：'+landmark.trim(),'目前章節：'+c.title,at&&'卡在：'+at,dest&&(going?'前往：':'目的地：')+placeLabel,'提示 '+totalHints()+' 段｜跳關 '+skips+' 次｜'+time].filter(Boolean).join('\n')
 }
 function showHelp(){
- mc.replaceChildren(el('h2','','活動協助'),el('p','','迷路、手機有問題、道具不見，或卡關想要跳關碼，請到活動 LINE 群留言，或直接打電話給總召。'));
+ secretDialog=false;
+ mc.replaceChildren(el('h2','','複製求助資訊'),el('p','muted','迷路、手機有問題、道具不見，或卡關想要跳關碼，請到 LINE 活動大群提問，或私訊冬藏工作人員。'));
+ const reason=el('select','help-select');reason.setAttribute('aria-label','求助原因');for(const value of ['','迷路','題目卡住','道具問題','其他']){const o=el('option','',value||'不選擇');o.value=value;reason.append(o)}
+ const place=el('input');place.type='text';place.autocomplete='off';place.maxLength=100;place.placeholder='例如：路口、店家、附近地標';place.setAttribute('aria-label','我們現在在');
  const status=el('p','muted','');status.setAttribute('role','status');
- const loc=chapters&&chapter()?'第 '+group+' 組｜'+team+'｜'+chapter().title.split('｜')[0]+'｜已看提示 '+(state.revealed||checklists[step()?.stepId]?.hints||0)+' 段':'尚未載入有效組別｜請掃描任務袋裡的 QR 碼';
- mc.append(b('複製我們的位置資訊',()=>copyText(loc,status),'block secondary'),b('打開 LINE',()=>{window.open('https://line.me/R/','_blank','noopener,noreferrer')},'block'),status);
+ const reasonLabel=el('label','help-label','求助原因（選填）');reasonLabel.append(reason);const placeLabel=el('label','help-label','我們現在在：（選填）');placeLabel.append(place);
+ const copy=b('複製求助資訊',()=>send(false),'block'),line=b('打開 LINE',()=>send(true),'block secondary');
+ const map=b('🗺️ 打開電子地圖',()=>window.open('https://winter-walk-map.pumpkinmay-3833.chatgpt.site/','_blank','noopener,noreferrer'),'block secondary');
+ let busy=false;
+ async function send(open){if(busy)return;busy=true;copy.disabled=true;line.disabled=true;try{await copyHelpInfo(helpText(reason.value||'',place.value||''),status,open)}finally{busy=false;copy.disabled=false;line.disabled=false}}
+ mc.append(reasonLabel,placeLabel,el('p','muted help-gps-note','兩欄均可留空。定位須經你同意，最多等待 8 秒；位置僅複製，不送出、不儲存。'),copy,line,map,status);
  if(!modal.open)modal.showModal();
 }
 $('helpButton').onclick=showHelp;
 function showTruth(){
- if(!truth)return;mc.replaceChildren(el('h2','',truth.title));if(typeof truth.image==='string'&&/^(https:\/\/|data:image\/(?:png|jpeg|webp);base64,)/i.test(truth.image)){const img=new Image();img.className='truth-image';img.alt=truth.title;img.referrerPolicy='no-referrer';img.src=truth.image;mc.append(img)}for(const para of truth.paragraphs)mc.append(el('p','truth-paragraph',para));if(!modal.open)modal.showModal();
+ secretDialog=false;clearTimeout(secretTimer);if(!truth)return;mc.replaceChildren(el('h2','',truth.title));if(typeof truth.image==='string'&&/^(https:\/\/|data:image\/(?:png|jpeg|webp);base64,)/i.test(truth.image)){const img=new Image();img.className='truth-image';img.alt=truth.title;img.referrerPolicy='no-referrer';img.src=truth.image;mc.append(img)}for(const para of truth.paragraphs)mc.append(el('p','truth-paragraph',para));if(!modal.open)modal.showModal();
 }
-function unlockTruth(data){truth=data;$('revealButton').hidden=false;$('secretButton').textContent='🔓 最後的密語'}
+function unlockTruth(data){truth=data;$('revealButton').hidden=false;$('secretButton').replaceChildren(el('span','secret-label-long','🔓 最後的密語'),el('span','secret-label-short','🔓 密語'));$('secretButton').setAttribute('aria-label','最後的密語（已開放）');if(secretDialog&&modal.open){secretDialog=false;clearTimeout(secretTimer);showTruth()}}
 $('revealButton').onclick=showTruth;
 function showSecret(){
- if(truth){showTruth();return}
- mc.replaceChildren(el('h2','','最後的密語'),el('p','','回到出發點，大家一起解開之後再輸入。'));const inp=el('input');inp.type='text';inp.autocomplete='off';inp.setAttribute('aria-label','最後的密語');inp.placeholder='輸入密語';const message=el('p','feedback');const go=b('確認密語',async()=>{const code=inp.value.trim();if(!code){message.textContent='請先輸入密語。';return}go.disabled=true;try{const url=new URL(String(window.WINTER_PROGRESS_ENDPOINT||''));url.searchParams.set('action','reveal');url.searchParams.set('code',code);const r=await fetch(url.toString(),{cache:'no-store',referrerPolicy:'no-referrer'});const d=await r.json();if(r.ok&&d.ok===true&&d.codeAccepted===true&&d.reveal===true&&typeof d.title==='string'&&Array.isArray(d.paragraphs)){unlockTruth(d);showTruth()}else if(d.codeAccepted===false){message.textContent='還不對喔，再和大家討論看看。'}else{message.textContent='密語服務尚未開放，請稍後再試。'}}catch(_){message.textContent='目前無法連線，請稍後再試。'}finally{go.disabled=false}},'block');mc.append(inp,go,message);if(!modal.open)modal.showModal()
+ secretDialog=true;clearTimeout(secretTimer);
+ if(truth){secretDialog=false;showTruth();return}
+ const locked=secretLocked();
+ if(locked){mc.replaceChildren(el('h2','','最後的密語'),el('p','','回到出發點，大家一起解開之後再輸入。'),el('p','secret-lock-notice','🔒 14:00 開放'));if(!modal.open)modal.showModal();secretTimer=setTimeout(()=>{if(secretDialog&&modal.open)showSecret()},Math.max(1,Date.parse('2026-12-26T14:00:00+08:00')-Date.now()+100));void revealPoller?.refresh();return}
+ void revealPoller?.refresh();
+ mc.replaceChildren(el('h2','','最後的密語'),el('p','','回到出發點，大家一起解開之後再輸入。'));const inp=el('input');inp.type='text';inp.autocomplete='off';inp.setAttribute('aria-label','最後的密語');inp.placeholder='輸入密語';const message=el('p','feedback');const go=b('確認密語',async()=>{if(secretLocked()&&!truth){showSecret();return}const code=inp.value.trim();if(!code){message.textContent='請先輸入密語。';return}go.disabled=true;try{const url=new URL(String(window.WINTER_PROGRESS_ENDPOINT||''));url.searchParams.set('action','reveal');url.searchParams.set('code',code);const r=await fetch(url.toString(),{cache:'no-store',referrerPolicy:'no-referrer'});const d=await r.json();if(r.ok&&d.ok===true&&d.codeAccepted===true&&d.reveal===true&&typeof d.title==='string'&&Array.isArray(d.paragraphs)){unlockTruth(d);showTruth()}else if(d.codeAccepted===false){message.textContent='還不對喔，再和大家討論看看。'}else{message.textContent='密語服務尚未開放，請稍後再試。'}}catch(_){message.textContent='目前無法連線，請稍後再試。'}finally{go.disabled=false}},'block');mc.append(inp,go,message);if(!modal.open)modal.showModal()
 }
 $('secretButton').onclick=showSecret;
 function currentResume(){return encodeResume({group,ci,si,hints:totalHints(),skips,revealed:state.revealed||checklists[step()?.stepId]?.hints||0,alternate:selection[chapter().id]==='alternate'},captainKey)}
-function resumeFrom(code){
- const d=decodeResume(code,group,captainKey);if(!d||!chapters[d.ci]?.steps[d.si])return false;
+function resumeFrom(d){
+ if(!d||!chapters[d.ci]?.steps[d.si])return false;
  // Reconstruct the cursor and prior earned cards/questions from the unchanged script; private free-text never leaves the phone.
  clearTyping();history.reset();tapGuard.reset();ci=d.ci;si=d.si;items=new Set();correct=new Set();responses={};selection={};checklists={};hintLog={};skips=d.skips;hintOffset=d.hints;state={};reportedEnd=new Set();completedAt=null;lastPose='中';
  for(let i=0;i<=ci;i++){const c=chapters[i];if(i<ci)for(const id of c.cardsOnComplete||[])items.add(id);for(const s of c.steps.slice(0,i<ci?c.steps.length:si)){if(s.type==='awardCard')items.add(s.cardId);if(s.type==='question')correct.add(s.questionId)}}
@@ -254,14 +331,40 @@ function resumeFrom(code){
  if(chapter().kind==='bonus'&&chapter().steps.filter(x=>x.type==='question').every(x=>correct.has(x.questionId))){reportedEnd.add('perfect');completedAt=new Date();reportEvent('perfect')}
  modal.close();render();return true;
 }
-function showResume(){
- if(!chapters)return;
- const code=currentResume(),status=el('p','muted','');
- mc.replaceChildren(el('h2','','六碼進度碼'),el('p','','換手機時，掃描原本的 QR 碼，再輸入此碼接續到目前步驟。'),el('p','resume-code',code),b('複製進度碼',()=>copyText(code,status),'block secondary'));
- const input=el('input');input.type='text';input.maxLength=6;input.autocomplete='off';input.setAttribute('aria-label','輸入六碼進度碼');input.placeholder='輸入舊手機進度碼';
- mc.append(el('p','muted','換機會保留步驟、提示及跳關次數、已取得的道具；未完成的輸入和回憶卡填寫需重新填寫。'),input,b('接續遊戲',()=>{if(resumeFrom(input.value)){return}status.textContent='進度碼不正確或不屬於此組。'},'block'),status);if(!modal.open)modal.showModal();
+function stepLabel(c,s,i){
+ if(i===0)return '第一句';
+ if(s.stepId==='zhen-00-s07')return '拿到訂製單';
+ if(s.type==='awardCard')return '拿到'+(cardBy(s.cardId)?.title||'道具');
+ if(s.type==='question')return firstSentence(s.prompt).slice(0,24);
+ if(s.type==='navigation')return '前往下一站';
+ return Array.from(s.text||s.title||({system:'任務提示',photoTask:'拍照任務',ending:'過關',dialogue:'對話'}[s.type]||'步驟 '+(i+1))).slice(0,24).join('')
 }
-$('resumeButton').onclick=showResume;
+function cursorLabel(cIndex,sIndex){const c=chapters[cIndex],s=c.steps[sIndex];return c.title+(sIndex===0&&c.kind==='prologue'?'｜第一句':'（'+stepLabel(c,s,sIndex)+'）')}
+function compareResume(d){
+ if(d.ci!==ci)return d.ci-ci;if(d.si!==si)return d.si-si;
+ const here=[totalHints(),skips,state.revealed||checklists[step()?.stepId]?.hints||0],there=[d.hints,d.skips,d.revealed];
+ // Same cursor: additional hints can be carried over, but any loss of counts must be confirmed.
+ if(there.some((n,i)=>n<here[i])||d.alternate!==(selection[chapter().id]==='alternate'))return -1;
+ return there.some((n,i)=>n>here[i])?1:0
+}
+function confirmRollback(d){
+ mc.replaceChildren(el('h2','','要回到較舊的進度嗎？'),el('p','muted','這組進度碼比你們目前的位置更早。取消可保留目前所有進度。'));
+ const details=el('div','progress-comparison');details.append(el('p','progress-current','目前：'+cursorLabel(ci,si)),el('p','progress-old','這組碼：'+cursorLabel(d.ci,d.si)));if(d.ci===ci&&d.si===si)details.append(el('p','muted','目前提示 '+totalHints()+' 段／跳關 '+skips+' 次；這組碼提示 '+d.hints+' 段／跳關 '+d.skips+' 次。'));mc.append(details);
+ const row=el('div','resume-actions confirm-actions');const cancel=b('取消（建議）',()=>modal.close(),'block');cancel.autofocus=true;
+ row.append(cancel,b('確定回去',()=>{saveUndo();resumeFrom(d)},'block secondary'));const scroll=el('div','resume-scroll');scroll.append(...Array.from(mc.children));mc.replaceChildren(scroll,row);cancel.focus?.();syncResumeViewport()
+}
+function showResume(){
+ if(!chapters)return;secretDialog=false;modal.classList.add('resume-modal');
+ const code=currentResume(),status=el('p','muted','');status.setAttribute('role','status');
+ mc.replaceChildren(el('h2','','六碼進度碼'),el('p','','換手機時，掃描原本的 QR 碼，再輸入此碼接續到目前步驟。'),el('p','resume-code',code),b('複製進度碼',()=>copyText(code,status),'block secondary'));
+ const input=el('input');input.type='text';input.maxLength=6;input.autocomplete='off';input.autocapitalize='characters';input.spellcheck=false;input.setAttribute('aria-label','輸入六碼進度碼');input.placeholder='輸入舊手機進度碼';
+ const submit=b('接續遊戲',()=>{const d=decodeResume(input.value,group,captainKey);if(!d||!chapters[d.ci]?.steps[d.si]){status.textContent='進度碼不正確或不屬於此組。';return}const order=compareResume(d);if(order===0){status.textContent='你們已經在這裡了';return}if(order<0){confirmRollback(d);return}resumeFrom(d)},'block');
+ const content=el('div','resume-scroll');content.append(...Array.from(mc.children),input,status,el('p','muted','換機會保留步驟、提示及跳關次數、已取得的道具；未完成的輸入和回憶卡填寫需重新填寫。'));
+ const actions=el('div','resume-actions');actions.append(submit);mc.replaceChildren(content,actions);
+ input.addEventListener('focus',()=>setTimeout(syncResumeViewport,120));input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submit.click()}});
+ if(!modal.open)modal.showModal();syncResumeViewport();
+}
+$('resumeButton').onclick=showResume; if($('undoResume'))$('undoResume').onclick=restoreUndo;
 (async()=>{try{
  const params=new URLSearchParams(location.search),g=params.get('g');
  config={endpoint:String(window.WINTER_PROGRESS_ENDPOINT||'').trim()};revealPoller=createRevealPoller({endpoint:config.endpoint,onReveal:unlockTruth});revealPoller.start();
@@ -279,7 +382,7 @@ $('resumeButton').onclick=showResume;
  for(const [key,path] of Object.entries(script.assets?.ui||{})){const variable='--art-'+key.replace(/[A-Z]/g,x=>'-'+x.toLowerCase());document.documentElement.style.setProperty(variable,'url("'+path+'")');}
  chapters=buildChapters(script);if(!chapters.length)throw Error('no chapters');
  
- restoreCheckpoint();render();
+ restoreCheckpoint();loadUndo();render();
  window.addEventListener('pagehide',saveCheckpoint);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)saveCheckpoint();else{reporter?.flush();revealPoller?.refresh()}});
  document.addEventListener('click',()=>queueMicrotask(saveCheckpoint));document.addEventListener('input',()=>queueMicrotask(saveCheckpoint));

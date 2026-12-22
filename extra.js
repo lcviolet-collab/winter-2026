@@ -1,5 +1,5 @@
 // Reusable opt-in UI for illustrated ordered slots, timed checklists and memory cards.
-import {placeItem,countFilled,secondsRemaining,validate} from './engine.js?v=0.3.2';
+import {placeItem,countFilled,secondsRemaining,validate} from './engine.js?v=0.3.3';
 import {visual} from './art.js';
 export function illustratedSlots(q,area,say,state,{el,b,dragGesture}){
  const target=el('div','illustrated-target'),grid=el('div','option-grid illustrated-options');
@@ -38,7 +38,7 @@ export function timedChecklist(s,p,data,{el,b,save,photoReminder,advance,onHints
  const fmt=seconds=>String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
  const start=b(s.startLabel,()=>{if(!data.deadline){data.deadline=Date.now()+s.durationSeconds*1000;save();refresh();}},'block');
  const collect=b(s.finishLabel,()=>{if(!data.deadline)return;data.count=filled();data.finished=true;save();advance(data.count)},'block');
- const hint=b('',()=>{data.hints=Math.min((data.hints||0)+1,s.hints.length);save();onHints(data.hints);renderHints()},'secondary block');
+ const hint=b('',()=>{data.hints=Math.min((data.hints||0)+1,s.hints.length);save();onHints(data.hints);renderHints();hints.lastElementChild?.scrollIntoView?.({block:'start',behavior:'smooth'})},'secondary block');
  function renderHints(){hints.replaceChildren();for(const h of s.hints.slice(0,data.hints||0))hints.append(el('b','',h.speaker),el('div','',h.text));hints.hidden=!data.hints;hint.disabled=(data.hints||0)>=s.hints.length;hint.textContent=hint.disabled?'提示已全部顯示':'我需要提示（'+(data.hints||0)+'/'+s.hints.length+'）'}
  for(const item of s.items){
   const row=el('article','checklist-entry'),lab=el('label','',item.clue);if(item.bonus)row.append(el('strong','','加碼'));
