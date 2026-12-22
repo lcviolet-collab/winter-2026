@@ -111,12 +111,13 @@
       "alt": "紅白藍茄芷袋的現況：提把白色條紋上有一顆麥克筆星星，袋口與提把有看得見針腳的補丁"
     },
     "quote": "這是我爸年輕時的袋子。破了，我媽就幫我補。國小的時候，我拿它裝美勞用品。",
-    "schoolTrace": "國小美勞課，我都揹著這個袋子去。",
-    "sealText": "回到出發點，這張卡會派上用場。",
+    "schoolTrace": "這個袋子，陪我走了六年的上學路。",
+    "sealText": "這張卡不用截圖，也不用印。回到出發點，大家會在大螢幕上再看到它。",
     "showTeam": true,
     "showCompletionTime": true,
     "unlockOn": "perfect",
-    "detailImage": null
+    "detailImage": null,
+    "letter": "圓"
   },
   "chapterOrder": [
     "cheng-00",
@@ -188,7 +189,7 @@
         },
         {
           "type": "navigation",
-          "text": "從出發點往港邊走，約 15 分鐘到大港橋（地圖編號 15）。沿路注意車輛，小朋友走內側。",
+          "text": "從出發點往港邊走，約 15 分鐘到大港橋（地圖編號 15）。沿路注意車輛，大家靠內側走。",
           "stepId": "cheng-00-s07"
         }
       ],
@@ -277,7 +278,19 @@
               "7026041e32a8153ef469229e48732d6983af7398b35fca2bd82b3f03c17cc2a3"
             ]
           },
-          "stepId": "cheng-01-s06"
+          "stepId": "cheng-01-s06",
+          "promptLayout": {
+            "title": "找出船的號碼",
+            "sections": [
+              {
+                "steps": [
+                  "拿出「轉橋卡」。卡上的橋用釘子固定在一端，可以轉動。",
+                  "照卡上那句話，把橋轉開讓船通過，橋上的三個小窗會露出三個數字，就是船的號碼。",
+                  "用密碼鎖轉出來。"
+                ]
+              }
+            ]
+          }
         },
         {
           "type": "dialogue",
@@ -298,7 +311,7 @@
         {
           "type": "observation",
           "optional": true,
-          "text": "請長輩說說看：以前沒有這座橋，要到對面得怎麼走？",
+          "text": "大家說說看：以前沒有這座橋，要到對面得怎麼走？",
           "dialogue": {
             "speaker": "小澄",
             "expression": "平常",
@@ -311,7 +324,7 @@
         {
           "type": "photoTask",
           "taskId": "澄-章1",
-          "text": "全隊站在橋上，把「小澄的畫」舉起來，跟真的港邊拍在一起。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "text": "全隊站在橋上，把「小澄的畫」舉起來，跟真的港邊拍在一起。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
           "uploadUrl": null,
           "requiresUploadToContinue": false,
           "stepId": "cheng-01-s10"
@@ -398,13 +411,42 @@
         },
         {
           "type": "system",
-          "text": "有幾格要請小朋友找，有兩格要請長輩說「以前」。有 ★ 的那一格要拍照，其他格拍不拍都可以。噴水的作品會突然噴水，小心衣服。",
+          "text": "有幾格要大家一起找，有兩格要大家說說「以前」。有 ★ 的那一格要拍照，其他格拍不拍都可以。噴水的作品會突然噴水，小心衣服。",
           "stepId": "cheng-02-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "不用趕喔！肚子餓可以邊吃邊逛，看到好玩的就停下來玩一下，這裡就是給人耍廢的地方。",
+          "stepId": "cheng-02-s07-1222-1"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "想起來",
+          "position": "中",
+          "text": "對了，逛的時候眼睛放亮一點……說不定會遇到神秘人物喔。",
+          "stepId": "cheng-02-s07-1222-2"
+        },
+        {
+          "type": "system",
+          "text": "賓果最多玩 25 分鐘，最晚 11:35。不管連了幾條線，時間到就回到你們開始玩的地方集合，再打開手機繼續。",
+          "stepId": "cheng-02-s07-1222-3"
         },
         {
           "type": "fieldAction",
           "text": "開始找！先決定誰負責計時。",
           "stepId": "cheng-02-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "哈，二十五分鐘一下就過了吧？好玩到忘記時間，對不對！",
+          "stepId": "cheng-02-s08-1222-1"
         },
         {
           "type": "question",
@@ -431,7 +473,7 @@
           ],
           "validation": {
             "method": "minChars",
-            "minNonWhitespaceChars": 2
+            "minNonWhitespaceChars": 1
           },
           "stepId": "cheng-02-s08"
         },
@@ -454,7 +496,7 @@
         {
           "type": "photoTask",
           "taskId": "澄-章2",
-          "text": "賓果卡 ★ 那一格：把你們的任務袋，和一樣二十年前還沒有的東西拍在一起。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "text": "賓果卡 ★ 那一格：把你們的任務袋，和一樣二十年前還沒有的東西拍在一起。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
           "uploadUrl": null,
           "requiresUploadToContinue": false,
           "stepId": "cheng-02-s11"
@@ -558,7 +600,19 @@
               "bdf3cbbff6ae9e2baec37a9069754d1b7256b9629a79303385570b45835c3bca"
             ]
           },
-          "stepId": "cheng-03-s06"
+          "stepId": "cheng-03-s06",
+          "promptLayout": {
+            "title": "讀出四間倉庫的數字",
+            "sections": [
+              {
+                "steps": [
+                  "照四張便利貼，把書屋、食堂、練團室、遊戲間各放進一間倉庫。",
+                  "再到「小澄的畫」裡，找出八歲的小澄替這四個地方排的順序。",
+                  "從倉 1 到倉 4，依序讀出四個數字，用密碼鎖轉出來。"
+                ]
+              }
+            ]
+          }
         },
         {
           "type": "dialogue",
@@ -745,12 +799,12 @@
             {
               "speaker": "小澄",
               "expression": "平常",
-              "text": "一樣就好，小朋友說的也算。"
+              "text": "一樣就好，隊上每位夥伴說的都算。"
             }
           ],
           "validation": {
             "method": "minChars",
-            "minNonWhitespaceChars": 2
+            "minNonWhitespaceChars": 1
           },
           "stepId": "cheng-04-s08"
         },
@@ -765,7 +819,7 @@
         {
           "type": "photoTask",
           "taskId": "澄-章4",
-          "text": "拿出你的小澄透卡，把小澄「放進」一樣你希望二十年後還在的東西旁邊，拍下來。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "text": "拿出你的小澄透卡，把小澄「放進」一樣你希望二十年後還在的東西旁邊，拍下來。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
           "uploadUrl": null,
           "requiresUploadToContinue": false,
           "stepId": "cheng-04-s10"
@@ -777,6 +831,22 @@
           "position": "中",
           "text": "最後拜託一件事：回去的時候，幫我帶一樣你覺得二十年後，還會有人想吃的東西。",
           "stepId": "cheng-04-s11"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "走了一上午，找個地方坐下來吃午餐吧！",
+          "stepId": "cheng-04-s11-1222-1"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "想起來",
+          "position": "中",
+          "text": "挑一樣有故事的東西帶回去。下午每組有 6 分鐘分享，邊吃邊想想今天最想說的故事。",
+          "stepId": "cheng-04-s11-1222-2"
         },
         {
           "type": "navigation",
@@ -817,7 +887,8 @@
             "label": "還有一件事……",
             "targetChapterId": "cheng-bonus"
           },
-          "stepId": "cheng-end-s01"
+          "stepId": "cheng-end-s01",
+          "letter": "圓"
         }
       ],
       "cardsOnComplete": [],
@@ -869,7 +940,9 @@
               "0e47530e0d44aecb85c33cfd2144ceff813e0fce78519daa12465a9a7a1183e0",
               "091f5c19ae176447b0d6176e432ca39bfb4b28b4ac558ffc57af8e8d0db4cf54",
               "439ebd4260427fc6f76e904f535f887ca4d985a781ef7597e1dd14f97d6a14c4",
-              "c8ab17fba077d833e553e7bb13163b6dbd441e72134980ab81210b789e5b9e93"
+              "c8ab17fba077d833e553e7bb13163b6dbd441e72134980ab81210b789e5b9e93",
+              "0eb06678eacf1ec6ffa89c2feea8162ae64a34cd694c513953fa82afd178866c",
+              "21f3544955154a6906196efc4e6a1f8794964da6ca4d69d460267d6e44b48f68"
             ]
           },
           "stepId": "cheng-bonus-s02"
@@ -898,7 +971,16 @@
               "bc886d9ba4cd249ab190d28af7c147be3f7a4ed7dc7ac94fdf097a21380740ee",
               "9e9fcfeded818a09322b5ad599e77d94f1df15b7bcdfaf4ce4c3a6d97907545c",
               "c8420bda7c43cdd206b52d8174480c94956bd1a0a46c4d45b3c742d016ce4362",
-              "6617419871e06e894d46911b347a30101a24eb19edba798a07a02f9f2621db91"
+              "6617419871e06e894d46911b347a30101a24eb19edba798a07a02f9f2621db91",
+              "e0cabecb42fe1a11399d31957394618ace08cd1fe7aace99bfbccc380dd3659a",
+              "28a43fe9c14ae6d17337485d809433251a5e94411e6c0149e242da546f68bf24",
+              "86e275009ab7cfaed9d842488aae4badf4e82ee260d5d60e480810e94dd757c1",
+              "cd4cf65bf6604bdc41df648ed91081a4d1eeaab9245d1c8c2a4a247d9039a8cc",
+              "e6f61ab2b26a1449057e3e6c3a60b4f7ade97568f82a0ac4a001fbbefac4da55",
+              "032dc1635c5f215f9e5e3ce6de8b573640810159ee1d580f7ab2f249cdacec38",
+              "4a21a27db953f9c94b6a3807fd42040b0f80ce79f4b366309dda54c25d378455",
+              "5503906f32d74774688ab840758238fe04300ced9de011842464d86a8adb8f07",
+              "73cd45587d06e2352d111f7f35c4545d37b99e0108de442495d2d13f1c5c7aa1"
             ]
           },
           "stepId": "cheng-bonus-s03"

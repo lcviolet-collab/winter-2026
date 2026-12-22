@@ -48,8 +48,8 @@ export function visual(asset,options={}){
  const frame=document.createElement('span');frame.className='art-frame';
  frame.append(draw(asset?.placeholder||{},options));
  if(asset?.path&&!options.forcePlaceholder){
-  const img=new Image();img.alt=options.useAlt?(asset.alt||''):'';img.onload=()=>frame.replaceChildren(img);img.onerror=()=>{};img.src=asset.path;
+  const img=new Image();img.alt=options.useAlt?(asset.alt||''):'';img.draggable=false;img.onload=()=>frame.replaceChildren(img);img.onerror=()=>{};img.src=asset.path;
  }
  return frame;
 }
-export function buttonLabel(o){let p=o.image?.placeholder||{};if(p.kind==='button'){return `${p.holes}個洞、${({gold:'金色',silver:'銀色',bronze:'銅色'})[p.rim]||p.rim}邊、${({flower:'有花',none:'無花',stripe:'條紋',heart:'愛心'})[p.motif]||p.motif}`;}if(p.kind==='knot')return `每邊${p.loopsPerSide}圈${typeof p.topPetal==='boolean'?(p.topPetal?'、頂端有花瓣':'、頂端沒有花瓣'):''}、${p.tail==='curved'?'彎尾':'直尾'}`;return o.label||'選項';}
+export function buttonLabel(o){if(o.image?.verifiedPhoto)return '查看圖片';let p=o.image?.placeholder||{};if(p.kind==='button'){return `${p.holes}個洞、${({gold:'金色',silver:'銀色',bronze:'銅色'})[p.rim]||p.rim}邊、${({flower:'有花',none:'無花',stripe:'條紋',heart:'愛心'})[p.motif]||p.motif}`;}if(p.kind==='knot')return `每邊${p.loopsPerSide}圈${typeof p.topPetal==='boolean'?(p.topPetal?'、頂端有花瓣':'、頂端沒有花瓣'):''}、${p.tail==='curved'?'彎尾':'直尾'}`;return o.label||'選項';}

@@ -1,5 +1,5 @@
 // 6-character offline cursor. Includes group, chapter/step, cumulative counts, current hints and alternate flow.
-const RADICES=[7,9,32,32,16,4,2];
+const RADICES=[7,9,64,32,16,4,2];
 function check(s,key){let h=2166136261;for(const x of s+'|'+key){h=Math.imul(h^x.charCodeAt(0),16777619)}return (h>>>0)%36;}
 export function encodeResume(d,key=''){const vals=[d.group-1,d.ci,d.si,d.hints,d.skips,d.revealed,d.alternate?1:0];let n=0;for(let i=0;i<RADICES.length;i++){if(!Number.isInteger(vals[i])||vals[i]<0||vals[i]>=RADICES[i])throw Error('進度碼範圍錯誤');n=n*RADICES[i]+vals[i]}const payload=n.toString(36).toUpperCase().padStart(5,'0');return payload+check(payload,key).toString(36).toUpperCase()}
 export function decodeResume(code,group,key=''){const s=String(code).trim().toUpperCase();if(!/^[0-9A-Z]{6}$/.test(s)||parseInt(s[5],36)!==check(s.slice(0,5),key))return null;let n=parseInt(s.slice(0,5),36),v=[];for(let i=RADICES.length-1;i>=0;i--){v[i]=n%RADICES[i];n=Math.floor(n/RADICES[i])}if(n||v[0]+1!==group)return null;return {group,ci:v[1],si:v[2],hints:v[3],skips:v[4],revealed:v[5],alternate:!!v[6]}}

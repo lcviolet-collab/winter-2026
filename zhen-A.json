@@ -111,12 +111,18 @@
     },
     {
       "id": "c02",
-      "title": "金邊花扣子",
+      "title": "花瓣邊扣子",
       "image": {
-        "path": "assets/zhen/cards/button.webp",
+        "path": "assets/zhen/puzzles/zhen-button-b05.webp",
         "placeholder": {
-          "kind": "button"
-        }
+          "kind": "button",
+          "holes": 4,
+          "rim": "gold",
+          "motif": "flower",
+          "shape": "circle",
+          "baseColor": "#d6b7d8"
+        },
+        "verifiedPhoto": true
       }
     },
     {
@@ -156,7 +162,7 @@
   "collections": [
     {
       "id": "outfit-1972",
-      "title": "1972 年的新娘行頭",
+      "title": "一位新娘的行頭（1972）",
       "requiresCardIds": [
         "c01",
         "c02",
@@ -170,31 +176,25 @@
           "kind": "collection"
         }
       },
-      "label": "旗袍、金邊花扣子、花扣、寬邊帽、洋傘"
+      "label": "旗袍布料、花瓣邊扣子、花扣、寬邊帽、洋傘"
     }
   ],
   "evidence": {
     "id": "zhen-evidence",
     "title": "封印的證據卡",
     "image": {
-      "path": "assets/zhen/cards/evidence-order-form.webp",
-      "placeholder": {
-        "kind": "sealedCard"
-      },
-      "display": "document",
-      "alt": "阿真線的手寫訂製單"
-    },
-    "quote": "我先生那個袋子用了快二十年，我補過好幾次。",
-    "schoolTrace": "補丁用的布，是我國小制服剩下的。",
-    "sealText": "回到出發點，這張卡會派上用場。",
-    "showTeam": true,
-    "showCompletionTime": true,
-    "unlockOn": "perfect",
-    "detailImage": {
       "path": "assets/zhen/cards/evidence-bag-patch.webp",
       "display": "document",
       "alt": "舊棉布補丁與手縫針腳的特寫"
-    }
+    },
+    "quote": "我先生那個袋子用了快二十年，我補過好幾次。",
+    "schoolTrace": "補丁用的布，是我國小制服剩下的。",
+    "sealText": "這張卡不用截圖，也不用印。回到出發點，大家會在大螢幕上再看到它。",
+    "showTeam": true,
+    "showCompletionTime": true,
+    "unlockOn": "perfect",
+    "physicalNote": "📜 那張民國六十一年的訂製單，請收好，帶回出發點。",
+    "letter": "湯"
   },
   "chapterOrder": [
     "zhen-00",
@@ -317,6 +317,22 @@
         {
           "type": "dialogue",
           "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "我小時候在這附近買過一個鉛筆盒，上面印著一隻卡通小狗。我好喜歡，天天帶去學校。",
+          "stepId": "zhen-01-s01-1222-1"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "國小畢業搬家那年，不知道收到哪裡去，就再也找不到了。",
+          "stepId": "zhen-01-s01-1222-2"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
           "expression": "平常",
           "position": "中",
           "text": "店裡有一條綠色的舊布條，上面有兩個地址，一個在台北，一個在高雄。",
@@ -425,7 +441,7 @@
           "speaker": "阿真",
           "expression": "平常",
           "position": "右",
-          "text": "第一樣是布。我們去找布。對了，賣扣子的店今天只開到中午，我們不要走太慢喔。",
+          "text": "第一樣是布，我們先去布行。挑好布，下一站就是扣子了。賣扣子的店今天只開到中午，挑布的時候別太久喔。",
           "stepId": "zhen-01-s10"
         },
         {
@@ -512,13 +528,25 @@
           "inputMode": "free",
           "validation": {
             "method": "minChars",
-            "minNonWhitespaceChars": 2
+            "minNonWhitespaceChars": 1
           },
           "saveResponse": {
             "key": "zhen-02-q01",
             "cardId": "c01"
           },
-          "stepId": "zhen-02-s04"
+          "stepId": "zhen-02-s04",
+          "promptLayout": {
+            "title": "認出要找的布",
+            "sections": [
+              {
+                "steps": [
+                  "從訂製單讀出要找的布（第一章學到要由右往左讀）。",
+                  "進布行說出「我們要做旗袍的布料」，請老闆推薦一匹。",
+                  "再把老闆說的布料名稱輸入。"
+                ]
+              }
+            ]
+          }
         },
         {
           "type": "dialogue",
@@ -544,7 +572,7 @@
         {
           "type": "photoTask",
           "taskId": "真-章2",
-          "text": "用透卡框住老闆推薦的那匹布。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "text": "用透卡框住老闆推薦的那匹布。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
           "uploadUrl": null,
           "requiresUploadToContinue": false,
           "stepId": "zhen-02-s09"
@@ -601,44 +629,52 @@
           "speaker": "阿真",
           "expression": "平常",
           "position": "中",
-          "text": "「扣：四眼、金邊、有花。」四眼，是說有四個洞。",
+          "text": "「扣：四眼、金邊、花瓣邊。」",
           "stepId": "zhen-03-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "四眼，是說有四個洞；花瓣邊，是說邊邊彎彎曲曲，像一朵花。",
+          "stepId": "zhen-03-s03-1222-1"
         },
         {
           "type": "dialogue",
           "speaker": "阿真",
           "expression": "困惑",
           "position": "中",
-          "text": "這間店的扣子，多到數不清。幫我找找，只要三個條件都對得上，就是最好的那枚鈕扣啦！",
+          "text": "這間店的扣子，多到數不清。幫我找找，只要三個條件都對得上，就是最好的那顆鈕扣啦！",
           "stepId": "zhen-03-s04"
         },
         {
           "type": "question",
           "questionId": "zhen-03-q01",
           "questionType": "select",
-          "prompt": "在店裡找到同時「四個洞、金色邊、上面有花」的鈕扣了嗎？從下面九張照片點出它。",
+          "prompt": "在店裡找到同時「四個洞、金色的邊、花瓣邊」的鈕扣了嗎？從下面九張照片點出它。",
           "hints": [
             {
               "speaker": "阿真",
               "expression": "平常",
-              "text": "先找有花的，花的不多。"
+              "text": "先看邊邊：圓圓整整齊齊的不算，要像花瓣一樣彎彎曲曲。"
             },
             {
               "speaker": "阿真",
               "expression": "困惑",
-              "text": "有花的裡面，再看邊是不是金色的。"
+              "text": "花瓣邊的裡面，再看邊是不是金色的。"
             },
             {
               "speaker": "阿真",
               "expression": "平常",
-              "text": "最後數數看洞。兩個洞的不算。"
+              "text": "最後數數看洞，要剛好四個。"
             }
           ],
           "options": [
             {
               "id": "b01",
               "image": {
-                "path": "assets/zhen/puzzles/button-01.webp",
+                "path": "assets/zhen/puzzles/zhen-button-b01.webp",
                 "placeholder": {
                   "kind": "button",
                   "holes": 2,
@@ -646,13 +682,14 @@
                   "motif": "flower",
                   "shape": "circle",
                   "baseColor": "#edc8c6"
-                }
+                },
+                "verifiedPhoto": true
               }
             },
             {
               "id": "b02",
               "image": {
-                "path": "assets/zhen/puzzles/button-02.webp",
+                "path": "assets/zhen/puzzles/zhen-button-b02.webp",
                 "placeholder": {
                   "kind": "button",
                   "holes": 4,
@@ -660,13 +697,14 @@
                   "motif": "flower",
                   "shape": "circle",
                   "baseColor": "#d4ddd0"
-                }
+                },
+                "verifiedPhoto": true
               }
             },
             {
               "id": "b03",
               "image": {
-                "path": "assets/zhen/puzzles/button-03.webp",
+                "path": "assets/zhen/puzzles/zhen-button-b03.webp",
                 "placeholder": {
                   "kind": "button",
                   "holes": 4,
@@ -674,13 +712,14 @@
                   "motif": "none",
                   "shape": "circle",
                   "baseColor": "#e9d3bc"
-                }
+                },
+                "verifiedPhoto": true
               }
             },
             {
               "id": "b04",
               "image": {
-                "path": "assets/zhen/puzzles/button-04.webp",
+                "path": "assets/zhen/puzzles/zhen-button-b04.webp",
                 "placeholder": {
                   "kind": "button",
                   "holes": 2,
@@ -688,13 +727,14 @@
                   "motif": "flower",
                   "shape": "oval",
                   "baseColor": "#d4e0ef"
-                }
+                },
+                "verifiedPhoto": true
               }
             },
             {
               "id": "b05",
               "image": {
-                "path": "assets/zhen/puzzles/button-05.webp",
+                "path": "assets/zhen/puzzles/zhen-button-b05.webp",
                 "placeholder": {
                   "kind": "button",
                   "holes": 4,
@@ -702,13 +742,14 @@
                   "motif": "flower",
                   "shape": "circle",
                   "baseColor": "#d6b7d8"
-                }
+                },
+                "verifiedPhoto": true
               }
             },
             {
               "id": "b06",
               "image": {
-                "path": "assets/zhen/puzzles/button-06.webp",
+                "path": "assets/zhen/puzzles/zhen-button-b06.webp",
                 "placeholder": {
                   "kind": "button",
                   "holes": 4,
@@ -716,13 +757,14 @@
                   "motif": "flower",
                   "shape": "oval",
                   "baseColor": "#c9d6b6"
-                }
+                },
+                "verifiedPhoto": true
               }
             },
             {
               "id": "b07",
               "image": {
-                "path": "assets/zhen/puzzles/button-07.webp",
+                "path": "assets/zhen/puzzles/zhen-button-b07.webp",
                 "placeholder": {
                   "kind": "button",
                   "holes": 4,
@@ -730,13 +772,14 @@
                   "motif": "stripe",
                   "shape": "oval",
                   "baseColor": "#c8dce5"
-                }
+                },
+                "verifiedPhoto": true
               }
             },
             {
               "id": "b08",
               "image": {
-                "path": "assets/zhen/puzzles/button-08.webp",
+                "path": "assets/zhen/puzzles/zhen-button-b08.webp",
                 "placeholder": {
                   "kind": "button",
                   "holes": 2,
@@ -744,13 +787,14 @@
                   "motif": "flower",
                   "shape": "square",
                   "baseColor": "#e4c8a9"
-                }
+                },
+                "verifiedPhoto": true
               }
             },
             {
               "id": "b09",
               "image": {
-                "path": "assets/zhen/puzzles/button-09.webp",
+                "path": "assets/zhen/puzzles/zhen-button-b09.webp",
                 "placeholder": {
                   "kind": "button",
                   "holes": 4,
@@ -758,7 +802,8 @@
                   "motif": "heart",
                   "shape": "square",
                   "baseColor": "#d9cebd"
-                }
+                },
+                "verifiedPhoto": true
               }
             }
           ],
@@ -825,7 +870,7 @@
         {
           "type": "photoTask",
           "taskId": "真-章3",
-          "text": "一隻手掌心放著那顆扣子（徵得同意，拍完放回）。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "text": "一隻手掌心放著那顆扣子（徵得同意，拍完放回）。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
           "uploadUrl": null,
           "requiresUploadToContinue": false,
           "stepId": "zhen-03-s13"
@@ -885,15 +930,15 @@
           "speaker": "阿真",
           "expression": "平常",
           "position": "中",
-          "text": "單子上的「花扣」那一行，沒有寫字，只畫了一個形狀。",
+          "text": "單子上「花扣」那一行，只寫了「一對五十元」。樣子是用畫的，可是紙破了一角，只剩一半。",
           "stepId": "zhen-04-s02"
         },
         {
           "type": "dialogue",
           "speaker": "阿真",
-          "expression": "困惑",
+          "expression": "想起來",
           "position": "中",
-          "text": "而且紙破了一角，形狀只剩一半。",
+          "text": "花扣，也有人叫盤扣。把布裁成細細的布條，縫成一條布繩，再一圈一圈盤出花樣。",
           "stepId": "zhen-04-s03"
         },
         {
@@ -901,8 +946,32 @@
           "speaker": "阿真",
           "expression": "平常",
           "position": "中",
-          "text": "花扣是用布條一圈一圈盤出來的。這間店的門口，就看得到好多種。",
+          "text": "旗袍的領口跟胸前沒有拉鍊，就靠它扣起來。",
           "stepId": "zhen-04-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "所以單子上寫「一對」。一邊盤出一顆小小的布球，一邊留一個圈，扣在一起，才算一副。",
+          "stepId": "zhen-04-s02-1222-4"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "盤得好不好，一眼就看得出來。圈要一樣大，線頭要藏好，左右兩邊要長得一模一樣。",
+          "stepId": "zhen-04-s02-1222-5"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "這間店的門口，就看得到好多種。先去看看，再回來看單子上那一半。",
+          "stepId": "zhen-04-s02-1222-6"
         },
         {
           "type": "question",
@@ -1098,7 +1167,7 @@
       "steps": [
         {
           "type": "system",
-          "text": "老闆娘比較害羞，進店打聲招呼就好，不需要跟她聊天。",
+          "text": "進店請先跟老闆娘問聲好。帽子大多掛得高，想看哪一頂，可以輕聲請老闆娘幫忙，不要自己伸手拿喔。",
           "stepId": "zhen-05-s01"
         },
         {
@@ -1106,7 +1175,7 @@
           "speaker": "阿真",
           "expression": "平常",
           "position": "中",
-          "text": "「帽：寬邊、緞帶、別花。」",
+          "text": "「帽：寬邊、繫緞帶、別一朵花。」",
           "stepId": "zhen-05-s02"
         },
         {
@@ -1282,7 +1351,7 @@
         },
         {
           "type": "navigation",
-          "text": "拍完照再出發。沿瀨南街往北，隔兩間店面就是天揚洋傘。",
+          "text": "拍好帽子再出發。從金樹帽行出來，沿同一側往旁邊走過兩間店面，就是天揚洋傘（瀨南街 158 號）。",
           "stepId": "zhen-05-s11"
         }
       ],
@@ -1338,12 +1407,12 @@
           "speaker": "阿真",
           "expression": "平常",
           "position": "中",
-          "text": "先別急。老闆娘說，要先給我們看一樣東西。",
+          "text": "先別急。你們看店裡那張老工作桌。它跟這間店的故事，老闆娘想先說給我們聽。",
           "stepId": "zhen-06-s03"
         },
         {
           "type": "fieldAction",
-          "text": "老闆娘分享先生修傘的小故事",
+          "text": "大家圍到工作桌旁，聽老闆娘說說這張桌子和先生修傘的故事（約 5 分鐘）。也可以請老闆娘拿出拆傘布用的專用鉗子給大家看看。桌上的東西請不要碰喔。",
           "stepId": "zhen-06-s04"
         },
         {
@@ -1377,7 +1446,7 @@
           "inputMode": "free",
           "validation": {
             "method": "minChars",
-            "minNonWhitespaceChars": 2
+            "minNonWhitespaceChars": 1
           },
           "saveResponse": {
             "key": "zhen-06-q01",
@@ -1395,23 +1464,23 @@
           "speaker": "阿真",
           "expression": "平常",
           "position": "中",
-          "text": "桌子看過了，回來看單子。",
+          "text": "桌子看過了，我們再回來看這張單子。",
           "stepId": "zhen-06-s07"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "阿真",
-          "expression": "平常",
-          "position": "中",
-          "text": "傘的價錢擦掉了。可是最下面的合計還在，其他幾樣也都寫著。",
-          "stepId": "zhen-06-s08"
         },
         {
           "type": "dialogue",
           "speaker": "阿真",
           "expression": "困惑",
           "position": "中",
-          "text": "一把傘多少錢？我想知道，訂這一身的人，把傘看得多重。",
+          "text": "傘那一行，被人擦過。字沒了，價錢也沒了。只有最下面的合計，還好好地留著。",
+          "stepId": "zhen-06-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "擦掉的人，是不想讓人看見嗎？還是……寫了什麼，又捨不得留著。",
           "stepId": "zhen-06-s27"
         },
         {
@@ -1419,8 +1488,24 @@
           "speaker": "阿真",
           "expression": "平常",
           "position": "中",
-          "text": "一樣一樣算，算得出來的。",
+          "text": "布、扣子、花扣、帽子，每一樣都一筆一筆寫得清清楚楚。",
           "stepId": "zhen-06-s28"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "我想知道那把傘值多少。一個要出嫁的人，會把一把傘，看得多重。",
+          "stepId": "zhen-06-s07-1222-5"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "慢慢算，不急。數字會替她說話的。",
+          "stepId": "zhen-06-s07-1222-6"
         },
         {
           "type": "system",
@@ -1484,17 +1569,41 @@
           "stepId": "zhen-06-s31"
         },
         {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "等等。你們手上的是影本，我手上這張，是原本的那一張。",
+          "stepId": "zhen-06-s31-1222-1"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "我把它斜斜地對著光……字是擦掉了，可是鋼筆用力寫過的地方，紙上還留著凹痕。",
+          "stepId": "zhen-06-s31-1222-2"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "困惑",
+          "position": "中",
+          "text": "一個字，一個字……還是從右邊寫過來的。",
+          "stepId": "zhen-06-s31-1222-3"
+        },
+        {
           "type": "system",
-          "text": "被擦掉的字，慢慢浮現出來。",
+          "text": "對著光，擦掉的字留下的凹痕，一點一點看得出來了。",
           "stepId": "zhen-06-s32",
-          "revealText": "傘：破了就補"
+          "revealText": "補就了破　元十九百一：傘"
         },
         {
           "type": "dialogue",
           "speaker": "阿真",
           "expression": "想起來",
           "position": "中",
-          "text": "「傘：破了就補。」",
+          "text": "「傘：一百九十元。破了就補。」",
           "stepId": "zhen-06-s11"
         },
         {
@@ -1512,6 +1621,30 @@
           "position": "中",
           "text": "五十幾年了，這張單子還在。這張桌子，也還在修傘。",
           "stepId": "zhen-06-s13"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "以前的人，東西壞了，第一個想到的不是丟掉，是拿去給人修。",
+          "stepId": "zhen-06-s13-1222-1"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "老闆娘說，這張桌子一年磨掉一層。磨掉的，都是一把一把修好的傘。",
+          "stepId": "zhen-06-s13-1222-2"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "修過的東西，好像會記得，是誰幫它修的。",
+          "stepId": "zhen-06-s13-1222-3"
         },
         {
           "type": "dialogue",
@@ -1566,7 +1699,7 @@
         {
           "type": "photoTask",
           "taskId": "真-章6",
-          "text": "全組和工作桌合照（請老闆娘同意，老闆娘願意入鏡更好）。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "text": "全組和工作桌合照（請老闆娘同意，老闆娘願意入鏡更好）。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
           "uploadUrl": null,
           "requiresUploadToContinue": false,
           "stepId": "zhen-06-s24"
@@ -1591,13 +1724,29 @@
           "type": "dialogue",
           "speaker": "阿真",
           "expression": "平常",
-          "position": "右",
-          "text": "謝謝你們陪我走完這一趟。去吃點東西吧，品果品果就在附近。",
+          "position": "中",
+          "text": "謝謝你們陪我走完這一趟。走了一上午，找個地方坐下來，好好吃頓飯吧。",
           "stepId": "zhen-06-s23"
         },
         {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "吃飯的時候，也幫我想一想：要帶什麼回去？挑一樣有故事的東西，回去說給大家聽。",
+          "stepId": "zhen-06-s23-1222-2"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "下午回到出發點，每一組有 6 分鐘分享。哪一站、哪一句話、哪一張照片最讓你們記得，邊吃邊討論吧。",
+          "stepId": "zhen-06-s23-1222-3"
+        },
+        {
           "type": "navigation",
-          "text": "先和工作桌合照再離開。午餐可到品果品果等推薦店家；13:50 前回到出發點。",
+          "text": "先和工作桌合照再離開。附近小吃很多，選一家坐下來吃午餐、整理照片、挑伴手禮；13:50 前回到出發點。",
           "stepId": "zhen-06-s25"
         }
       ],
@@ -1647,7 +1796,8 @@
             "label": "還有一件事……",
             "targetChapterId": "zhen-bonus"
           },
-          "stepId": "zhen-end-s01"
+          "stepId": "zhen-end-s01",
+          "letter": "湯"
         }
       ],
       "cardsOnComplete": [],
@@ -1701,7 +1851,9 @@
               "ae699af7712c122a927ecc3a90ec3f787847d599856788fbf3d9a76a64e7575e",
               "f8366e7a62f23b1a0e7c2e977aca724b6e7ca361ccbd2e3800d1a3940ebe170f",
               "a62f4b969d16bf8584454654fb97910f4bfd3c5e162f743a83a8c992e2f177bc",
-              "4e602e7ec2a15a7601e707131616d8ba44c4c5e07fe3273d24808b0572458da0"
+              "4e602e7ec2a15a7601e707131616d8ba44c4c5e07fe3273d24808b0572458da0",
+              "7d0d60adbc4589451c29660ab52a680b8715c8dc88f2c81665b8203472777fd6",
+              "2dec6eedf53fd038a583eb4aba18c031c465c3210059f2dc7991445e36c9fd63"
             ]
           },
           "stepId": "zhen-bonus-s02"
@@ -1728,7 +1880,12 @@
               "a6b77a5bb83300e10d189d1f797ab8cae758640120046cd76da10d0877cd4e0b",
               "0cd46cd3f8db4a2a4a70f20dcd6c7f4c52a49be8ac513d44ce2d3c692ed3c6b2",
               "6c0ca7624abb7436a740fa8b891a637e5ef8ba23d4b07571e209bfc16e669322",
-              "a6d61bedc31e3eb31908739ec8a3081621afc88aa8581e4c6c921f5f22939efb"
+              "a6d61bedc31e3eb31908739ec8a3081621afc88aa8581e4c6c921f5f22939efb",
+              "433f59890f29bc51b307af5429788baa45ff343459e528e7a87f076dfb875f6f",
+              "6ff21ffd0ee97dec6549d507e86ab842ce237956d67f4f5df8267daabf4a270a",
+              "bb673a8648133a18f5ec1672a9b5629e1f102f66bc60cc3d4a6777e1bb2b2a77",
+              "d82419e280d4a116438af47fffc8f7611e6a90ae7d84633f051792e8e8233ed2",
+              "c885f38448c0ee8a978303d5707861be3ddcf11357a62b56396a1ba324f4f4ca"
             ]
           },
           "stepId": "zhen-bonus-s03"

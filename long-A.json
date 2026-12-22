@@ -103,7 +103,7 @@
     "id": "long-evidence",
     "title": "封印的證據卡",
     "image": {
-      "path": "assets/long/cards/evidence-workbook-bag.webp",
+      "path": "assets/long/cards/long-evidence.webp",
       "placeholder": {
         "kind": "sealedCard"
       },
@@ -112,11 +112,12 @@
     },
     "quote": "「我三年級畫了一張火車要送我爸，他以前在港邊車站上班。」「那個讀完國小就搬走的鄰居小妹妹，以前我常帶她上學。」",
     "schoolTrace": "美勞簿那一小條上，班級欄還看得到「三年」。",
-    "sealText": "回到出發點，這張卡會派上用場。",
+    "sealText": "這張卡不用截圖，也不用印。回到出發點，大家會在大螢幕上再看到它。",
     "showTeam": true,
     "showCompletionTime": true,
     "unlockOn": "perfect",
-    "detailImage": null
+    "detailImage": null,
+    "letter": "吃"
   },
   "chapterOrder": [
     "long-00",
@@ -183,13 +184,13 @@
         },
         {
           "type": "system",
-          "text": "請拿出任務袋裡的「港邊筆記」「舊照片」和「信封」。信封先不要拆。",
+          "text": "這條路線的解謎道具比較多，都分裝在任務袋裡，袋上標著章節。請等阿隆說到哪一樣，再拿出哪一樣；寫著「最後才拆」的信封，到最後一站才打開。現在先拿出「港邊筆記」和「舊照片」。",
           "stepId": "long-00-s06"
         },
         {
           "type": "observation",
           "optional": true,
-          "text": "看看舊照片上的袋子，跟你們手上的任務袋比一比，哪裡不一樣？",
+          "text": "拿出舊照片，跟你們手上的任務袋比一比：兩個都是有條紋的提袋。照片上那個紅白藍的袋子，仔細看它的提把，多了什麼？",
           "dialogue": {
             "speaker": "阿隆",
             "expression": "平常",
@@ -269,7 +270,7 @@
           "type": "question",
           "questionId": "long-01-q01",
           "questionType": "dial",
-          "prompt": "阿隆身上只有「一個下午的力氣」。每張人物卡寫著那個人有什麼、想要什麼。從力氣開始一路跟人交換，最後換到外國船員的東西。依交換的順序，把人物卡角落的號碼排起來，用密碼鎖轉出來。",
+          "prompt": "阿隆身上只有「一個下午的力氣」（看起點卡）。\n\n🎯 目標：換到外國船員手上的「外國船的明信片」。\n\n每張人物卡寫著那個人「我有」什麼、「我想要」什麼。從力氣開始，一次換一樣，換到明信片為止。依交換的順序，把用到的人物卡角落號碼排起來，用密碼鎖轉出來。",
           "hints": [
             {
               "speaker": "阿隆",
@@ -295,7 +296,19 @@
               "ae69968324e0c77f5f08fc4b8be290de6b949b37d494dded14d76524a80f4485"
             ]
           },
-          "stepId": "long-01-s06"
+          "stepId": "long-01-s06",
+          "promptLayout": {
+            "title": "🎯 目標：換到外國船員手上的「外國船的明信片」。",
+            "sections": [
+              {
+                "steps": [
+                  "阿隆身上只有「一個下午的力氣」（看起點卡）。",
+                  "每張人物卡寫著那個人「我有」什麼、「我想要」什麼。從力氣開始，一次換一樣，換到明信片為止。",
+                  "依交換的順序，把用到的人物卡角落號碼排起來，用密碼鎖轉出來。"
+                ]
+              }
+            ]
+          }
         },
         {
           "type": "dialogue",
@@ -342,7 +355,7 @@
         {
           "type": "photoTask",
           "taskId": "隆-章1",
-          "text": "隊伍和港邊合照，背景要看得到海或船。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "text": "隊伍和港邊合照，背景要看得到海或船。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
           "uploadUrl": null,
           "requiresUploadToContinue": false,
           "stepId": "long-01-s12"
@@ -431,7 +444,7 @@
           "type": "question",
           "questionId": "long-02-q01",
           "questionType": "dial",
-          "prompt": "美勞簿少了一張紙，只剩靠裝訂線的一小條。對照第一頁的目錄，找出被撕掉的那張紙，正面和背面各是第幾頁。把兩個頁碼連起來（例如第 5、6 頁就轉 0506），用密碼鎖轉出來。",
+          "prompt": "美勞簿少了一張紙，只剩靠裝訂線的一小條。翻開封面，對照封面背面的目錄，找出被撕掉的那張紙，正面和背面各是第幾頁。把兩個頁碼連起來（例如第 5、6 頁就轉 0506），用密碼鎖轉出來。",
           "hints": [
             {
               "speaker": "阿隆",
@@ -457,7 +470,19 @@
               "a1bad342604c84b86975cae08bd64c3389c57411ff04839f44e0bcc413956dae"
             ]
           },
-          "stepId": "long-02-s06"
+          "stepId": "long-02-s06",
+          "promptLayout": {
+            "title": "找出被撕掉的那張紙",
+            "sections": [
+              {
+                "steps": [
+                  "美勞簿少了一張紙，只剩靠裝訂線的一小條。",
+                  "翻開封面，對照封面背面的目錄，找出被撕掉的那張紙，正面和背面各是第幾頁。",
+                  "把兩個頁碼連起來（例如第 5、6 頁就轉 0506），用密碼鎖轉出來。"
+                ]
+              }
+            ]
+          }
         },
         {
           "type": "dialogue",
@@ -527,7 +552,7 @@
         },
         {
           "type": "navigation",
-          "text": "往棧貳庫走，路上會經過蓬萊倉庫（只經過）。到了先找地方坐下，這一關要把紙攤開。",
+          "text": "拍完照再出發。不用過馬路，沿著港邊，朝出海口的方向走，就會走到棧貳庫。到了先進去找位子坐下：這一關要把紙攤開，也可以順便吃午餐、挑一樣有故事的伴手禮。（棧貳庫外面也有那隻小狗，看到了幫阿隆拍一張！）",
           "stepId": "long-02-s15"
         }
       ],
@@ -599,7 +624,7 @@
             {
               "speaker": "阿隆",
               "expression": "平常",
-              "text": "先用嘜頭（KH-A 那種）把兩張單上同一種貨對起來。"
+              "text": "看兩張單最左邊的代號，KH-A、KH-B 那種。那叫「嘜（ㄇㄚˋ）頭」，是印在貨箱上的記號。用它把兩張單上同一種貨對起來。"
             },
             {
               "speaker": "阿隆",
@@ -676,7 +701,7 @@
           "type": "question",
           "questionId": "long-03-q02",
           "questionType": "dial",
-          "prompt": "地磅單上，是全部貨物實際秤起來的重量。先算出艙單的總重，跟地磅單比。用差了多少，判斷是哪一種貨真的少了一箱。那種貨一箱幾公斤？用密碼鎖轉出來。",
+          "prompt": "地磅單上，是這批貨全部實際秤起來的重量。薄荷糖少一箱、奶粉多一箱，到底是誰寫錯了？真的少了一箱的那種貨，一箱幾公斤？用密碼鎖轉出來。",
           "hints": [
             {
               "speaker": "阿隆",
@@ -702,7 +727,19 @@
               "c8de5c7302110a54134b60ac4f76a7e7cdc0274fc1203028ef21c1f98416edd1"
             ]
           },
-          "stepId": "long-03-s08"
+          "stepId": "long-03-s08",
+          "promptLayout": {
+            "title": "找出真的少了一箱的貨",
+            "sections": [
+              {
+                "steps": [
+                  "地磅單上，是這批貨全部實際秤起來的重量。",
+                  "薄荷糖少一箱、奶粉多一箱，到底是誰寫錯了？",
+                  "真的少了一箱的那種貨，一箱幾公斤？用密碼鎖轉出來。"
+                ]
+              }
+            ]
+          }
         },
         {
           "type": "dialogue",
@@ -732,7 +769,7 @@
           "type": "question",
           "questionId": "long-03-q03",
           "questionType": "dial",
-          "prompt": "艙單寫著這批薄荷糖的箱號是 3101 到 3110，進倉單記著收到的箱號。找出沒收到的那一箱，再到「碼頭失物紀錄」核對重量，確定是同一箱。把箱號用密碼鎖轉出來。",
+          "prompt": "少掉的那一箱，到底是哪一箱？把箱號用密碼鎖轉出來。",
           "hints": [
             {
               "speaker": "阿隆",
@@ -765,7 +802,7 @@
           "speaker": "阿隆",
           "expression": "感動",
           "position": "中",
-          "text": "三一零四。找到了。卡在船跟碼頭中間，撞凹了。",
+          "text": "三一零四。找到了。卡在船跟碼頭中間，整箱都撞凹了。",
           "stepId": "long-03-s13"
         },
         {
@@ -773,8 +810,16 @@
           "speaker": "阿隆",
           "expression": "平常",
           "position": "中",
-          "text": "撞凹的罐子賣不出去。老闆說：「少年仔，這罐給你，當工錢。」",
+          "text": "打開一看，裡面好幾罐都跟著凹了。凹掉的罐子，賣不出去。",
           "stepId": "long-03-s14"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "老闆說：「少年仔，這箱是你找回來的。這罐給你，當工錢。」",
+          "stepId": "long-03-s13-1222-3"
         },
         {
           "type": "dialogue",
@@ -800,7 +845,7 @@
         {
           "type": "photoTask",
           "taskId": "隆-章3",
-          "text": "隊伍和棧貳庫的老倉庫外牆合照。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "text": "全隊圍著桌上攤開的四張單據合照，把你們破案的樣子拍下來。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
           "uploadUrl": null,
           "requiresUploadToContinue": false,
           "stepId": "long-03-s18"
@@ -809,13 +854,29 @@
           "type": "dialogue",
           "speaker": "阿隆",
           "expression": "平常",
-          "position": "右",
-          "text": "最後一站，上街！這段有點遠，我們搭捷運。",
+          "position": "中",
+          "text": "吃飽了嗎？伴手禮挑好了沒？挑一樣有故事的，回去才說得出來。",
           "stepId": "long-03-s19"
         },
         {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "想起來",
+          "position": "中",
+          "text": "貨上了岸、進了倉，下一步去哪裡？上街！倉庫裡的東西，最後都擺進鹽埕的店裡賣。",
+          "stepId": "long-03-s19-1222-2"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "最後一站，回鹽埕，去我小時候全高雄最時髦的地方：以前叫國際商場，現在叫銀座聚場。有點遠，我們搭捷運。",
+          "stepId": "long-03-s19-1222-3"
+        },
+        {
           "type": "navigation",
-          "text": "拍完照再出發。步行約 500 公尺到捷運哈瑪星站，搭一站到鹽埕埔站，再走約 300 公尺到銀座聚場（五福四路 260 巷）。累了一定搭車；體力好的也可以沿七賢路走約 1 公里。",
+          "text": "吃飽、挑好伴手禮再出發。步行約 500 公尺到捷運哈瑪星站，搭一站到鹽埕埔站；出站後沿五福四路走約 300 公尺，在「鴨肉珍」旁邊的巷口（五福四路 260 巷）轉進去，就是有棚頂的長廊。入口很低調，別錯過。累了一定搭車；體力好的也可以沿七賢路走約 1 公里。",
           "stepId": "long-03-s20"
         }
       ],
@@ -853,8 +914,16 @@
           "speaker": "阿隆",
           "expression": "想起來",
           "position": "中",
-          "text": "到了。以前叫國際商場。我小時候，這裡是全高雄最時髦的地方。",
+          "text": "到了。以前叫國際商場。",
           "stepId": "long-04-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "我很小的時候，還趕上它熱鬧的尾巴。大人常說，再早幾年，這裡是全高雄最時髦的地方。",
+          "stepId": "long-04-s01-1222-2"
         },
         {
           "type": "dialogue",
@@ -874,8 +943,16 @@
         },
         {
           "type": "fieldAction",
-          "text": "在聚場門口找一塊老招牌，大家一起唸出上面的字。（樓上有住戶，請不要進入迴廊和樓梯）",
+          "text": "走進一樓長廊，抬頭看看挑高的棚頂。銀座聚場門口上方，有一塊斑駁的舊招牌，大家一起唸出上面的字。一樓可以自由走；樓上有住戶和民宿，請不要上樓，說話小聲一點。",
           "stepId": "long-04-s04"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "想起來",
+          "position": "中",
+          "text": "「新萬全旗袍店」……那塊招牌還在。聽大人說，以前要辦喜事的人，都會來鹽埕訂做衣服。",
+          "stepId": "long-04-s04-1222-1"
         },
         {
           "type": "dialogue",
@@ -919,7 +996,7 @@
           "questionId": "long-04-q01",
           "questionType": "input",
           "inputMode": "free",
-          "prompt": "明信片背面寫著：「小妹，這罐糖是坐船從很遠的地方來的。等你哪天回來，我」，寫到這裡就停了。大家討論看看：十六歲的阿隆，後面想寫什麼？把你們的答案打進來。（沒有標準答案）",
+          "prompt": "明信片背面寫到「等你哪天回來，我……」就停了，後面還有一個字，被劃掉了。大家討論看看：十六歲的阿隆，後面想寫什麼？把你們的答案打進來。（沒有標準答案）",
           "hints": [
             {
               "speaker": "阿隆",
@@ -934,14 +1011,26 @@
             {
               "speaker": "阿隆",
               "expression": "平常",
-              "text": "寫兩個字以上就可以。"
+              "text": "寫一個字以上就可以。"
             }
           ],
           "validation": {
             "method": "minChars",
-            "minNonWhitespaceChars": 2
+            "minNonWhitespaceChars": 1
           },
-          "stepId": "long-04-s10"
+          "stepId": "long-04-s10",
+          "promptLayout": {
+            "title": "阿隆想寫什麼？",
+            "sections": [
+              {
+                "steps": [
+                  "明信片背面寫到「等你哪天回來，我……」就停了，後面還有一個字，被劃掉了。",
+                  "大家討論看看：十六歲的阿隆，後面想寫什麼？",
+                  "把你們的答案打進來。（沒有標準答案）"
+                ]
+              }
+            ]
+          }
         },
         {
           "type": "dialogue",
@@ -964,8 +1053,16 @@
           "speaker": "阿隆",
           "expression": "想起來",
           "position": "中",
-          "text": "罐蓋上那隻狗，是我畫的。她那時候很喜歡一隻卡通小狗，我畫不像。",
+          "text": "罐蓋上那隻狗，是我拿麥克筆自己畫上去的。",
           "stepId": "long-04-s13"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "她那時候很喜歡一隻卡通小狗。我想讓這罐糖，看起來像專門給她的……可是我畫不像，哈。",
+          "stepId": "long-04-s13-1222-2"
         },
         {
           "type": "dialogue",
@@ -1007,7 +1104,7 @@
         {
           "type": "photoTask",
           "taskId": "隆-章4",
-          "text": "一位隊員拿著明信片和鐵罐，背景是銀座聚場的門口或老招牌（不要拍到住戶）。請記得拍照留存，上傳到自己小組的雲端空間。",
+          "text": "一位隊員拿著明信片和鐵罐，背景是銀座聚場的門口或老招牌（不要拍到住戶）。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
           "uploadUrl": null,
           "requiresUploadToContinue": false,
           "stepId": "long-04-s19"
@@ -1016,13 +1113,29 @@
           "type": "dialogue",
           "speaker": "阿隆",
           "expression": "平常",
-          "position": "左",
-          "text": "好啦，走那麼多路，肚子餓了吧？這附近好吃的很多。記得帶一樣有故事的東西回去。",
+          "position": "中",
+          "text": "好啦，任務完成！走那麼多路，熱了吧？鹽埕有好幾家老冰店，吃支冰再回去，就當是冰店阿婆請客，哈。",
           "stepId": "long-04-s20"
         },
         {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "想起來",
+          "position": "中",
+          "text": "伴手禮還沒挑的，這附近也買得到。記得挑一樣有故事的，帶回去。",
+          "stepId": "long-04-s20-1222-2"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿隆",
+          "expression": "平常",
+          "position": "中",
+          "text": "下午每一組有 6 分鐘分享。換你試試看：今天哪一站、哪一句話，最想說給大家聽？路上想一想。",
+          "stepId": "long-04-s20-1222-3"
+        },
+        {
           "type": "navigation",
-          "text": "拍完照，午餐在銀座、堀江一帶。13:50 前回到出發點。",
+          "text": "拍完照，想吃冰、還沒買伴手禮的，在鹽埕逛一下再走回出發點，13:50 前到就好。",
           "stepId": "long-04-s21"
         }
       ],
@@ -1059,7 +1172,8 @@
             "label": "還有一件事……",
             "targetChapterId": "long-bonus"
           },
-          "stepId": "long-end-s01"
+          "stepId": "long-end-s01",
+          "letter": "吃"
         }
       ],
       "cardsOnComplete": [],
@@ -1112,7 +1226,7 @@
               "df18e85c1deefed96318416315b581c16cc460aa5fc4aa0a7f005fd15eaa5a87",
               "bdf6cbc76c2a0cc48a6ac8fc5767b3560148fd0f5ff8d8cfbf6252060bbc0321",
               "edeb552bbdcae3372fb6468f9e514dd5957178c508ac5d1017fd6e5afcfc7fd8",
-              "a122631dc1eaf52dbd216a095e293bb19012dbc58468f7650f43ba4edc6a98a2",
+              "a12\u0032631dc1eaf52dbd216a095e293bb19012dbc58468f7650f43ba4edc6a98a2",
               "6f9cb11ae2a27cd831be3d08ca5128e0b8e410abc61e3b08677220f268d327ae",
               "b9902bf9069deead3d27d5b80169b1a848d28c11be68d21704e2036f18c2be02",
               "5e5a13f2901e51c67e1f0c715b6c8b4e6f11c2d2a22fb6b0b1ecb146deeffee4"

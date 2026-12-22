@@ -1,7 +1,8 @@
-import {normalize,validate,buildChapters,createChapterHistory,createTapGuard,turnDigit,hatLayers,getSlotLabels,wrongFeedback,alternateStep} from './engine.js';
-import {illustratedSlots,timedChecklist,memoryReveal} from './extra.js';
-import {draw,visual,buttonLabel} from './art.js';
-import {encodeResume,decodeResume,chapterNumber,skipEligible,createRevealPoller} from './session.js';
+import {normalize,validate,buildChapters,createChapterHistory,createTapGuard,turnDigit,hatLayers,getSlotLabels,wrongFeedback,alternateStep} from './engine.js?v=0.3.2';
+import {illustratedSlots,timedChecklist,memoryReveal,bowlTable,bowlReview,deriveBowlSolution} from './extra.js?v=0.3.2';
+import {draw,visual,buttonLabel} from './art.js?v=0.3.2';
+import {encodeResume,decodeResume,chapterNumber,skipEligible,createRevealPoller} from './session.js?v=0.3.2';
+console.info('冬藏 2026｜v0.3.2');
 const $=id=>document.getElementById(id), main=$('main'), modal=$('modal'), mc=$('modalContent');
 let script,chapters,ci=0,si=0,items=new Set(),responses={},hintLog={},correct=new Set(),state={},timer=null,typing=false,previewJump=false,completedAt=null,lastPose='中';
 let config={},reporter=null,team='',group=0,captainKey='',runMode='member',selection={},checklists={},countdownTimer=null,reportedEnd=new Set(),skips=0,hintOffset=0,revealPoller=null,truth=null; 
@@ -14,17 +15,40 @@ function syncStatus(info){const status=$('syncStatus');if(!status)return;status.
 
 const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x};
 const b=(text,action,cls='')=>{let x=el('button',cls,text);x.type='button';x.onclick=action;return x};
-const chapter=()=>chapters[ci],step=()=>alternateStep(chapter(),chapter().steps[si],selection[chapter().id]==='alternate'),cardBy=id=>script.cards.find(c=>c.id===id);
+const chapter=()=>chapters[ci],step=()=>personalizedStep(alternateStep(chapter(),chapter().steps[si],selection[chapter().id]==='alternate')),cardBy=id=>script.cards.find(c=>c.id===id);
+function illustration(asset){const f=el('figure','inline-illustration');f.append(visual(asset,{useAlt:true}));if(asset.caption)f.append(el('figcaption','',asset.caption));return f}
+function letterLine(letter){
+ const box=el('div','letter-line');
+ const claim=el('p','letter-claim');
+ claim.append(el('span','','你們找到了一個字：「'),el('strong','letter-character',letter),el('span','','」。'));
+ box.append(claim,el('p','letter-return','回到出發點，它會派上用場。'));
+ return box;
+}
+// Keep the last four meaningful characters and their closing punctuation together.
+ // This also prevents two-character widows on browsers without text-wrap balancing.
+function evidenceQuote(text){
+ const quote=el('blockquote');
+ for(const [i,line] of String(text).split('\n').entries()){
+  if(i)quote.append('\n');
+  const para=el('span','evidence-paragraph'),chars=Array.from(line);
+  let start=chars.length,count=0;
+  while(start>0&&count<4){if(/[\p{L}\p{N}]/u.test(chars[--start]))count++}
+  para.append(chars.slice(0,start).join(''),el('span','evidence-tail',chars.slice(start).join('')));
+  quote.append(para)
+ }
+ return quote
+}
+function personalizedStep(s){const x=s.responseVariant;if(x&&x.containsAny.some(a=>String(responses[x.key]||'').includes(a)))return {...s,text:x.text};return s}
 function clearTyping(){if(timer)clearInterval(timer);timer=null;typing=false}
 
 function advance(){clearTyping();if(si+1<chapter().steps.length)si++;else if(ci+1<chapters.length){const done=chapter();for(let id of done.cardsOnComplete||[])items.add(id);ci++;si=0;history.reset();}else return;state={};render();}
 
 function scrollTop(){window.scrollTo(0,0);}
-function updateHeader(){const c=chapter();$('progressTitle').textContent=c.title;$('progressBar').setAttribute('aria-valuemin','0');$('progressBar').setAttribute('aria-valuemax',String(chapters.length));$('progressBar').setAttribute('aria-valuenow',String(ci+1));$('progressBar').firstElementChild.style.width=((ci+1)/chapters.length*100)+'%';$('bagCount').textContent=items.size;$('version').textContent='引擎 v0.3.0｜劇本 v'+script.contentVersion;updateHistoryControls();}
+function updateHeader(){const c=chapter();$('progressTitle').textContent=c.title;$('progressBar').setAttribute('aria-valuemin','0');$('progressBar').setAttribute('aria-valuemax',String(chapters.length));$('progressBar').setAttribute('aria-valuenow',String(ci+1));$('progressBar').firstElementChild.style.width=((ci+1)/chapters.length*100)+'%';$('bagCount').textContent=items.size;$('version').textContent='引擎 v0.3.2｜劇本 v'+script.contentVersion;updateHistoryControls();}
 function panel(title,eyebrow){const p=el('section','panel');if(eyebrow)p.append(el('div','eyebrow',eyebrow));if(title)p.append(el('h1','',title));main.append(p);return p;}
 function next(p,label='下一步'){p.append(b(label,()=>{if(!modal.open&&tapGuard.allow())advance()},'block'))}
-function stage(s,{portrait=true}={}){const st=el('div','stage');const activeBackground=(selection[chapter().id]==='alternate'?chapter().alternateFlow?.background:undefined)||chapter().background;const placeholder=activeBackground?.placeholder;const color=placeholder?.kind==='plainColor'&&typeof placeholder.color==='string'&&/^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(placeholder.color)?placeholder.color:null;if(color){st.classList.add('stage-plain-placeholder');st.style.setProperty('--stage-placeholder-color',color)}const bgPath=activeBackground?.path||(!color?chapter().background?.path||'assets/zhen/backgrounds/preview-street.webp':null);if(bgPath){const bg=new Image();bg.className='stage-bg';bg.alt='';bg.onerror=()=>bg.remove();st.append(bg);bg.src=bgPath;}let loc=selection[chapter().id]==='alternate'?(chapter().alternateFlow.location||chapter().location):chapter().location;if(loc)st.append(el('div','stage-location',loc));if(!portrait){st.classList.add('ending-stage');main.append(st);return st}let pos=s.position||lastPose;lastPose=pos;const wrap=el('div','portrait-wrap '+({左:'left',右:'right'}[pos]||''));const im=new Image();im.className='portrait';im.alt=script.npc.name;im.src=script.npc.portraits[s.expression||'平常']?.path||script.npc.portraits['平常'].path;im.onerror=()=>{const ph=el('div','portrait-placeholder');ph.append(el('strong','',script.npc.name),el('small','','立繪待替換'));im.replaceWith(ph)};wrap.append(im);st.append(wrap);main.append(st);return st}
-function dialogue(s){const st=stage(s);let p=el('section','story');p.append(el('div','nameplate',s.speaker));const t=el('div','dialogue-text');p.append(t);const row=el('div','next-row');const help=el('span','tap-help','點畫面可快轉');const n=b('下一句',handle);row.append(help,n);p.append(row);main.append(p);let chars=Array.from(s.text),idx=0;function complete(){clearTyping();t.textContent=s.text;help.textContent='點畫面繼續';n.textContent='下一句'}
+function stage(s,{portrait=true}={}){const st=el('div','stage');const activeBackground=(selection[chapter().id]==='alternate'?chapter().alternateFlow?.background:undefined)||chapter().background;const placeholder=activeBackground?.placeholder;const color=placeholder?.kind==='plainColor'&&typeof placeholder.color==='string'&&/^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(placeholder.color)?placeholder.color:null;if(color){st.classList.add('stage-plain-placeholder');st.style.setProperty('--stage-placeholder-color',color)}const bgPath=activeBackground?.path||(!color?chapter().background?.path||'assets/zhen/backgrounds/preview-street.webp':null);if(bgPath){const bg=new Image();bg.className='stage-bg';bg.alt='';bg.onerror=()=>bg.remove();st.append(bg);bg.src=bgPath;}let loc=selection[chapter().id]==='alternate'?(chapter().alternateFlow.location||chapter().location):chapter().location;if(loc)st.append(el('div','stage-location',loc));if(!portrait){st.classList.add('ending-stage');main.append(st);return st}let pos=s.position||lastPose;lastPose=pos;const wrap=el('div','portrait-wrap '+({左:'left',右:'right'}[pos]||''));const im=new Image();im.className='portrait';im.alt=script.npc.name;const expr=s.expression||'平常',fallback={'感動':['想起來','平常'],'困惑':['平常'],'想起來':['平常'],'平常':[]};const exprs=[...new Set([expr,...(fallback[expr]||['平常']),'平常'])];const available=exprs.map(x=>script.npc.portraits[x]?.path).filter(Boolean);let pi=0;im.onerror=()=>{pi++;if(pi<available.length)im.src=available[pi];else im.remove()};if(available.length)im.src=available[0];wrap.append(im);st.append(wrap);main.append(st);return st}
+function dialogue(s){const st=stage(s);let p=el('section','story');if(s.illustration){st.classList.add('stage-with-illustration');const art=illustration(s.illustration);art.classList.add('dialogue-illustration');main.append(art);p.classList.add('illustrated-story')}p.append(el('div','nameplate',s.speaker));const t=el('div','dialogue-text');p.append(t);const row=el('div','next-row');const help=el('span','tap-help','點畫面可快轉');const n=b('下一句',handle);row.append(help,n);p.append(row);main.append(p);let chars=Array.from(s.text),idx=0;function complete(){clearTyping();t.textContent=s.text;help.textContent='點畫面繼續';n.textContent='下一句'}
 function handle(){if(modal.open||!tapGuard.allow())return;if(typing)complete();else advance()};p.addEventListener('click',e=>{if(!e.target.closest('button'))handle()});st.onclick=handle;if(matchMedia('(prefers-reduced-motion: reduce)').matches){complete()}else{typing=true;n.textContent='顯示整句';timer=setInterval(()=>{idx=Math.min(chars.length,idx+1);t.textContent=chars.slice(0,idx).join('');if(idx>=chars.length)complete();},24)}}
 function cardNode(card,allowFlip=true){
  const n=el('article','item-card'),face=el('div','card-face');n.append(face);
@@ -46,7 +70,7 @@ function updateHistoryControls(){
 }
 function recordStep(s){
  const labels={dialogue:s.speaker,system:'系統提示',navigation:'前往指引',fieldAction:'現地任務',observation:'自由觀察',photoTask:'拍照任務'};
- if(labels[s.type]&&s.text)history.record({id:s.stepId,stepId:s.stepId,kind:s.type,label:labels[s.type],text:s.type==='photoTask'?(inlinePhotoReminder(s)?s.text:s.text+'\n'+photoReminder()):s.revealText?s.text+'\n'+s.revealText:s.text});
+ if(labels[s.type]&&s.text)history.record({id:s.stepId,stepId:s.stepId,kind:s.type,label:labels[s.type],text:s.type==='photoTask'?(s.text+'\n'+photoReminder()):s.revealText?s.text+'\n'+s.revealText:s.text});
  if(s.type==='observation'&&s.dialogue?.text)history.record({id:s.stepId+':dialogue',stepId:s.stepId,kind:'dialogue',label:s.dialogue.speaker,text:s.dialogue.text});
 }
 function historyEntry(entry){
@@ -81,36 +105,57 @@ function render(){clearTyping();if(countdownTimer)clearInterval(countdownTimer);
  if(flow&&s.stepId===flow.triggerStepId&&!selection[chapter().id]){updateHeader();const p=panel(flow.prompt);for(const [key,label] of [['normal',flow.normalLabel],['alternate',flow.alternateLabel]])p.append(b(label,()=>{selection[chapter().id]=key;render()},'block'));return}
  recordStep(s);updateHeader();
  if(s.type==='timedChecklist'){const p=panel(s.title);const data=loadChecklist(s);timedChecklist(s,p,data,{el,b,save:()=>saveChecklist(s,data),photoReminder:photoReminder(),advance:count=>{data.count=count;advance()},onHints:n=>{hintLog[s.stepId]=n;saveCheckpoint()},onTick:t=>countdownTimer=t});return}
- if(s.type==='memoryReveal'){const p=panel(s.title);memoryReveal(s,p,{el,b,photoReminder:photoReminder(),advance,state,onResponse:(id,value)=>{responses[s.stepId+':'+id]=value.trim()}});return}
+ if(s.type==='memoryReveal'){const p=panel(s.title);memoryReveal(s,p,{el,b,photoReminder:photoReminder(),checklistValues:checklists[chapter().steps.find(x=>x.type==='timedChecklist')?.stepId]?.values||{},advance,state,onResponse:(id,value)=>{responses[s.stepId+':'+id]=value.trim()}});return}
  if(s.type==='dialogue'){dialogue(s);return}
  if(s.type==='question'){question(s);return}
  if(s.type==='awardCard'){items.add(s.cardId);saveCheckpoint();updateHeader();let p=panel('獲得道具','收進背包');let a=el('div','award');a.append(cardNode(cardBy(s.cardId)));p.append(a);next(p,'收下，繼續');return}
  if(s.type==='showBackpack'){const p=panel('翻看道具卡','背包');p.append(el('p','',s.text));const cs=el('div','cards');for(let id of s.cardIds){let card=cardBy(id);if(card&&items.has(id)){let n=cardNode(card);n.lastElementChild.click();cs.append(n)}}p.append(cs);next(p);return}
- if(s.type==='photoTask'){const inline=inlinePhotoReminder(s);const p=panel('拍照任務',inline?undefined:s.taskId);p.append(el('div','photo-header','📷'),el('p','',s.text));if(!inline)p.append(el('p','note photo-reminder',photoReminder()));next(p,'繼續');return}
- if(s.type==='system'&&s.revealText){const p=panel('');p.append(el('p','reveal-caption',s.text));const card=el('div','evidence reveal-card');card.append(el('h1','reveal-text',s.revealText));p.append(card);next(p,'繼續');return}
+ if(s.type==='photoTask'){const p=panel('拍照任務');p.append(el('div','photo-header','📷'),el('p','',s.text),el('p','note photo-reminder',photoReminder()));next(p,'繼續');return}
+ if(s.type==='system'&&s.revealText){const p=panel('');p.append(el('p','reveal-caption',s.text));const card=el('div','evidence reveal-card');const rt=el('h1','reveal-text');if(script.routeId==='zhen'){const chars=Array.from(s.revealText);for(const [i,c] of chars.entries()){const span=el('span','reveal-glyph',c);span.style.setProperty('--delay',String((chars.length-1-i)*85)+'ms');rt.append(span)}}else rt.textContent=s.revealText;card.append(rt);p.append(card);next(p,'繼續');return}
  if(s.type==='observation'){const p=panel('自由觀察');p.append(el('p','',s.text));if(s.dialogue){const qb=el('div','hintbox');qb.append(el('b','',s.dialogue.speaker),el('div','',s.dialogue.text));p.append(qb);}next(p,'繼續');return}
  if(s.type==='collectionReveal'){let col=script.collections.find(x=>x.id===s.collectionId);const p=panel(col.title,'道具集合');p.append(el('p','',col.label));const cs=el('div','cards');for(let id of col.requiresCardIds){if(items.has(id))cs.append(cardNode(cardBy(id),false));}p.append(cs);next(p);return}
- if(s.type==='ending'){const isPerfect=s.status==='perfect';if(!isPerfect&&chapter().background)stage(s,{portrait:false});const p=panel(isPerfect?'完美過關':s.title,isPerfect?'彩蛋完成':'正常過關');p.classList.add('ending');if(s.paragraphs)for(let t of s.paragraphs)p.append(el('p','',t));if(isPerfect){const all=chapter().steps.filter(x=>x.type==='question').every(q=>correct.has(q.questionId));if(!all){p.append(el('p','','尚未完成全部彩蛋題。'));return}completedAt=new Date();reportEnding('perfect');p.append(el('p','','彩蛋題全部答對！'));next(p,'查看封印的證據卡')}else{reportEnding('normal');next(p,s.nextButton?.label||'繼續')}return}
- if(s.type==='sealedEvidence'){let e=script.evidence;let p=panel(e.title,'完美過關');const a=el('div','evidence');const mainArt=visual(e.image,{useAlt:!!e.image?.alt});if(e.image?.display==='document')mainArt.classList.add('evidence-document');a.append(mainArt);if(e.detailImage?.path){const detail=visual(e.detailImage,{useAlt:true});detail.classList.add('evidence-detail');if(e.detailImage.display==='document')detail.classList.add('evidence-document');a.append(detail)}if(e.quote?.trim())a.append(el('blockquote','',e.quote));if(e.schoolTrace?.trim())a.append(el('blockquote','',e.schoolTrace));a.append(el('p','seal-copy',e.sealText));p.append(a,el('p','preview-label','組別：'+(team&&runMode!=='preview'?team:'單機預覽')),el('p','preview-label','完成時間：'+(completedAt||new Date()).toLocaleString('zh-TW',{hour12:false,timeZone:'Asia/Taipei'})));return}
- const title={system:'任務提示',navigation:'前往下一站',fieldAction:'現地任務'}[s.type]||'任務提示';const p=panel(title);p.append(el('p','',s.text||''));next(p,s.type==='navigation'?'已抵達，繼續':'繼續');
+ if(s.type==='ending'){const isPerfect=s.status==='perfect';if(!isPerfect&&chapter().background)stage(s,{portrait:false});const p=panel(isPerfect?'完美過關':s.title,isPerfect?'彩蛋完成':'正常過關');p.classList.add('ending');if(s.paragraphs)for(let t of s.paragraphs)p.append(el('p','',t));if(!isPerfect&&s.letter)p.append(letterLine(s.letter));if(isPerfect){const all=chapter().steps.filter(x=>x.type==='question').every(q=>correct.has(q.questionId));if(!all){p.append(el('p','','尚未完成全部彩蛋題。'));return}completedAt=new Date();reportEnding('perfect');p.append(el('p','','彩蛋題全部答對！'));next(p,'查看封印的證據卡')}else{reportEnding('normal');next(p,s.nextButton?.label||'繼續')}return}
+ if(s.type==='sealedEvidence'){
+  const e=script.evidence,p=panel(e.title,'完美過關');p.classList.add('sealed-panel');
+  const card=el('div','evidence sealed-evidence evidence-route-'+script.routeId),content=el('div','sealed-content');
+  const art=visual(e.image,{useAlt:true});art.classList.add('evidence-photo');content.append(art);
+  if(e.quote?.trim())content.append(evidenceQuote(e.quote));
+  const nonDialogueTrace=script.routeId==='long';
+  if(e.schoolTrace?.trim()&&!nonDialogueTrace)content.append(evidenceQuote(e.schoolTrace));
+  card.append(content);
+  const info=el('div','sealed-info');
+  if(e.letter)info.append(letterLine(e.letter));
+  if(nonDialogueTrace&&e.schoolTrace?.trim())info.append(el('p','evidence-trace',e.schoolTrace));
+  if(e.physicalNote)info.append(el('p','physical-note',e.physicalNote));
+  info.append(el('p','seal-copy',e.sealText));
+  p.append(card,info);return
+ }
+ const title={system:'任務提示',navigation:'前往下一站',fieldAction:'現地任務'}[s.type]||'任務提示';const p=panel(title);if(s.textLayout)appendSections(p,s.textLayout);else p.append(el('p','',s.text||''));next(p,s.type==='navigation'?'已抵達，繼續':'繼續');
 }
-function question(q){const p=panel('',chapter().kind==='bonus'?'彩蛋題':'解謎');p.classList.add('question');const heading=el('h1','',state.alternate?q.alternatePrompt.text:q.prompt);p.append(heading);if(q.clues?.length){const cs=el('div','question-clues');for(const clue of q.clues)cs.append(el('p','',clue));p.append(cs)}let answerArea=el('div','answer');p.append(answerArea);let feedback=el('div','feedback');feedback.setAttribute('role','status');let hints=el('div','');let skipArea=el('div','controls');let controls=el('div','controls');p.append(feedback,controls,hints,skipArea);
+function appendSections(parent,sections){
+ const box=el('div','structured-copy');for(const section of sections){const block=el('section','copy-section');
+ if(section.heading)block.append(el('h2','copy-heading',section.heading));
+ for(const [key,tag] of [['steps','ol'],['bullets','ul']])if(section[key]){const list=el(tag,'copy-list');for(const item of section[key])list.append(el('li','',item));block.append(list)}
+ if(section.text)block.append(el('p','',section.text));if(section.warning)block.append(el('p','copy-warning',section.warning));box.append(block)
+ }parent.append(box);
+}
+function question(q){const p=panel('',chapter().kind==='bonus'?'彩蛋題':'解謎');p.classList.add('question');const isBowl=q.presentation==='bowlTable';if(isBowl)p.classList.add('bowl-question');const layout=state.alternate?null:q.promptLayout;const heading=el('h1','',state.alternate?q.alternatePrompt.text:layout?.title||q.prompt);p.append(heading);if(layout)appendSections(p,layout.sections);if(q.illustration)p.append(illustration(q.illustration));if(q.reviewQuestionId)appendBowlReview(q,p);if(q.clues?.length){const cs=el(isBowl?'details':'div','question-clues'+(isBowl?' bowl-clues':''));if(isBowl)cs.append(el('summary','','琴姨說過的話（點開看）'));for(const clue of q.clues)cs.append(el('p','',clue));p.append(cs)}let answerArea=el('div','answer');p.append(answerArea);let feedback=el('div','feedback');feedback.setAttribute('role','status');let hints=el('div','');let skipArea=el('div','controls');let controls=el('div','controls');p.append(feedback,controls,hints,skipArea);
  if(state.value===undefined){state.value=q.questionType==='dial'?Array(q.digits).fill('0'):q.questionType==='drag'?(q.interactionMode==='orderedSlots'?Array(q.slotCount).fill(null):[]):''}if(!state.revealed)state.revealed=0;
  function say(t){feedback.textContent=t;feedback.classList.remove('success')}
  const questionState=state;
  const submit=b('確認答案',async()=>{
   if(state!==questionState||questionState.pending)return;
   const val=Array.isArray(questionState.value)?[...questionState.value]:questionState.value;
-  const empty=q.questionType==='drag'?(q.interactionMode==='set'?val.length!==q.requiredCount:val.some(x=>!x)):q.questionType==='select'?!val:q.questionType==='dial'?val.some(x=>!/^\d$/.test(x)):!(q.validation.method==='minChars'&&q.validation.minNonWhitespaceChars===0)&&!normalize(val);
-  if(empty){say(q.questionType==='drag'?'請先完成放置。':'請先填寫或選擇答案。');return}
+  const empty=q.questionType==='drag'?(q.interactionMode==='set'?val.length!==q.requiredCount:val.some(x=>!x)):q.questionType==='select'?!val:q.questionType==='dial'?val.some(x=>!/^\d$/.test(x)):q.validation.method==='minChars'?!normalize(val).replace(/[\p{P}\p{S}]/gu,''):!normalize(val);
+  if(empty){say(q.validation.method==='minChars'?'隨便寫一點也可以喔！':q.questionType==='drag'?'請先完成放置。':'請先填寫或選擇答案。');return}
   questionState.pending=true;submit.disabled=true;
   try{
    const pass=await validate(q.validation,q.questionType==='dial'?val.join(''):val,script.answerValidation.salt,q.questionId);
    if(state!==questionState)return;
-   if(pass){history.sealQuestion();if(modal.open)modal.close();correct.add(q.questionId);if(q.saveResponse)responses[q.saveResponse.key]=String(val).trim();if(chapter().kind==='bonus'&&chapter().steps.filter(x=>x.type==='question').every(x=>correct.has(x.questionId)))reportEnding('perfect');advance();return}
+   if(pass){if(q.presentation==='bowlTable')responses[q.questionId]=val;history.sealQuestion();if(modal.open)modal.close();correct.add(q.questionId);if(q.saveResponse)responses[q.saveResponse.key]=String(val).trim();if(chapter().kind==='bonus'&&chapter().steps.filter(x=>x.type==='question').every(x=>correct.has(x.questionId)))reportEnding('perfect');advance();return}
    const custom=await wrongFeedback(q.incorrectFeedback,q.questionType==='dial'?val.join(''):val,script.answerValidation.salt,q.questionId,q.validation.normalization);if(state!==questionState)return;const reaction=custom||q.defaultIncorrectFeedback;say(reaction?(reaction.speaker?reaction.speaker+'：':'')+reaction.text:'再試一次');
   }catch(e){if(state===questionState)say('答案比對暫時無法使用，請重新試一次。')}
-  finally{questionState.pending=false;submit.disabled=false}
+  finally{questionState.pending=false;submit.disabled=q.presentation==='bowlTable'&&questionState.value.some(x=>!x)}
  },'block');
  function updateHints(){hints.replaceChildren();if(state.revealed){const box=el('div','hintbox');for(let hint of q.hints.slice(0,state.revealed)){box.append(el('b','',hint.speaker),el('div','',hint.text))}hints.append(box)}hintBtn.disabled=state.revealed>=q.hints.length;hintBtn.textContent=q.hints.length===0?'本題沒有提示':state.revealed>=q.hints.length?'提示已全部顯示':`我需要提示（${state.revealed}/${q.hints.length}）`;skipArea.replaceChildren();if(skipEligible(chapter(),q,state.revealed)){skipArea.append(b('活動協助',showHelp,'block secondary'));const skip=el('input');skip.type='text';skip.inputMode='numeric';skip.placeholder='輸入跳關碼';skip.autocomplete='off';skip.setAttribute('aria-label','跳關碼');skipArea.append(skip,b('確認跳關碼',async()=>{if(state!==questionState||questionState.pending)return;questionState.pending=true;const skipConfig=chapter().skip;try{const pass=await validate(skipConfig.validation,skip.value,script.answerValidation.salt,skipConfig.contextId);if(state!==questionState)return;if(pass){skips++;history.sealQuestion();correct.add(q.questionId);if(modal.open)modal.close();advance()}else say('跳關碼不正確。')}catch(e){if(state===questionState)say('跳關碼比對暫時無法使用，請重新試一次。')}finally{questionState.pending=false}},'block secondary'))}}
  function reveal(){if(state.revealed<q.hints.length){state.revealed++;hintLog[q.questionId]=state.revealed;const h=q.hints[state.revealed-1];history.record({id:q.questionId+':hint:'+state.revealed,stepId:q.stepId,kind:'hint',label:h.speaker+'・提示 '+state.revealed,text:h.text});updateHistoryControls();saveCheckpoint()}updateHints()}
@@ -134,9 +179,23 @@ function question(q){const p=panel('',chapter().kind==='bonus'?'彩蛋題':'解�
   }frame.append(d);answerArea.append(frame,el('p','subtle dial-instruction','上下滑動數字，或按箭頭調整。'))
  }
  else if(q.questionType==='select'){if(q.flipReveal){let f=el('div','flip-card');let holder=el('div','flip-visual');const revealArt=()=>{const asset=q.flipReveal.image,full=!!state.flipped;return visual(full&&asset.fullPath?{...asset,path:asset.fullPath}:asset,{forcePlaceholder:full&&!asset.fullPath,full})};holder.append(revealArt());let flip=b(state.flipped?'翻回去':q.flipReveal.label,()=>{state.flipped=!state.flipped;holder.replaceChildren(revealArt());flip.textContent=state.flipped?'翻回去':q.flipReveal.label},'secondary');f.append(holder,flip);answerArea.append(f)}const grid=el('div','option-grid'+(q.options.length===4?' two':''));let btns=[];q.options.forEach((o,i)=>{let btn=b('',()=>{state.value=o.id;btns.forEach(([x,id])=>{x.classList.toggle('selected',id===o.id);x.setAttribute('aria-pressed',String(id===o.id))})},'choice');btn.dataset.optionId=o.id;btn.append(visual(o.image),el('small','','選項 '+(i+1)));btn.setAttribute('aria-label',`選項 ${i+1}：${buttonLabel(o)}`);btn.setAttribute('aria-pressed',String(state.value===o.id));if(state.value===o.id)btn.classList.add('selected');grid.append(btn);btns.push([btn,o.id])});answerArea.append(grid)}
- else if(q.questionType==='drag'){if(q.interactionMode==='set')hat(q,answerArea,say);else if(q.itemPresentation==='illustrated')illustratedSlots(q,answerArea,say,state,{el,b,dragGesture});else slots(q,answerArea,say)}
+ else if(q.questionType==='drag'){if(q.presentation==='bowlTable')bowlTable(q,answerArea,say,state,{el,b,onChange:()=>{submit.disabled=state.value.some(x=>!x);saveCheckpoint()}});else if(q.interactionMode==='set')hat(q,answerArea,say);else if(q.itemPresentation==='illustrated')illustratedSlots(q,answerArea,say,state,{el,b,dragGesture});else slots(q,answerArea,say)}
 }
-function dragGesture(btn,id,label,onDrop,asset,autoScroll=false){btn.classList.add('drag-source');let start=null,ghost=null,moved=false,scrollFrame=null,scrollY=0;function autoPan(){if(!autoScroll||!ghost)return;const header=document.querySelector('header');const top=(header?.getBoundingClientRect().bottom||0)+45;const bottom=window.innerHeight-60;const dy=scrollY<top?-12:scrollY>bottom?12:0;if(dy)window.scrollBy(0,dy);scrollFrame=requestAnimationFrame(autoPan)}btn.addEventListener('pointerdown',e=>{if(e.button!==0)return;start=[e.clientX,e.clientY];moved=false;btn.setPointerCapture(e.pointerId)});btn.addEventListener('pointermove',e=>{if(!start)return;if(!moved&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>9){moved=true;ghost=el('div','drag-ghost');if(asset)ghost.append(visual(asset));ghost.append(el('span','',label));document.body.append(ghost);btn.classList.add('lift');if(autoScroll)scrollFrame=requestAnimationFrame(autoPan)}scrollY=e.clientY;if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'}});btn.addEventListener('pointerup',e=>{if(moved){let target=document.elementFromPoint(e.clientX,e.clientY);onDrop(id,target);btn.dataset.suppress='1';setTimeout(()=>delete btn.dataset.suppress,250)}cleanup()});btn.addEventListener('pointercancel',cleanup);function cleanup(){if(scrollFrame!==null)cancelAnimationFrame(scrollFrame);scrollFrame=null;if(ghost)ghost.remove();ghost=null;start=null;btn.classList.remove('lift')}}
+async function appendBowlReview(q,p){
+ const source=chapter().steps.find(s=>s.questionId===q.reviewQuestionId);if(!source)return;const box=el('div','bowl-review');box.append(el('h3','','剛剛排好的三碗'));p.append(box);
+ // Use the validated previous arrangement when present; resume/skip derive solely from the existing hashed check, never a public answer table.
+ let result=responses[source.questionId];if(!Array.isArray(result)||!await validate(source.validation,result,script.answerValidation.salt,source.questionId))result=await deriveBowlSolution(source,script.answerValidation.salt);
+ if(result&&correct.has(source.questionId))for(const line of bowlReview(source,result))box.append(el('p','',line));
+}
+function dragGesture(btn,id,label,onDrop,asset,autoScroll=false){
+ btn.classList.add('drag-source');btn.draggable=false;btn.addEventListener('dragstart',e=>e.preventDefault());
+ let start=null,ghost=null,moved=false;
+ function cleanup(){if(ghost)ghost.remove();ghost=null;start=null;btn.classList.remove('lift')}
+ btn.addEventListener('pointerdown',e=>{if(e.button!==0||start)return;start={id:e.pointerId,x:e.clientX,y:e.clientY};moved=false;try{btn.setPointerCapture(e.pointerId)}catch(_){}});
+ btn.addEventListener('pointermove',e=>{if(!start||start.id!==e.pointerId)return;if(!moved&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>8){moved=true;ghost=el('div','drag-ghost');if(asset)ghost.append(visual(asset));ghost.append(el('span','',label));document.body.append(ghost);btn.classList.add('lift')}if(ghost){e.preventDefault();ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'}});
+ btn.addEventListener('pointerup',e=>{if(!start||start.id!==e.pointerId)return;if(moved){e.preventDefault();btn.dataset.suppress='1';const target=document.elementFromPoint(e.clientX,e.clientY);onDrop(id,target);setTimeout(()=>delete btn.dataset.suppress,300)}cleanup()});
+ btn.addEventListener('pointercancel',cleanup);btn.addEventListener('lostpointercapture',cleanup);
+}
 function hat(q,area,say){const target=el('div','hat-target');const grid=el('div','option-grid hat-options');area.append(el('div','subtle','拖到帽子上，或直接點選配件；再次點選可移除。'),target,grid);
  function toggle(id){if(state.value.includes(id))state.value=state.value.filter(x=>x!==id);else if(state.value.length<q.requiredCount)state.value.push(id);else{say('已選滿三樣，請先移除一樣。');return}refresh()}
  function refresh(){const composite=el('div','hat-composite');const fallback=draw(q.target.placeholder,{variants:state.value.map(id=>q.items.find(x=>x.id===id).image.placeholder.variant)});composite.append(fallback);const paths=hatLayers(q.target,q.items,state.value);Promise.all(paths.map(path=>new Promise((resolve,reject)=>{if(!path){reject();return}const img=new Image();img.alt='';img.onload=()=>resolve(img);img.onerror=reject;img.src=path}))).then(layers=>composite.replaceChildren(...layers)).catch(()=>{});target.replaceChildren(composite,el('div','subtle',`已放入 ${state.value.length}/${q.requiredCount} 樣`));let chips=el('div','chip-line');for(let id of state.value){let item=q.items.find(x=>x.id===id);chips.append(b(item.label+' ×',()=>toggle(id),'chip secondary'))}target.append(chips);grid.replaceChildren();q.items.forEach(item=>{let btn=b('',()=>{if(!btn.dataset.suppress)toggle(item.id)},'choice');btn.append(visual(item.image),el('small','',item.label));btn.classList.toggle('selected',state.value.includes(item.id));btn.setAttribute('aria-pressed',String(state.value.includes(item.id)));dragGesture(btn,item.id,item.label,(id,t)=>{if(t?.closest('.hat-target')&&!state.value.includes(id))toggle(id)},item.image);grid.append(btn)})}refresh()}
@@ -146,8 +205,7 @@ function slots(q,area,say){const labels=getSlotLabels(q);let target=el('div','sl
 function checklistKey(s){return 'winter-checklist:'+script.routeId+':'+script.variant+':'+(team||'preview')+':'+s.stepId}
 function loadChecklist(s){if(!checklists[s.stepId]){let data;try{data=JSON.parse(localStorage.getItem(checklistKey(s)))}catch(_){}checklists[s.stepId]=data&&typeof data.values==='object'?data:{values:{},deadline:null,hints:0}}return checklists[s.stepId]}
 function saveChecklist(s,data){try{localStorage.setItem(checklistKey(s),JSON.stringify(data))}catch(_){}}
-function inlinePhotoReminder(s){return script.routeId==='zhen'&&s.text?.endsWith("請記得拍照留存，上傳到自己小組的雲端空間。")}
-function photoReminder(){return script?.policy?.photoReminder||config.photoReminder||'拍好後用報到時拿到的照片 QR 碼上傳到隊上的資料夾'}
+function photoReminder(){return '拍好後打開 LINE 活動群組 →「相簿」→ 找「第 '+group+' 組｜'+team+'」那一本上傳。'}
 
 function totalHints(){return hintOffset+Object.values(hintLog).reduce((sum,n)=>sum+(Number(n)||0),0)}
 function reportEntry(){
@@ -174,9 +232,15 @@ function showHelp(){
 }
 $('helpButton').onclick=showHelp;
 function showTruth(){
- if(!truth)return;mc.replaceChildren(el('h2','',truth.title));for(const para of truth.paragraphs)mc.append(el('p','truth-paragraph',para));if(!modal.open)modal.showModal();
+ if(!truth)return;mc.replaceChildren(el('h2','',truth.title));if(typeof truth.image==='string'&&/^(https:\/\/|data:image\/(?:png|jpeg|webp);base64,)/i.test(truth.image)){const img=new Image();img.className='truth-image';img.alt=truth.title;img.referrerPolicy='no-referrer';img.src=truth.image;mc.append(img)}for(const para of truth.paragraphs)mc.append(el('p','truth-paragraph',para));if(!modal.open)modal.showModal();
 }
+function unlockTruth(data){truth=data;$('revealButton').hidden=false;$('secretButton').textContent='🔓 最後的密語'}
 $('revealButton').onclick=showTruth;
+function showSecret(){
+ if(truth){showTruth();return}
+ mc.replaceChildren(el('h2','','最後的密語'),el('p','','回到出發點，大家一起解開之後再輸入。'));const inp=el('input');inp.type='text';inp.autocomplete='off';inp.setAttribute('aria-label','最後的密語');inp.placeholder='輸入密語';const message=el('p','feedback');const go=b('確認密語',async()=>{const code=inp.value.trim();if(!code){message.textContent='請先輸入密語。';return}go.disabled=true;try{const url=new URL(String(window.WINTER_PROGRESS_ENDPOINT||''));url.searchParams.set('action','reveal');url.searchParams.set('code',code);const r=await fetch(url.toString(),{cache:'no-store',referrerPolicy:'no-referrer'});const d=await r.json();if(r.ok&&d.ok===true&&d.codeAccepted===true&&d.reveal===true&&typeof d.title==='string'&&Array.isArray(d.paragraphs)){unlockTruth(d);showTruth()}else if(d.codeAccepted===false){message.textContent='還不對喔，再和大家討論看看。'}else{message.textContent='密語服務尚未開放，請稍後再試。'}}catch(_){message.textContent='目前無法連線，請稍後再試。'}finally{go.disabled=false}},'block');mc.append(inp,go,message);if(!modal.open)modal.showModal()
+}
+$('secretButton').onclick=showSecret;
 function currentResume(){return encodeResume({group,ci,si,hints:totalHints(),skips,revealed:state.revealed||checklists[step()?.stepId]?.hints||0,alternate:selection[chapter().id]==='alternate'},captainKey)}
 function resumeFrom(code){
  const d=decodeResume(code,group,captainKey);if(!d||!chapters[d.ci]?.steps[d.si])return false;
@@ -200,6 +264,7 @@ function showResume(){
 $('resumeButton').onclick=showResume;
 (async()=>{try{
  const params=new URLSearchParams(location.search),g=params.get('g');
+ config={endpoint:String(window.WINTER_PROGRESS_ENDPOINT||'').trim()};revealPoller=createRevealPoller({endpoint:config.endpoint,onReveal:unlockTruth});revealPoller.start();
  if(!/^[1-7]$/.test(g||'')||params.getAll('g').length!==1||params.getAll('k').length>1||(params.has('k')&&!params.get('k'))){main.replaceChildren(el('p','loading','請掃描任務袋裡的 QR 碼'));return}
  group=Number(g);captainKey=params.get('k')||'';runMode=captainKey?'captain':'member';
  const groups=await fetch('groups.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('groups');return r.json()});
@@ -208,12 +273,12 @@ $('resumeButton').onclick=showResume;
  const r=await fetch(entry.script+'.json',{cache:'no-store'});if(!r.ok)throw Error('load');script=await r.json();
  if(script.routeId+'-'+script.variant!==entry.script)throw Error('group script mismatch');
  config={endpoint:String(window.WINTER_PROGRESS_ENDPOINT||'').trim()};
- checkpointKey='winter-checkpoint:v3:'+group+':'+runMode+':'+script.contentVersion;
+ checkpointKey='winter-checkpoint:v3-1222:'+group+':'+runMode+':'+script.contentVersion;
  if(runMode==='captain'){reporter=window.createWinterProgress({endpoint:config.endpoint,group,key:captainKey,onStatus:syncStatus});$('syncStatus').hidden=false;$('syncStatus').onclick=()=>reporter.flush();}
  $('groupTitle').textContent='第 '+group+' 組｜'+team;$('roleTitle').textContent=captainKey?'隊長機':'夥伴機';$('roleTitle').hidden=false;$('gameTools').hidden=false;$('progressPanel').hidden=false;$('bagButton').hidden=!script.cards?.length;document.title='冬藏｜'+team;
  for(const [key,path] of Object.entries(script.assets?.ui||{})){const variable='--art-'+key.replace(/[A-Z]/g,x=>'-'+x.toLowerCase());document.documentElement.style.setProperty(variable,'url("'+path+'")');}
  chapters=buildChapters(script);if(!chapters.length)throw Error('no chapters');
- revealPoller=createRevealPoller({endpoint:config.endpoint,onReveal:data=>{truth=data;$('revealButton').hidden=false}});
+ 
  restoreCheckpoint();render();
  window.addEventListener('pagehide',saveCheckpoint);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)saveCheckpoint();else{reporter?.flush();revealPoller?.refresh()}});
