@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0-draft",
-  "contentVersion": "0.1.12",
+  "contentVersion": "0.1.16",
   "releaseStatus": "review",
   "routeId": "zhen",
   "routeLabel": "職人與新生｜阿真線",
@@ -257,6 +257,14 @@
         {
           "type": "dialogue",
           "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "紙破了，字也糊了。我補過很多東西，就是沒補過一段故事。你們陪我，一站一站補回來，好嗎？",
+          "stepId": "zhen-00-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
           "expression": "困惑",
           "position": "中",
           "text": "可是很奇怪，單子上的字我怎麼讀都讀不通。",
@@ -443,12 +451,12 @@
           "speaker": "阿真",
           "expression": "平常",
           "position": "右",
-          "text": "第一樣是布，我們先去布行。挑好布，下一站就是扣子了。賣扣子的店今天只開到中午，挑布的時候別太久喔。",
+          "text": "第一樣是布，我們先去看布。看好布，下一站就是扣子了。賣扣子的店今天只開到中午，別看太久喔。",
           "stepId": "zhen-01-s10"
         },
         {
           "type": "navigation",
-          "text": "新樂街 198 巷（第一市場巷）入口，王冠布行。",
+          "text": "走到新樂街 198 巷（第一市場巷）入口，找咖啡色底、黃色字的「王冠精品」招牌。先站在街對面，不用進店。",
           "stepId": "zhen-01-s11"
         }
       ],
@@ -471,9 +479,9 @@
     {
       "id": "zhen-02",
       "mapNo": 28,
-      "title": "第二章｜王冠布行",
+      "title": "第二章｜挑布",
       "kind": "main",
-      "location": "王冠布行",
+      "location": "王冠精品對面，新樂街 198 巷入口",
       "background": {
         "path": "assets/zhen/backgrounds/zhen-02.webp",
         "placeholder": {
@@ -503,29 +511,29 @@
           "speaker": "阿真",
           "expression": "平常",
           "position": "中",
-          "text": "這種事，問布行的人最準。進去的時候，老闆會問你們要什麼。你們就照單子上寫的回答。",
+          "text": "以前要做一件旗袍，要先站在店門口，看好久好久。今天我們不進去，也不打擾老闆，就站在街對面，遠遠地看。",
           "stepId": "zhen-02-s03"
         },
         {
           "type": "question",
           "questionId": "zhen-02-q01",
           "questionType": "input",
-          "prompt": "從訂製單讀出要找的布（第一章學到要由右往左讀），進布行說出「我們要做旗袍的布料」，請老闆推薦一匹，再把老闆說的布料名稱輸入。",
+          "prompt": "站在街對面，看招牌、看櫥窗裡的布。如果是你，要替一位出嫁的人挑旗袍料，你會選什麼顏色、什麼花樣？",
           "hints": [
             {
               "speaker": "阿真",
               "expression": "平常",
-              "text": "單子上布那一行，記得從右邊讀。"
+              "text": "招牌一塊在外面，一塊在裡面，是黑色的。用讀訂製單的方法讀讀看。"
             },
             {
               "speaker": "阿真",
               "expression": "困惑",
-              "text": "讀出來是「旗袍料」。進去跟老闆說，我們要做旗袍。"
+              "text": "挑布不用懂布料，憑感覺選就好。她出嫁那天，會希望自己看起來是什麼樣子？"
             },
             {
               "speaker": "阿真",
               "expression": "平常",
-              "text": "老闆推薦的布叫什麼名字，就把它記下來。"
+              "text": "寫「顏色＋花樣」就可以了，例如：藍底小花。"
             }
           ],
           "inputMode": "free",
@@ -539,13 +547,14 @@
           },
           "stepId": "zhen-02-s04",
           "promptLayout": {
-            "title": "認出要找的布",
+            "title": "替出嫁的人，挑一塊布",
             "sections": [
               {
                 "steps": [
-                  "從訂製單讀出要找的布（第一章學到要由右往左讀）。",
-                  "進布行說出「我們要做旗袍的布料」，請老闆推薦一匹。",
-                  "再把老闆說的布料名稱輸入。"
+                  "站在街對面安全的地方看。不進店，也不對著店家拍照。",
+                  "找招牌：店門口上下有兩塊招牌，哪一塊要從右邊讀？",
+                  "看櫥窗：掛著的布，有哪些顏色、哪些花樣？",
+                  "全組替新娘選一塊，寫下「顏色＋花樣」，再加一句為什麼。"
                 ]
               }
             ]
@@ -556,8 +565,16 @@
           "speaker": "阿真",
           "expression": "想起來",
           "position": "中",
-          "text": "原來旗袍的布，有這麼多講究。",
+          "text": "你們發現了嗎？裡面那塊黑色招牌，要從右邊讀：「王冠布行」。跟我們這張單子的寫法一樣。",
           "stepId": "zhen-02-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "聽說以前這一帶，布店好多。要出嫁的人，都來這裡挑布。",
+          "stepId": "zhen-02-s11"
         },
         {
           "type": "dialogue",
@@ -575,7 +592,7 @@
         {
           "type": "photoTask",
           "taskId": "真-章2",
-          "text": "用透卡框住老闆推薦的那匹布。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
+          "text": "找出隊上「衣服花樣最像旗袍料」的那個人，用透卡框住他身上的布，拍一張。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
           "uploadUrl": null,
           "requiresUploadToContinue": false,
           "stepId": "zhen-02-s09"
@@ -840,6 +857,14 @@
         {
           "type": "dialogue",
           "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "故事也是這樣，少一顆就扣不起來。我們又扣回一顆了。",
+          "stepId": "zhen-03-s16"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
           "expression": "平常",
           "position": "右",
           "text": "老師說，這種扣子可以讓我們帶一顆走。小小一顆，帶回去，就是今天的紀念。",
@@ -868,7 +893,7 @@
           "speaker": "阿真",
           "expression": "平常",
           "position": "中",
-          "text": "有沒有什麼想請教薛老師的？難得來，可以趁機多問問。",
+          "text": "有沒有什麼想請教薛老師的？薛老師也可能會考考你們，答對了，說不定有小禮物喔。",
           "stepId": "zhen-03-s14"
         },
         {
@@ -1091,6 +1116,14 @@
           "stepId": "zhen-04-s08"
         },
         {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "這條街最亮的時候，靠的就是這樣一雙一雙的手。",
+          "stepId": "zhen-04-s15"
+        },
+        {
           "type": "question",
           "questionId": "zhen-04-q02",
           "questionType": "input",
@@ -1111,6 +1144,11 @@
           "type": "awardCard",
           "cardId": "c03",
           "stepId": "zhen-04-s09"
+        },
+        {
+          "type": "fieldAction",
+          "text": "陶師傅可能會拿出一個花扣考考你們：「上面盤的是什麼字？」先答對的兩個人，有一份小禮物。店裡有客人時先不打擾，直接往下走就好。",
+          "stepId": "zhen-04-s14"
         },
         {
           "type": "observation",
@@ -1160,9 +1198,9 @@
     {
       "id": "zhen-05",
       "mapNo": 30,
-      "title": "第五章｜金樹帽行",
+      "title": "第五章｜金樹帽行・天揚洋傘",
       "kind": "main",
-      "location": "金樹帽行，瀨南街與新樂街路口",
+      "location": "瀨南街：金樹帽行、天揚洋傘",
       "background": {
         "path": "assets/zhen/backgrounds/zhen-05.webp",
         "placeholder": {
@@ -1173,7 +1211,7 @@
       "steps": [
         {
           "type": "system",
-          "text": "進店請先跟老闆娘問聲好。帽子大多掛得高，想看哪一頂，可以輕聲請老闆娘幫忙，不要自己伸手拿喔。",
+          "text": "進店請先跟老闆娘問聲好。她今天很樂意跟大家聊帽子，想知道什麼都可以問。帽子掛得高，想看哪一頂，請老闆娘幫忙拿喔。",
           "stepId": "zhen-05-s01"
         },
         {
@@ -1340,6 +1378,19 @@
           "stepId": "zhen-05-s08"
         },
         {
+          "type": "fieldAction",
+          "text": "問問老闆娘：以前的人，什麼時候會特地來買一頂帽子？店裡最有故事的，是哪一頂？",
+          "stepId": "zhen-05-s21"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "我小時候總覺得，戴帽子的人都有很重要的事要去做。原來那不只是帽子，是那個年代的人，出門見人的一份心意。我們又補回一頂了。",
+          "stepId": "zhen-05-s22"
+        },
+        {
           "type": "dialogue",
           "speaker": "阿真",
           "expression": "平常",
@@ -1356,8 +1407,93 @@
           "stepId": "zhen-05-s10"
         },
         {
+          "type": "fieldAction",
+          "text": "拍好帽子再走。從金樹帽行出來，沿同一側往旁邊走過兩間店面，就是天揚洋傘（瀨南街 158 號）。先看看店裡有沒有人，再按繼續。",
+          "stepId": "zhen-05-s12"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "你們看店裡那張老工作桌。它跟這間店的故事，老闆娘想說給我們聽。",
+          "stepId": "zhen-05-s13"
+        },
+        {
+          "type": "fieldAction",
+          "text": "大家圍到工作桌旁，聽老闆娘說說這張桌子和先生修傘的故事（約 5 分鐘）。店裡有一把我們先寄放的破傘，老闆方便的話，請他示範怎麼修。老闆娘同意的話，和工作桌合照一張。桌上的東西請不要碰喔。",
+          "stepId": "zhen-05-s14"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "80 多年……比我們那張訂製單還要老。",
+          "stepId": "zhen-05-s15"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "以前一定比現在厚很多吧。一年磨掉一層，它就這樣一直被用下去。",
+          "stepId": "zhen-05-s16"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "磨掉的，都是一把一把修好的傘。傘骨斷了換一根，傘布破了補一塊，又可以撐好多年。",
+          "stepId": "zhen-05-s17"
+        },
+        {
+          "type": "question",
+          "questionId": "zhen-05-q03",
+          "questionType": "input",
+          "prompt": "老闆娘說的故事裡，你記得最清楚的是哪一件事？用一句話寫下來。",
+          "hints": [
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "不用寫得很完整，一句話就好。"
+            }
+          ],
+          "inputMode": "free",
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 1
+          },
+          "stepId": "zhen-05-s18"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "修傘的人，修的是傘。我們今天修的，是一段快被忘記的日子。",
+          "stepId": "zhen-05-s23"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "困惑",
+          "position": "中",
+          "text": "洋傘，是要陪新娘出門的。可是新娘出門以前，會先去哪裡呢？",
+          "stepId": "zhen-05-s19"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "右",
+          "text": "五福四路上，有一棟老房子，以前做新娘禮服，也替新娘梳頭化妝。最後一站，我們去那裡問問看。",
+          "stepId": "zhen-05-s20"
+        },
+        {
           "type": "navigation",
-          "text": "拍好帽子再出發。從金樹帽行出來，沿同一側往旁邊走過兩間店面，就是天揚洋傘（瀨南街 158 號）。",
+          "text": "走到五福四路 226 號「叁捌地方生活」，步行約 5 分鐘。這是最後一站。",
           "stepId": "zhen-05-s11"
         }
       ],
@@ -1377,16 +1513,50 @@
         "contextId": "zhen-05-skip",
         "onSuccess": "completeCurrentQuestion",
         "restoreChapterCards": false
+      },
+      "alternateFlow": {
+        "triggerStepId": "zhen-05-s13",
+        "prompt": "天揚洋傘現在有人在，可以招待你們嗎？",
+        "normalLabel": "可以，進去聽故事",
+        "alternateLabel": "沒人在，聽阿真說",
+        "location": "瀨南街：金樹帽行、天揚洋傘",
+        "mapNo": 30,
+        "replacements": {
+          "zhen-05-s13": {
+            "type": "dialogue",
+            "speaker": "阿真",
+            "expression": "平常",
+            "position": "中",
+            "text": "店裡今天不方便。沒關係，我們不打擾。這間店的故事，我說給你們聽。"
+          },
+          "zhen-05-s14": {
+            "type": "dialogue",
+            "speaker": "阿真",
+            "expression": "想起來",
+            "position": "中",
+            "text": "裡面有一張老工作桌。老闆娘說，是第一代留下來的，已經用了 80 多年。"
+          },
+          "zhen-05-s16": {
+            "type": "dialogue",
+            "speaker": "阿真",
+            "expression": "感動",
+            "position": "中",
+            "text": "老闆娘說，桌子本來很厚。做傘難免刮傷桌面，每年磨平一層，就磨成現在這麼薄。"
+          },
+          "zhen-05-s18": {
+            "prompt": "你家有沒有一樣東西，壞了也捨不得丟，修一修又繼續用？用一句話告訴阿真。"
+          }
+        }
       }
     },
     {
       "id": "zhen-06",
-      "mapNo": 29,
-      "title": "第六章｜天揚洋傘",
+      "mapNo": 0,
+      "title": "第六章｜叁捌地方生活",
       "kind": "main",
-      "location": "天揚洋傘，瀨南街 158 號",
+      "location": "叁捌地方生活，五福四路 226 號",
       "background": {
-        "path": "assets/zhen/backgrounds/zhen-06.webp",
+        "path": "assets/zhen/backgrounds/zhen-06b.webp",
         "placeholder": {
           "kind": "plainColor",
           "color": "#F1E6D3"
@@ -1394,32 +1564,8 @@
       },
       "steps": [
         {
-          "type": "dialogue",
-          "speaker": "阿真",
-          "expression": "平常",
-          "position": "中",
-          "text": "單子最後一行，是洋傘。可是你們看，這一行被擦過了。",
-          "stepId": "zhen-06-s01"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "阿真",
-          "expression": "困惑",
-          "position": "中",
-          "text": "字只剩一個「傘」，價錢也看不清楚。",
-          "stepId": "zhen-06-s02"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "阿真",
-          "expression": "平常",
-          "position": "中",
-          "text": "先別急。你們看店裡那張老工作桌。它跟這間店的故事，老闆娘想先說給我們聽。",
-          "stepId": "zhen-06-s03"
-        },
-        {
           "type": "fieldAction",
-          "text": "大家圍到工作桌旁，聽老闆娘說說這張桌子和先生修傘的故事（約 5 分鐘）。也可以請老闆娘拿出拆傘布用的專用鉗子給大家看看。桌上的東西請不要碰喔。",
+          "text": "先跟店長問聲好。再去看一樓往上的那座樓梯，找到轉角牆上的金色牌子。二樓以上是住家，請不要走上去。",
           "stepId": "zhen-06-s04"
         },
         {
@@ -1427,27 +1573,45 @@
           "speaker": "阿真",
           "expression": "感動",
           "position": "中",
-          "text": "80 多年……比那張訂製單還要老。",
+          "text": "店長說，這座樓梯特別寬，還會轉彎。因為新娘的裙擺很長，要讓它從樓上，一路瀉下來。",
           "stepId": "zhen-06-s05"
         },
         {
           "type": "dialogue",
           "speaker": "阿真",
-          "expression": "感動",
+          "expression": "想起來",
           "position": "中",
-          "text": "以前一定比現在厚很多吧。一年磨掉一層，它就這樣一直被用下去。",
+          "text": "轉角那塊金色牌子，也是從右邊讀的：「創廈維新」。日期是民國六十四年。比我們這張訂製單，晚了三年。",
           "stepId": "zhen-06-s26"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "平常",
+          "position": "中",
+          "text": "其實，那個縫紉盒裡還有一個信封，我放在你們的任務袋裡了。現在，可以拆開了。",
+          "stepId": "zhen-06-s33"
         },
         {
           "type": "question",
           "questionId": "zhen-06-q01",
           "questionType": "input",
-          "prompt": "聽完老闆娘的故事，回答阿真：「老闆娘說的故事裡，你記得最清楚的是哪一件事？」用一句話寫下來。",
+          "prompt": "拆開「約定」信封，用有洞的卡片，從信裡找出七個字。",
           "hints": [
             {
               "speaker": "阿真",
               "expression": "平常",
-              "text": "不用寫得很完整，一句話就好。"
+              "text": "信紙上除了大花，還有四朵很小的花。把卡片的四個角，對準小花的花心。"
+            },
+            {
+              "speaker": "阿真",
+              "expression": "困惑",
+              "text": "上面和下面的洞先不要管，只看中間那一排。"
+            },
+            {
+              "speaker": "阿真",
+              "expression": "平常",
+              "text": "信是從右邊寫的，可是約定要跟著箭頭，從左邊讀。"
             }
           ],
           "inputMode": "free",
@@ -1461,25 +1625,54 @@
           },
           "alternatePrompt": {
             "label": "備用題",
-            "text": "看看這張工作桌，你覺得它修過多少把傘？",
+            "text": "信封或卡片不在手邊？看看這座樓梯，寫下你覺得它最特別的地方。",
             "sameValidation": true
           },
-          "stepId": "zhen-06-s06"
+          "stepId": "zhen-06-s06",
+          "promptLayout": {
+            "title": "信裡，藏著一句約定",
+            "sections": [
+              {
+                "steps": [
+                  "從任務袋拿出寫著「約定」的信封，拆開它：裡面有一封信、一張有洞的卡片。",
+                  "把卡片疊在信上，四個角對準信紙角落的四朵小花。",
+                  "只看正中間那一排洞，跟著箭頭，從左讀到右。",
+                  "把讀到的七個字輸入。"
+                ]
+              }
+            ]
+          }
         },
         {
           "type": "dialogue",
           "speaker": "阿真",
-          "expression": "平常",
+          "expression": "感動",
           "position": "中",
-          "text": "桌子看過了，我們再回來看這張單子。",
+          "text": "「看我把夢蓋起來。」……寫信的姐姐，就是當年這裡的老闆娘。三年後，她真的蓋起來了。你們抬頭看，就是這座樓梯。",
           "stepId": "zhen-06-s07"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "想起來",
+          "position": "中",
+          "text": "說來也巧，五十幾年前的信，要用今天門口拿的卡片才讀得懂。大概是在等現在的人，來替她讀吧。",
+          "stepId": "zhen-06-s34"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "後來禮服店搬走了，熱鬧也散了。可是樓梯還在。今天，又多了你們記得她的夢。",
+          "stepId": "zhen-06-s35"
         },
         {
           "type": "dialogue",
           "speaker": "阿真",
           "expression": "困惑",
           "position": "中",
-          "text": "傘那一行，被人擦過。字沒了，價錢也沒了。只有最下面的合計，還好好地留著。",
+          "text": "我們再回來看單子。傘那一行，被人擦過。字沒了，價錢也沒了。只有最下面的合計，還好好地留著。",
           "stepId": "zhen-06-s08"
         },
         {
@@ -1626,7 +1819,7 @@
           "speaker": "阿真",
           "expression": "感動",
           "position": "中",
-          "text": "五十幾年了，這張單子還在。這張桌子，也還在修傘。",
+          "text": "五十幾年了，這張單子還在。修傘的那張桌子，還在。這座樓梯，也還在等人走上去。",
           "stepId": "zhen-06-s13"
         },
         {
@@ -1642,7 +1835,7 @@
           "speaker": "阿真",
           "expression": "想起來",
           "position": "中",
-          "text": "老闆娘說，這張桌子一年磨掉一層。磨掉的，都是一把一把修好的傘。",
+          "text": "你們看樓梯的扶手，亮亮的。那是一隻一隻手，扶著走過去，留下來的。",
           "stepId": "zhen-06-s13-1222-2"
         },
         {
@@ -1650,7 +1843,7 @@
           "speaker": "阿真",
           "expression": "感動",
           "position": "中",
-          "text": "修過的東西，好像會記得，是誰幫它修的。",
+          "text": "修一把傘，跟守一個約定，好像是同一件事。都是捨不得，讓它就這樣算了。",
           "stepId": "zhen-06-s13-1222-3"
         },
         {
@@ -1694,6 +1887,14 @@
           "stepId": "zhen-06-s18"
         },
         {
+          "type": "dialogue",
+          "speaker": "阿真",
+          "expression": "感動",
+          "position": "中",
+          "text": "故事也一樣。補回來，不是要回到從前，是讓它繼續被說下去。",
+          "stepId": "zhen-06-s36"
+        },
+        {
           "type": "awardCard",
           "cardId": "c05",
           "stepId": "zhen-06-s19"
@@ -1706,7 +1907,7 @@
         {
           "type": "photoTask",
           "taskId": "真-章6",
-          "text": "全組和工作桌合照（請老闆娘同意，老闆娘願意入鏡更好）。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
+          "text": "全組在樓梯前合照（先問過店長，不要坐在扶手上，也不要擋住住戶）。如果剛才沒有進天揚洋傘，拿到「真-7」「真-10」的人，任務改成：在這棟老房子裡，找一樣你最想珍藏的東西拍下來。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
           "uploadUrl": null,
           "requiresUploadToContinue": false,
           "stepId": "zhen-06-s24"
@@ -1753,7 +1954,7 @@
         },
         {
           "type": "navigation",
-          "text": "先和工作桌合照再離開。附近小吃很多，選一家坐下來吃午餐、整理照片、挑伴手禮；13:50 前回到出發點。",
+          "text": "先和樓梯合照再離開。信和卡片請放回信封，跟訂製單一起帶回出發點。附近小吃很多，選一家坐下來吃午餐、整理照片、挑伴手禮；13:50 前回到出發點。",
           "stepId": "zhen-06-s25"
         }
       ],
@@ -1798,7 +1999,8 @@
             "國小畢業那年，家裡搬離了鹽埕。她在外地長大、讀書、工作，很少再想起這些街。",
             "很多年以後她回到鹽埕，發現那些店很多都還在，只是師傅的頭髮白了。她開始學著自己縫縫補補：補衣服、補袋子、補用舊了的布包。她縫得不快，但很仔細。",
             "她常說：「東西用久了，就會有人的味道。」",
-            "謝謝你們陪她把這張 1972 年的單子，一站一站走完。這條街上的手藝，還在繼續。"
+            "謝謝你們陪她把這張 1972 年的單子，一站一站走完。",
+            "那些輝煌的日子過去了，可是你們今天一站一站，把它補了回來。只要還有人記得、還有人說，它就還在。"
           ],
           "nextButton": {
             "label": "還有一件事……",
@@ -1876,7 +2078,7 @@
             {
               "speaker": "阿真",
               "expression": "平常",
-              "text": "在修傘的桌子前，我說過的。"
+              "text": "在最後一站，我說過的。"
             }
           ],
           "inputMode": "hashed",
