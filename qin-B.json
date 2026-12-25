@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0-draft",
-  "contentVersion": "0.1.3",
+  "contentVersion": "0.1.5",
   "releaseStatus": "review",
   "routeId": "qin",
   "routeLabel": "味與生活｜琴姨線",
@@ -912,7 +912,7 @@
           "speaker": "琴姨",
           "expression": "想起來",
           "position": "中",
-          "text": "你們看，窗邊那台是用腳踩的裁縫機，櫃檯旁邊還有一個老櫃子。",
+          "text": "你們看，窗邊那台是古董腳踏縫紉機，櫃檯旁邊還有一個老櫃子。",
           "stepId": "qin-04-s02"
         },
         {
@@ -935,7 +935,7 @@
           "type": "question",
           "questionId": "qin-04-q00",
           "questionType": "input",
-          "prompt": "找到店裡的裁縫機和嫁妝櫃，仔細看一看（先不碰），回答琴姨：「你覺得這個櫃子，以前裝過什麼？」",
+          "prompt": "找到店裡的縫紉機和嫁妝櫃，仔細看一看（先不碰），回答琴姨：「你覺得這個櫃子，以前裝過什麼？」",
           "hints": [],
           "validation": {
             "method": "minChars",
@@ -950,7 +950,7 @@
         {
           "type": "photoTask",
           "taskId": "琴-章4-1",
-          "text": "嫁妝櫃或裁縫機，不拍到其他客人。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
+          "text": "嫁妝櫃或縫紉機，不拍到其他客人。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
           "requiresUploadToContinue": false,
           "stepId": "qin-04-s06"
         },
@@ -1443,6 +1443,135 @@
           "stepId": "qin-04-s25"
         },
         {
+          "type": "fieldAction",
+          "text": "大家起來走走，在店裡找找原屋主阿嬤留下的嫁妝：古董腳踏縫紉機、木尺、梳妝櫃、嫁妝櫃，還有一台琴。慢慢看、邊看邊拍（先不要碰，也不拍到其他客人）。蕗姐有空的話，請她說說這些東西的故事；她在忙也沒關係，琴姨會陪你們一樣一樣看。",
+          "stepId": "qin-04-s90"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "縫紉機、梳妝櫃、嫁妝櫃，以前嫁女兒，這些可是最體面的。你們一樣一樣看，我一樣一樣問。",
+          "stepId": "qin-04-s91"
+        },
+        {
+          "type": "question",
+          "questionType": "input",
+          "inputMode": "free",
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 1
+          },
+          "questionId": "qin-04-q91",
+          "prompt": "看看那台古董腳踏縫紉機。如果它會說話，你猜它最記得，自己縫過什麼？",
+          "hints": [
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "衣服、書包、窗簾……想想看，以前一家人有什麼是自己縫的？"
+            }
+          ],
+          "stepId": "qin-04-s91q"
+        },
+        {
+          "type": "question",
+          "questionType": "input",
+          "inputMode": "free",
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 1
+          },
+          "questionId": "qin-04-q92",
+          "prompt": "梳妝櫃前面有一張椅子。先不要碰，看一看：它長得像什麼？",
+          "hints": [
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "蹲低一點，從正面看它。"
+            }
+          ],
+          "stepId": "qin-04-s92q"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "像不像一個抽屜？明明是椅子，偏要做成這樣。以前的師傅，做東西多用心。",
+          "stepId": "qin-04-s97"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "再看看那台琴。我家以前也有一台。煮飯前有一點點空，我就彈一首。",
+          "stepId": "qin-04-s92"
+        },
+        {
+          "type": "question",
+          "questionType": "input",
+          "inputMode": "free",
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 1
+          },
+          "questionId": "qin-04-q93",
+          "prompt": "琴上那些綠色貼紙，貼的都是沒有聲音的琴鍵。我家那台也是這樣。猜猜看，是誰年紀小小，愛搞小破壞？",
+          "hints": [
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "看看琴的四周，還貼著什麼？大人會這樣貼嗎？"
+            }
+          ],
+          "stepId": "qin-04-s93q"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "哈，就是家裡那個小調皮。貼紙到處貼，琴鍵也敲壞好幾個。現在啊，長得比我還高囉。",
+          "stepId": "qin-04-s93"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "感動",
+          "position": "中",
+          "text": "有人問我怎麼不修。我說，有幾個音不響了，跳過去，還是一首歌啊。",
+          "stepId": "qin-04-s94"
+        },
+        {
+          "type": "question",
+          "questionType": "input",
+          "inputMode": "free",
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 1
+          },
+          "questionId": "qin-04-q94",
+          "prompt": "如果請琴姨再彈一首，你想點哪一首？寫下歌名，說不說理由都可以。",
+          "hints": [
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "老歌、兒歌、流行歌都好，想到哪首就點哪首。"
+            }
+          ],
+          "stepId": "qin-04-s94q"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "感動",
+          "position": "中",
+          "text": "好久沒有人問我，想彈哪一首了。",
+          "stepId": "qin-04-s96"
+        },
+        {
           "type": "dialogue",
           "speaker": "琴姨",
           "expression": "感動",
@@ -1463,7 +1592,7 @@
           "speaker": "琴姨",
           "expression": "平常",
           "position": "中",
-          "text": "好啦，肚子餓了吧？就在這附近找個地方坐下來，好好吃一頓。吃飽了沒，我等一下要問喔！",
+          "text": "好啦，不要急著走。咖啡很好喝，就在這裡多坐一下。肚子餓了，附近好吃的也很多，記得吃飽喔，我等一下要問！",
           "stepId": "qin-04-s28-1222-1"
         },
         {
@@ -1488,7 +1617,7 @@
         },
         {
           "type": "navigation",
-          "text": "午餐在大溝頂與新樂街一帶，順便替琴姨挑「給她自己」的甜點。13:50 前回到出發點。",
+          "text": "時間還早，可以在咖啡館多坐一下，選照片、想想下午要說什麼。午餐和替琴姨挑「給她自己」的甜點，都在大溝頂與新樂街一帶。13:30 左右出發，13:50 前回到出發點。",
           "stepId": "qin-04-s30"
         }
       ],
@@ -1515,9 +1644,10 @@
         "location": "市場內公共座位區",
         "mapNo": 25,
         "background": {
-          "path": "assets/qin/backgrounds/market-seating.webp",
+          "path": "assets/qin/backgrounds/qin-03.webp",
           "placeholder": {
-            "kind": "backgroundUnavailable"
+            "kind": "plainColor",
+            "color": "#F1E6D3"
           }
         },
         "replacements": {
@@ -1541,6 +1671,77 @@
           },
           "qin-04-s06": {
             "text": "抬頭拍市場的木頭屋頂或半樓仔。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。"
+          },
+          "qin-04-s90": {
+            "type": "dialogue",
+            "speaker": "琴姨",
+            "expression": "平常",
+            "position": "中",
+            "text": "坐在這裡，我又想起一件事。我結婚的時候，也有一份嫁妝。"
+          },
+          "qin-04-s91": {
+            "type": "dialogue",
+            "speaker": "琴姨",
+            "expression": "想起來",
+            "position": "中",
+            "text": "腳踏縫紉機、梳妝櫃、嫁妝櫃，以前嫁女兒，這些可是最體面的。"
+          },
+          "qin-04-s91q": {
+            "prompt": "你們家裡，誰最會縫縫補補？補過什麼？說給琴姨聽。",
+            "hints": [
+              {
+                "speaker": "琴姨",
+                "expression": "平常",
+                "text": "一顆扣子、一個破洞都算。"
+              }
+            ]
+          },
+          "qin-04-s92q": {
+            "prompt": "嫁妝裡，如果只能帶一樣東西到新家，你會帶什麼？",
+            "hints": [
+              {
+                "speaker": "琴姨",
+                "expression": "平常",
+                "text": "不用想太貴重的，捨不得的就好。"
+              }
+            ]
+          },
+          "qin-04-s97": {
+            "type": "dialogue",
+            "speaker": "琴姨",
+            "expression": "平常",
+            "position": "中",
+            "text": "我啊，最捨不得的是琴。大家都說那個又不能吃。"
+          },
+          "qin-04-s92": {
+            "type": "dialogue",
+            "speaker": "琴姨",
+            "expression": "想起來",
+            "position": "中",
+            "text": "我家以前有一台琴。煮飯前有一點點空，我就彈一首。"
+          },
+          "qin-04-s93q": {
+            "prompt": "後來，那台琴有好幾個琴鍵沒有聲音了。猜猜看，是誰年紀小小，愛搞小破壞？",
+            "hints": [
+              {
+                "speaker": "琴姨",
+                "expression": "平常",
+                "text": "個子小小，手閒不下來的那種。"
+              }
+            ]
+          },
+          "qin-04-s28-1222-1": {
+            "type": "dialogue",
+            "speaker": "琴姨",
+            "expression": "平常",
+            "position": "中",
+            "text": "好啦，肚子餓了吧？就在這附近找個地方坐下來，好好吃一頓。吃飽了沒，我等一下要問喔！"
+          },
+          "qin-04-s30": {
+            "text": "午餐在大溝頂與新樂街一帶，順便替琴姨挑「給她自己」的甜點。13:50 前回到出發點。"
+          },
+          "qin-04-s29": {
+            "text": "摺好的東南西北套在手指上，拍下來（在座位區的桌上拍就好）。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。"
           }
         }
       },

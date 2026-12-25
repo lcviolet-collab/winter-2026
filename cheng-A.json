@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0-draft",
-  "contentVersion": "0.1.0",
+  "contentVersion": "0.1.1",
   "releaseStatus": "review",
   "routeId": "cheng",
   "routeLabel": "港灣新生｜小澄線",
@@ -767,6 +767,30 @@
           "position": "中",
           "text": "這是我爸年輕時的袋子。破了，我媽就幫我補。國小的時候，我拿它裝美勞用品。",
           "stepId": "cheng-04-s05"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "裡面還塞了一大堆貼紙。我小時候超皮，畫畫不夠，還到處亂貼，家裡的琴也被我敲壞好幾個鍵。",
+          "stepId": "cheng-04-s90"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "想起來",
+          "position": "中",
+          "text": "不過我弄壞東西，都會想辦法修喔！修好還會再確認一次，才敢說「好了」。只有那台琴，我真的沒轍。",
+          "stepId": "cheng-04-s91"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "小澄",
+          "expression": "平常",
+          "position": "中",
+          "text": "愛畫畫、愛敲琴、愛拆東西又愛修東西……大人每次都笑我：「你這孩子，到底是像誰啊？」",
+          "stepId": "cheng-04-s92"
         },
         {
           "type": "dialogue",
