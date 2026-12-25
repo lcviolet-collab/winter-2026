@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0-draft",
-  "contentVersion": "0.1.5",
+  "contentVersion": "0.1.9",
   "releaseStatus": "review",
   "routeId": "qin",
   "routeLabel": "味與生活｜琴姨線",
@@ -119,8 +119,8 @@
   },
   "chapterOrder": [
     "qin-00",
-    "qin-01",
     "qin-02",
+    "qin-01",
     "qin-03",
     "qin-04",
     "qin-end",
@@ -183,13 +183,23 @@
           "speaker": "琴姨",
           "expression": "平常",
           "position": "右",
-          "text": "先去大溝頂。走過去幾分鐘而已，慢慢走，不要跑喔。",
+          "text": "先帶你們去一個我年輕時最愛逛的地方，堀江。走過去幾分鐘而已，慢慢走，不要跑喔。",
           "stepId": "qin-00-s06"
         },
         {
           "type": "navigation",
-          "text": "沿五福四路走到瀨南街路口，轉進瀨南街。第一市場（大溝頂）的入口就在瀨南街上、五福四路和新樂街之間（大地圖 25 號，瀨南街 141 之 7 號）。",
-          "stepId": "qin-00-s07"
+          "text": "【堀江商場】沿著五福四路走，到堀江商圈一街、三街的入口（大地圖 23 號）。入口就在五福四路上，對面是第一市場。過馬路請注意來車。",
+          "stepId": "qin-00-s07",
+          "textLayout": [
+            {
+              "heading": "📍 堀江商場",
+              "bullets": [
+                "沿著五福四路走，到堀江商圈一街、三街的入口（大地圖 23 號）。",
+                "入口就在五福四路上，對面是第一市場。",
+                "過馬路請注意來車。"
+              ]
+            }
+          ]
         }
       ],
       "cardsOnComplete": [],
@@ -199,189 +209,9 @@
       "reportingLabel": "琴-序章"
     },
     {
-      "id": "qin-01",
-      "mapNo": 25,
-      "title": "第一章｜市場入口：放學前",
-      "kind": "main",
-      "location": "第一市場・瀨南街入口",
-      "background": {
-        "path": "assets/qin/backgrounds/qin-01.webp",
-        "placeholder": {
-          "kind": "plainColor",
-          "color": "#F1E6D3"
-        }
-      },
-      "steps": [
-        {
-          "type": "dialogue",
-          "speaker": "琴姨",
-          "expression": "想起來",
-          "position": "中",
-          "text": "就是這裡，瀨南街這個入口。大家都叫它大溝頂。",
-          "stepId": "qin-01-s01"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "琴姨",
-          "expression": "想起來",
-          "position": "中",
-          "text": "我小時候放學，每天都經過這個市場。口袋裡沒錢，只能聞，炸的、滷的、甜的，聞一路走回家。",
-          "stepId": "qin-01-s02"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "琴姨",
-          "expression": "平常",
-          "position": "中",
-          "text": "後來啊，換我天天來這裡買菜。以前孩子四點放學回來，紙條上就寫「四點前」，一個圈的那份，四點以前一定要好。晚了會被念喔！",
-          "stepId": "qin-01-s03"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "琴姨",
-          "expression": "困惑",
-          "position": "中",
-          "text": "可是我到底幾點要出門，才來得及？紙條背面有寫，你們幫我算算。",
-          "stepId": "qin-01-s04"
-        },
-        {
-          "type": "question",
-          "questionId": "qin-01-q01",
-          "questionType": "dial",
-          "prompt": "照紙條背面的時間，倒推琴姨「最晚幾點要從家裡出門」，才能不晚於四點把一個圈的那碗煮好。用 24 小時制轉出四位數。",
-          "hints": [
-            {
-              "speaker": "琴姨",
-              "expression": "平常",
-              "text": "從四點往回算。最後一件事是湯圓下鍋，下鍋前，紅豆要先煮好，家裡只有一個爐子喔。"
-            },
-            {
-              "speaker": "琴姨",
-              "expression": "困惑",
-              "text": "『一刻』是多久？問問你們隊上年紀最大的人。"
-            },
-            {
-              "speaker": "琴姨",
-              "expression": "平常",
-              "text": "紅豆在鍋子裡煮的時候，我的手可沒閒著，湯圓就是那時候搓的。所以搓湯圓的時間，不用另外加。還有，一刻就是十五分鐘啦。"
-            }
-          ],
-          "validation": {
-            "method": "sha256",
-            "canonicalization": "normalizedText",
-            "hashes": [
-              "8160ea0f6a999add2077aaf89363cfa7830433c68ea06e1ff38aae26e1178a55"
-            ]
-          },
-          "digits": 4,
-          "stepId": "qin-01-s05",
-          "incorrectFeedback": [
-            {
-              "speaker": "琴姨",
-              "text": "哎唷，這麼早出門，我在家要閒多久？紅豆在煮的時候，我邊顧邊搓啦。",
-              "validation": {
-                "method": "sha256",
-                "canonicalization": "normalizedText",
-                "hashes": [
-                  "bd66bebf70aa1ef5cb90c06fe349585fbd9791762d88424f3cc9751937b2f0d0"
-                ]
-              }
-            },
-            {
-              "speaker": "琴姨",
-              "text": "那是我走到大溝頂的時間啦，從家裡走過來也要一刻呀。",
-              "validation": {
-                "method": "sha256",
-                "canonicalization": "normalizedText",
-                "hashes": [
-                  "efe91b9543bf98c60737d0dbeeb5a093f4ec2b87897e83d3a802788bc3d65ed4"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "type": "dialogue",
-          "speaker": "琴姨",
-          "expression": "想起來",
-          "position": "中",
-          "text": "對對對，兩點出頭就要出門。",
-          "stepId": "qin-01-s06"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "琴姨",
-          "expression": "平常",
-          "position": "中",
-          "text": "四點一到，門一開，屋子裡就要是紅豆的香味。這樣才對。",
-          "stepId": "qin-01-s07"
-        },
-        {
-          "type": "question",
-          "questionId": "qin-01-q02",
-          "questionType": "input",
-          "prompt": "琴姨問「你們隊上年紀最大的那位夥伴，小時候放學最想吃什麼？」請他說給大家聽，由一位隊員輸入。",
-          "hints": [],
-          "validation": {
-            "method": "minChars",
-            "minNonWhitespaceChars": 1
-          },
-          "inputMode": "free",
-          "saveResponse": {
-            "key": "qin-01-q02"
-          },
-          "stepId": "qin-01-s08"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "琴姨",
-          "expression": "感動",
-          "position": "中",
-          "text": "每個人放學的路上，都有一個味道吧。",
-          "stepId": "qin-01-s09"
-        },
-        {
-          "type": "photoTask",
-          "taskId": "琴-章1",
-          "text": "學小時候放學的琴姨：口袋沒錢，只能聞！全隊在市場入口閉上眼睛、用力聞香味，拍一張陶醉的合照。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
-          "requiresUploadToContinue": false,
-          "stepId": "qin-01-s10"
-        },
-        {
-          "type": "dialogue",
-          "speaker": "琴姨",
-          "expression": "平常",
-          "position": "右",
-          "text": "走，帶你們去一個我年輕時最愛逛的地方。過五福四路就到了，過馬路看車喔！",
-          "stepId": "qin-01-s11"
-        },
-        {
-          "type": "navigation",
-          "text": "拍完照再出發。過五福四路，到對面的堀江商場。",
-          "stepId": "qin-01-s12"
-        }
-      ],
-      "cardsOnComplete": [],
-      "skip": {
-        "enabled": true,
-        "unlockAfterCurrentQuestionHints": 3,
-        "validation": {
-          "method": "sha256",
-          "canonicalization": "normalizedText",
-          "hashes": [
-            "baad598f1cec0edccff2681487fc4b8cd06645abbe1c734570dcdee279611a50"
-          ]
-        },
-        "contextId": "qin-01-skip",
-        "onSuccess": "completeCurrentQuestion",
-        "restoreChapterCards": false
-      },
-      "reportingLabel": "琴-章1"
-    },
-    {
       "id": "qin-02",
       "mapNo": 23,
-      "title": "第二章｜堀江：那年的第一份薪水",
+      "title": "第一章｜堀江：那年的第一份薪水",
       "kind": "main",
       "location": "堀江商場",
       "background": {
@@ -442,11 +272,235 @@
           "stepId": "qin-02-s14"
         },
         {
+          "type": "fieldAction",
+          "text": "沿著巷子，走回五福四路的出口。出口附近有一間小咖啡店，看看它的櫥窗。站在窗外看就好，不用進去，也不要擋到門口。",
+          "stepId": "qin-02-s90"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "我這陣子來買菜，發現這條路上有這麼一間小店，好有意思。每次經過，我都要停下來看一看。",
+          "stepId": "qin-02-s91"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "你們看，櫥窗裡擺的都是老唱片。鄧麗君那張，是我少數會唱的日文歌，煮飯的時候最愛跟著哼。",
+          "stepId": "qin-02-s92"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "考考你們的眼力！這些唱片裡，有一張偷偷藏著今天的日期。",
+          "stepId": "qin-02-s93"
+        },
+        {
+          "type": "question",
+          "questionId": "qin-02-q91",
+          "questionType": "input",
+          "inputMode": "hashed",
+          "prompt": "哪一張唱片上，藏著今天的日期？找到它，輸入那位歌手的名字。",
+          "hints": [
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "今天是幾月幾號？把月和日連在一起，就是四個數字。"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "字很小很小，看看每一張唱片上面的角落。"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "在左上角。歌手的名字是四個漢字，第一個字是「上」。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "56e4a1a39c3cc7d0de4724d28350a0ef469f1c76319c40005e53ab683e80dd81",
+              "762d96012c6020c0e61d73c9e7a01dde4bbdcc10c10d843bab1ed7f24411ab8b",
+              "18f913bd5e0a9ff6d267728736bd1ff0b46b534bbf756898831d07bd94ec4c76",
+              "cf23e599e59ef3437cb09362419df6c274b5b6c2a221b9d32bd099cdce0e52b0",
+              "a2053328067250a28b5f7d9798d545bedcd5e14c30eed37dd6bc0e8ceb141a21"
+            ],
+            "normalization": {
+              "removePunctuation": true
+            }
+          },
+          "defaultIncorrectFeedback": {
+            "speaker": "琴姨",
+            "expression": "平常",
+            "text": "不是這一位喔。再找找看，日期藏在很小的字裡面。"
+          },
+          "stepId": "qin-02-s91q"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "1226！你說巧不巧，好像早就知道你們今天要來。",
+          "stepId": "qin-02-s94"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "困惑",
+          "position": "中",
+          "text": "再來看鄧麗君這張。我跟著唱了幾十年，每個音都會，可是歌名到底是什麼意思，我一直不知道。你們幫我查查看好不好？",
+          "stepId": "qin-02-s96"
+        },
+        {
+          "type": "question",
+          "questionId": "qin-02-q92",
+          "questionType": "input",
+          "inputMode": "hashed",
+          "prompt": "鄧麗君唱的這首日文歌，歌名叫「つぐない」。翻成中文，是什麼意思？（可以用手機翻譯）",
+          "hints": [
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "問問隊上懂日文的夥伴，或是用手機翻譯看看。"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "意思是，把欠人家的，好好還回去。"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "兩個字。第一個字是「補償」的「償」，第二個字是「歸還」的「還」。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "a3ac465d9919e5d5d7c66bc19e2b65366122e4cea7b8cde819abed01a1eb5d15",
+              "f43adad2d0311e21bd8575032b41028fc727c522b925b20a3a97b777995098dc",
+              "835d422ed7acc13460b8eb40ff8acadba52dbec2d4b323c33790ac555dc23852",
+              "781414be0b70fd31d3c95fbf5865598e646066fc1f38a996752ea823a13f00e3",
+              "d65835112c09832bedaf5568f2bfca5d7dbc4193bdb305b4221edabad7f5b661",
+              "03bf539c5204ac70ddbb01532080a79149663d6a5bc8bc8a45cfbc79ebab1841",
+              "831d0ba241fab89a117831cd633ed5951a2ead3b59dffea51da963a221c61ed8",
+              "12852c224a2b69c3826248426b37b9f7eb3c40d590cf30c9e60497773f70139b",
+              "c96547801fd780e27e9884f86bea35445ab58e9a621c784875b47583448954db",
+              "4cfd6c829d9f81f23a76598021b43e69c8968c89e3134157e877b0ec4425e635",
+              "9bed3e9f8b675170f5dc0ce92d47839bb55823292f43a029ee88a9716f88380f",
+              "4506cd415a4b07b15c9fbc7acb688c43e101866545f2316d70c33f174678e6fd",
+              "6924c7fc5e734ac3deed679adaaf75ea26832108a977707dcfb908d7a931af67",
+              "afb3a217e39caa66c28be414bef0cc97b886da03f949555e11929b3d6b6e956e",
+              "09fbbfb6d68adf89f71fe4d7b2591722c2ae25d4afae1288ffb00a474df25367",
+              "7bcc9f7a18aac4ebc9f600b95da39864b15fe7f61173fe9db1069055bd5c9635",
+              "53b8a15ac4b7eaddfcd9e92780439e16fbf73f5165a2d4ed3027cc08f9c4b5d9"
+            ],
+            "normalization": {
+              "removePunctuation": true
+            }
+          },
+          "defaultIncorrectFeedback": {
+            "speaker": "琴姨",
+            "expression": "平常",
+            "text": "好像不太對喔。想想看，欠了人家，要怎麼做？"
+          },
+          "stepId": "qin-02-s92q"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "感動",
+          "position": "中",
+          "text": "原來是「償還」的意思啊！唱了幾十年，今天才知道。這首啊，我不只會唱，還會彈呢。",
+          "stepId": "qin-02-s95"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "鄧麗君的中文歌，我會的就更多了！換你們說說看。",
+          "stepId": "qin-02-s97"
+        },
+        {
+          "type": "question",
+          "questionId": "qin-02-q93",
+          "questionType": "input",
+          "inputMode": "free",
+          "prompt": "鄧麗君的中文歌，你們會唱哪一首？寫下歌名，也可以一起哼一段給琴姨聽。",
+          "hints": [
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "問問隊上最會唱老歌的夥伴，或是想想看，家裡的長輩最愛唱哪一首？"
+            }
+          ],
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 1
+          },
+          "saveResponse": {
+            "key": "qin-02-q93"
+          },
+          "stepId": "qin-02-s93q"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "感動",
+          "position": "中",
+          "text": "這首我也愛！等一下，我們找個有琴的地方……好啦，先不說。",
+          "stepId": "qin-02-s98",
+          "responseVariant": {
+            "key": "qin-02-q93",
+            "containsAny": [
+              "月亮",
+              "甜蜜",
+              "小城",
+              "長久",
+              "在乎",
+              "君再來",
+              "千言",
+              "漫步",
+              "海韻",
+              "再見",
+              "恰似",
+              "溫柔",
+              "原鄉",
+              "路邊",
+              "野花",
+              "夜來香",
+              "償還",
+              "愛人",
+              "空港",
+              "采紅菱",
+              "採紅菱",
+              "獨上西樓",
+              "償",
+              "酒醉",
+              "探戈",
+              "南海",
+              "夢"
+            ],
+            "text": "哎唷，這首我會！前奏一下，我就跟著唱了。等一下，我們找個有琴的地方……好啦，先不說。"
+          }
+        },
+        {
           "type": "dialogue",
           "speaker": "琴姨",
           "expression": "平常",
           "position": "右",
-          "text": "你們看得懂外國字嗎？幫我看看，哪一樣是給誰的。",
+          "text": "說到外國字，那年我買的那些瓶瓶罐罐，你們也幫我看看。哪一樣是給誰的？",
           "stepId": "qin-02-s06"
         },
         {
@@ -606,6 +660,14 @@
         {
           "type": "dialogue",
           "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "那天啊，還先去給隔壁的姐姐畫新娘妝。她一邊畫，一邊講她的夢，講得比我還興奮。",
+          "stepId": "qin-02-s17"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
           "expression": "感動",
           "position": "左",
           "text": "那是我第一次，替自己花那麼多錢。……也差不多是最後一次啦。",
@@ -632,13 +694,23 @@
           "speaker": "琴姨",
           "expression": "平常",
           "position": "右",
-          "text": "好了好了，回大溝頂，正事還沒辦完呢。料還沒買！",
+          "text": "好了好了，逛過癮了，來辦正事。湯圓的料，要去對面的大溝頂買。",
           "stepId": "qin-02-s15"
         },
         {
           "type": "navigation",
-          "text": "拍完照再出發。走回五福四路對面，進第一市場裡面。",
-          "stepId": "qin-02-s16"
+          "text": "【第一市場】拍完照再出發。就在堀江入口的正對面，過五福四路就到。大家也叫它「大溝頂」。過馬路請注意來車。",
+          "stepId": "qin-02-s16",
+          "textLayout": [
+            {
+              "heading": "📍 第一市場",
+              "bullets": [
+                "拍完照再出發。",
+                "就在堀江入口的正對面，過五福四路就到。大家也叫它「大溝頂」。",
+                "過馬路請注意來車。"
+              ]
+            }
+          ]
         }
       ],
       "cardsOnComplete": [],
@@ -656,7 +728,231 @@
         "onSuccess": "completeCurrentQuestion",
         "restoreChapterCards": false
       },
-      "reportingLabel": "琴-章2"
+      "reportingLabel": "琴-章2",
+      "alternateFlow": {
+        "triggerStepId": "qin-02-s93",
+        "prompt": "櫥窗裡，四張老唱片都還在嗎？（鄧麗君、一位戴眼鏡的男歌手，還有另外兩張）",
+        "normalLabel": "都在，開始找",
+        "alternateLabel": "有少，看前兩天的櫥窗照片",
+        "location": "堀江商場",
+        "mapNo": 23,
+        "replacements": {
+          "qin-02-s93": {
+            "text": "換過唱片啦？沒關係，前兩天的樣子，我請人拍下來了。考考你們的眼力！有一張偷偷藏著今天的日期。"
+          },
+          "qin-02-s91q": {
+            "illustration": {
+              "path": "assets/qin/puzzles/record-window.webp",
+              "alt": "前兩天的櫥窗：四張老唱片，下面是每張唱片角落的放大圖",
+              "caption": "前兩天的櫥窗，下面是四張唱片角落的放大圖"
+            }
+          },
+          "qin-02-s92q": {
+            "illustration": {
+              "path": "assets/qin/puzzles/record-teresa.webp",
+              "alt": "鄧麗君的日文唱片",
+              "caption": "前兩天的櫥窗"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "qin-01",
+      "mapNo": 25,
+      "title": "第二章｜市場入口：放學前",
+      "kind": "main",
+      "location": "第一市場",
+      "background": {
+        "path": "assets/qin/backgrounds/qin-01.webp",
+        "placeholder": {
+          "kind": "plainColor",
+          "color": "#F1E6D3"
+        }
+      },
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "就是這裡，第一市場。不過啊，大家都叫它大溝頂。",
+          "stepId": "qin-01-s01"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "我小時候放學，每天都經過這個市場。口袋裡沒錢，只能聞，炸的、滷的、甜的，聞一路走回家。",
+          "stepId": "qin-01-s02"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "你們看，旁邊那家圓仔湯，一樣這麼香。今天也學我，先聞就好！甜的留點肚子，下午還要幫我試味道呢。",
+          "stepId": "qin-01-s13"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "後來啊，換我天天來這裡買菜。以前孩子四點放學回來，紙條上就寫「四點前」，一個圈的那份，四點以前一定要好。晚了會被念喔！",
+          "stepId": "qin-01-s03"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "困惑",
+          "position": "中",
+          "text": "可是我到底幾點要出門，才來得及？紙條背面有寫，你們幫我算算。",
+          "stepId": "qin-01-s04"
+        },
+        {
+          "type": "question",
+          "questionId": "qin-01-q01",
+          "questionType": "dial",
+          "prompt": "照紙條背面的時間，倒推琴姨「最晚幾點要從家裡出門」，才能不晚於四點把一個圈的那碗煮好。用 24 小時制轉出四位數。",
+          "hints": [
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "從四點往回算。最後一件事是湯圓下鍋，下鍋前，紅豆要先煮好，家裡只有一個爐子喔。"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "困惑",
+              "text": "『一刻』是多久？問問你們隊上年紀最大的人。"
+            },
+            {
+              "speaker": "琴姨",
+              "expression": "平常",
+              "text": "紅豆在鍋子裡煮的時候，我的手可沒閒著，湯圓就是那時候搓的。所以搓湯圓的時間，不用另外加。還有，一刻就是十五分鐘啦。"
+            }
+          ],
+          "validation": {
+            "method": "sha256",
+            "canonicalization": "normalizedText",
+            "hashes": [
+              "8160ea0f6a999add2077aaf89363cfa7830433c68ea06e1ff38aae26e1178a55"
+            ]
+          },
+          "digits": 4,
+          "stepId": "qin-01-s05",
+          "incorrectFeedback": [
+            {
+              "speaker": "琴姨",
+              "text": "哎唷，這麼早出門，我在家要閒多久？紅豆在煮的時候，我邊顧邊搓啦。",
+              "validation": {
+                "method": "sha256",
+                "canonicalization": "normalizedText",
+                "hashes": [
+                  "bd66bebf70aa1ef5cb90c06fe349585fbd9791762d88424f3cc9751937b2f0d0"
+                ]
+              }
+            },
+            {
+              "speaker": "琴姨",
+              "text": "那是我走到大溝頂的時間啦，從家裡走過來也要一刻呀。",
+              "validation": {
+                "method": "sha256",
+                "canonicalization": "normalizedText",
+                "hashes": [
+                  "efe91b9543bf98c60737d0dbeeb5a093f4ec2b87897e83d3a802788bc3d65ed4"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "對對對，兩點出頭就要出門。",
+          "stepId": "qin-01-s06"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "四點一到，門一開，屋子裡就要是紅豆的香味。這樣才對。",
+          "stepId": "qin-01-s07"
+        },
+        {
+          "type": "question",
+          "questionId": "qin-01-q02",
+          "questionType": "input",
+          "prompt": "琴姨問「你們隊上年紀最大的那位夥伴，小時候放學最想吃什麼？」請他說給大家聽，由一位隊員輸入。",
+          "hints": [],
+          "validation": {
+            "method": "minChars",
+            "minNonWhitespaceChars": 1
+          },
+          "inputMode": "free",
+          "saveResponse": {
+            "key": "qin-01-q02"
+          },
+          "stepId": "qin-01-s08"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "感動",
+          "position": "中",
+          "text": "每個人放學的路上，都有一個味道吧。",
+          "stepId": "qin-01-s09"
+        },
+        {
+          "type": "photoTask",
+          "taskId": "琴-章1",
+          "text": "學小時候放學的琴姨：口袋沒錢，只能聞！全隊在市場入口閉上眼睛、用力聞香味，拍一張陶醉的合照。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
+          "requiresUploadToContinue": false,
+          "stepId": "qin-01-s10"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "右",
+          "text": "聞夠了吧？走，我們進去。正事要緊，料還沒買！",
+          "stepId": "qin-01-s11"
+        },
+        {
+          "type": "navigation",
+          "text": "【第一市場裡面】拍完照再出發。從這個入口，往市場裡面走。",
+          "stepId": "qin-01-s12",
+          "textLayout": [
+            {
+              "heading": "📍 第一市場裡面",
+              "bullets": [
+                "拍完照再出發。",
+                "從這個入口，往市場裡面走。"
+              ]
+            }
+          ]
+        }
+      ],
+      "cardsOnComplete": [],
+      "skip": {
+        "enabled": true,
+        "unlockAfterCurrentQuestionHints": 3,
+        "validation": {
+          "method": "sha256",
+          "canonicalization": "normalizedText",
+          "hashes": [
+            "baad598f1cec0edccff2681487fc4b8cd06645abbe1c734570dcdee279611a50"
+          ]
+        },
+        "contextId": "qin-01-skip",
+        "onSuccess": "completeCurrentQuestion",
+        "restoreChapterCards": false
+      },
+      "reportingLabel": "琴-章1"
     },
     {
       "id": "qin-03",
@@ -664,7 +960,7 @@
       "mapMeetingNo": 26,
       "title": "第三章｜大溝頂裡：琴姨心裡的店",
       "kind": "main",
-      "location": "大溝頂一帶（集合：蕗蕗青旅一樓）",
+      "location": "大溝頂一帶",
       "background": {
         "path": "assets/qin/backgrounds/qin-03.webp",
         "placeholder": {
@@ -683,7 +979,7 @@
           "speaker": "琴姨",
           "expression": "平常",
           "position": "中",
-          "text": "回到大溝頂了。跟你們說，這一帶我閉著眼睛都會走。",
+          "text": "進來囉。跟你們說，大溝頂這一帶，我閉著眼睛都會走。",
           "stepId": "qin-03-s02"
         },
         {
@@ -715,12 +1011,20 @@
           "speaker": "琴姨",
           "expression": "平常",
           "position": "右",
-          "text": "二十五分鐘喔！看到好吃的、好玩的，邊逛邊吃也可以。時間到了，不管找到幾家，都到蕗蕗青旅來找我，一樓就是咖啡館。找不到也沒關係，我們坐下來慢慢說。",
+          "text": "先抓二十五分鐘！看到好吃的、好玩的，邊逛邊吃也可以。找不到也沒關係，我們坐下來慢慢說。",
           "stepId": "qin-03-s06"
         },
         {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "平常",
+          "position": "中",
+          "text": "最晚十二點半，都到蕗蕗青旅來找我，一樓就是咖啡館。新樂街 201 巷 6 號，就在阿進切仔麵的巷子裡。再晚，我就要趕著回家囉！",
+          "stepId": "qin-03-s14"
+        },
+        {
           "type": "system",
-          "text": "這條路線走路最短，好吃好玩的卻最多！接下來有 25 分鐘，大家可以慢慢逛、吃吃、買買，順便找找琴姨記得的那幾家店。想分頭找也可以，兩三個人一起走比較好玩。路上如果遇到其他組的夥伴，歡迎一起拍張照、打聲招呼！",
+          "text": "這條路線走路最短，好吃好玩的卻最多！接下來先抓 25 分鐘，不夠的話可以自己延長，但是最晚 12:30 一定要到「蕗蕗青旅」。大家可以慢慢逛、吃吃、買買，順便找找琴姨記得的那幾家店。想分頭找也可以，兩三個人一起走比較好玩。路上如果遇到其他組的夥伴，歡迎一起拍張照、打聲招呼！",
           "stepId": "qin-03-s07"
         },
         {
@@ -738,7 +1042,7 @@
           "durationSeconds": 1500,
           "startLabel": "開始尋找",
           "finishLabel": "已集合，查看回憶卡",
-          "expiredText": "到蕗蕗青旅一樓的咖啡館集合（大地圖 26 號，新樂街 201 巷 6 號）",
+          "expiredText": "25 分鐘到囉！還想逛的話，自己抓時間，最晚 12:30 到蕗蕗青旅一樓的咖啡館：新樂街 201 巷 6 號，就在阿進切仔麵的巷子裡（大地圖 26 號）",
           "inputPlaceholder": "輸入店名或你們找到的地方（可留空）",
           "items": [
             {
@@ -799,8 +1103,18 @@
         },
         {
           "type": "system",
-          "text": "到蕗蕗青旅一樓集合了嗎？大家都到了，再一起看琴姨的回憶卡。",
-          "stepId": "qin-03-s08-1222-1"
+          "text": "【蕗蕗青旅】一樓咖啡館，新樂街 201 巷 6 號，就在阿進切仔麵的巷子裡（大地圖 26 號）。最晚 12:30 要到，不然琴姨要趕著回家囉！大家都到了，再一起看琴姨的回憶卡。",
+          "stepId": "qin-03-s08-1222-1",
+          "textLayout": [
+            {
+              "heading": "📍 蕗蕗青旅",
+              "bullets": [
+                "一樓咖啡館，新樂街 201 巷 6 號，就在阿進切仔麵的巷子裡（大地圖 26 號）。",
+                "最晚 12:30 要到，不然琴姨要趕著回家囉！",
+                "大家都到了，再一起看琴姨的回憶卡。"
+              ]
+            }
+          ]
         },
         {
           "type": "memoryReveal",
@@ -913,7 +1227,7 @@
       "mapNo": 26,
       "title": "第四章｜三碗湯圓、兩層紙包",
       "kind": "main",
-      "location": "蕗蕗青旅一樓咖啡館（新樂街 201 巷 6 號）",
+      "location": "蕗蕗青旅一樓",
       "background": {
         "path": "assets/qin/backgrounds/qin-04.webp",
         "placeholder": {
@@ -925,9 +1239,9 @@
         {
           "type": "dialogue",
           "speaker": "琴姨",
-          "expression": "平常",
+          "expression": "感動",
           "position": "中",
-          "text": "哎唷，這裡好，可以坐，還有得喝。你們先點，想喝什麼點什麼，今天琴姨請客……開玩笑的啦，各付各的！",
+          "text": "哎唷，這裡好。一坐下來，就不想走了。你們先點，想喝什麼點什麼，今天琴姨請客……開玩笑的啦，各付各的！",
           "stepId": "qin-04-s01"
         },
         {
@@ -1498,6 +1812,14 @@
           "stepId": "qin-04-s91q"
         },
         {
+          "type": "dialogue",
+          "speaker": "琴姨",
+          "expression": "想起來",
+          "position": "中",
+          "text": "踩縫紉機啊，腳要慢慢踩，手要輕輕推。踩太快，線就斷了。",
+          "stepId": "qin-04-s98"
+        },
+        {
           "type": "question",
           "questionType": "input",
           "inputMode": "free",
@@ -1506,12 +1828,12 @@
             "minNonWhitespaceChars": 1
           },
           "questionId": "qin-04-q92",
-          "prompt": "梳妝櫃前面有一張椅子。先不要碰，看一看：它長得像什麼？",
+          "prompt": "梳妝櫃有一張椅子，你們找得到嗎？想想看，工匠為什麼要把它做成這樣？",
           "hints": [
             {
               "speaker": "琴姨",
               "expression": "平常",
-              "text": "蹲低一點，從正面看它。"
+              "text": "它不像一般的椅子。看看梳妝櫃，有沒有哪個地方長得像抽屜？"
             }
           ],
           "stepId": "qin-04-s92q"
@@ -1521,15 +1843,15 @@
           "speaker": "琴姨",
           "expression": "平常",
           "position": "中",
-          "text": "像不像一個抽屜？明明是椅子，偏要做成這樣。以前的師傅，做東西多用心。",
+          "text": "椅子推進去，剛剛好，看起來就像一個抽屜。家裡小，收起來就不佔位子啦。",
           "stepId": "qin-04-s97"
         },
         {
           "type": "dialogue",
           "speaker": "琴姨",
-          "expression": "想起來",
+          "expression": "感動",
           "position": "中",
-          "text": "再看看那台琴。我家以前也有一台。煮飯前有一點點空，我就彈一首。",
+          "text": "再看看那台琴。煮飯前有一點點空，剛好可以彈一首。",
           "stepId": "qin-04-s92"
         },
         {
@@ -1541,7 +1863,7 @@
             "minNonWhitespaceChars": 1
           },
           "questionId": "qin-04-q93",
-          "prompt": "琴上那些綠色貼紙，貼的都是沒有聲音的琴鍵。我家那台也是這樣。猜猜看，是誰年紀小小，愛搞小破壞？",
+          "prompt": "琴上那些綠色貼紙，貼的都是沒有聲音的琴鍵。猜猜看，是誰年紀小小，愛搞小破壞？",
           "hints": [
             {
               "speaker": "琴姨",
@@ -1556,7 +1878,7 @@
           "speaker": "琴姨",
           "expression": "平常",
           "position": "中",
-          "text": "哈，就是家裡那個小調皮。貼紙到處貼，琴鍵也敲壞好幾個。現在啊，長得比我還高囉。",
+          "text": "哈，哪個家裡沒有一個小調皮呢？貼紙到處貼，琴鍵也敲壞好幾個。現在啊，大概長得比我還高囉。",
           "stepId": "qin-04-s93"
         },
         {
@@ -1564,7 +1886,7 @@
           "speaker": "琴姨",
           "expression": "感動",
           "position": "中",
-          "text": "有人問我怎麼不修。我說，有幾個音不響了，跳過去，還是一首歌啊。",
+          "text": "為什麼不修啊？有幾個音不響了，跳過去，還是一首歌啊。",
           "stepId": "qin-04-s94"
         },
         {
@@ -1576,7 +1898,7 @@
             "minNonWhitespaceChars": 1
           },
           "questionId": "qin-04-q94",
-          "prompt": "如果請琴姨再彈一首，你想點哪一首？寫下歌名，說不說理由都可以。",
+          "prompt": "還記得在堀江，你們說的那首鄧麗君嗎？如果請琴姨在這台琴上彈一首，你想點哪一首？同一首，或換一首，都可以。",
           "hints": [
             {
               "speaker": "琴姨",
@@ -1634,14 +1956,24 @@
         {
           "type": "photoTask",
           "taskId": "琴-章4-2",
-          "text": "摺好的東南西北套在手指上，拍下來（在蕗蕗青旅一樓的咖啡館的桌上拍就好）。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
+          "text": "摺好的東南西北套在手指上，在桌上拍下來。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。",
           "requiresUploadToContinue": false,
           "stepId": "qin-04-s29"
         },
         {
-          "type": "navigation",
-          "text": "時間還早，可以在咖啡館多坐一下，選照片、想想下午要說什麼。午餐和替琴姨挑「給她自己」的甜點，都在大溝頂與新樂街一帶。13:30 左右出發，13:50 前回到出發點。",
-          "stepId": "qin-04-s30"
+          "type": "system",
+          "text": "【準備返程】時間還早，可以在這裡多坐一下，選照片、想想下午要分享什麼。午餐和替琴姨挑「給她自己」的甜點，都在大溝頂與新樂街一帶。13:30 左右出發，13:50 前回到出發點。",
+          "stepId": "qin-04-s30",
+          "textLayout": [
+            {
+              "heading": "🏫 準備返程",
+              "bullets": [
+                "時間還早，可以在這裡多坐一下，選照片、想想下午要分享什麼。",
+                "午餐和替琴姨挑「給她自己」的甜點，都在大溝頂與新樂街一帶。",
+                "13:30 左右出發，13:50 前回到出發點。"
+              ]
+            }
+          ]
         }
       ],
       "cardsOnComplete": [],
@@ -1741,10 +2073,10 @@
             "speaker": "琴姨",
             "expression": "想起來",
             "position": "中",
-            "text": "我家以前有一台琴。煮飯前有一點點空，我就彈一首。"
+            "text": "有琴的話，煮飯前那一點點空，剛好可以彈一首。"
           },
           "qin-04-s93q": {
-            "prompt": "後來，那台琴有好幾個琴鍵沒有聲音了。猜猜看，是誰年紀小小，愛搞小破壞？",
+            "prompt": "老琴常常有幾個琴鍵沒有聲音了，有人會貼上綠色貼紙做記號。猜猜看，是誰年紀小小，愛搞小破壞？",
             "hints": [
               {
                 "speaker": "琴姨",
@@ -1761,10 +2093,23 @@
             "text": "好啦，肚子餓了吧？就在這附近找個地方坐下來，好好吃一頓。吃飽了沒，我等一下要問喔！"
           },
           "qin-04-s30": {
-            "text": "午餐在大溝頂與新樂街一帶，順便替琴姨挑「給她自己」的甜點。13:50 前回到出發點。"
+            "text": "【準備返程】午餐在大溝頂與新樂街一帶，順便替琴姨挑「給她自己」的甜點。邊吃邊想：下午要跟大家分享什麼？13:50 前回到出發點。",
+            "textLayout": [
+              {
+                "heading": "🏫 準備返程",
+                "bullets": [
+                  "午餐在大溝頂與新樂街一帶，順便替琴姨挑「給她自己」的甜點。",
+                  "邊吃邊想：下午要跟大家分享什麼？",
+                  "13:50 前回到出發點。"
+                ]
+              }
+            ]
           },
-          "qin-04-s29": {
-            "text": "摺好的東南西北套在手指上，拍下來（在座位區的桌上拍就好）。請記得拍照留存，上傳到 LINE 活動群組裡自己組的相簿。"
+          "qin-04-s94q": {
+            "prompt": "還記得在堀江，你們說的那首鄧麗君嗎？如果找得到一台琴，你想點哪一首，請琴姨彈？同一首，或換一首，都可以。"
+          },
+          "qin-04-s01": {
+            "text": "哎唷，走累了吧？先坐下來，喝口水。想喝什麼自己點，今天琴姨請客……開玩笑的啦，各付各的！"
           }
         }
       },
